@@ -3,9 +3,11 @@ pages_build_output_dir = "dist"
 compatibility_date = "2025-05-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Bind your Cloudflare D1 database after running:
-# npx wrangler d1 create world360-media-db
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "world360-media-db"
-# database_id = "YOUR_D1_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "world360-media-db"
+database_id = "0d1adaaf-cf51-404c-a43d-5b7d2790cd05"
+
+[[kv_namespaces]]
+binding = "SESSION"
+id = "2b6714ee52e44a3e8d4e8bc485f947ec"

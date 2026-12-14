@@ -5,8 +5,7 @@ compatibility_date = "2025-05-01"
 [triggers]
 crons = ["0 * * * *"]
 
-# Bind the same D1 database created for Pages:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "world360-media-db"
-# database_id = "YOUR_D1_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "world360-media-db"
+database_id = "0d1adaaf-cf51-404c-a43d-5b7d2790cd05"
