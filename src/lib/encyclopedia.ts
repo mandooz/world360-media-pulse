@@ -169,15 +169,84 @@ export async function upsertMediaToD1(db: D1DatabaseLike | null, item: MediaItem
   }
 }
 
+const GENRE_TRANSLATIONS: Record<string, Partial<Record<LangCode, string>>> = {
+  action: { ar: 'أكشن', es: 'Acción', fr: 'Action', de: 'Action', pt: 'Ação', hi: 'एक्शन', ja: 'アクション' },
+  adventure: { ar: 'مغامرة', es: 'Aventura', fr: 'Aventure', de: 'Abenteuer', pt: 'Aventura', hi: 'रोमांच', ja: 'アドベンチャー' },
+  drama: { ar: 'دراما', es: 'Drama', fr: 'Drame', de: 'Drama', pt: 'Drama', hi: 'ड्रामा', ja: 'ドラマ' },
+  comedy: { ar: 'كوميديا', es: 'Comedia', fr: 'Comédie', de: 'Komödie', pt: 'Comédia', hi: 'कॉमेडी', ja: 'コメディ' },
+  crime: { ar: 'جريمة', es: 'Crimen', fr: 'Policier', de: 'Krimi', pt: 'Crime', hi: 'क्राइम', ja: 'クライム' },
+  thriller: { ar: 'إثارة وتشويق', es: 'Suspense', fr: 'Thriller', de: 'Thriller', pt: 'Suspense', hi: 'थ्रिलर', ja: 'スリラー' },
+  mystery: { ar: 'غموض', es: 'Misterio', fr: 'Mystère', de: 'Mystery', pt: 'Mistério', hi: 'रहस्य', ja: 'ミステリー' },
+  horror: { ar: 'رعب', es: 'Terror', fr: 'Horreur', de: 'Horror', pt: 'Terror', hi: 'हॉरर', ja: 'ホラー' },
+  'sci-fi': { ar: 'خيال علمي', es: 'Ciencia ficción', fr: 'Science-fiction', de: 'Sci-Fi', pt: 'Ficção científica', hi: 'साइंस फिक्शन', ja: 'SF' },
+  'science fiction': { ar: 'خيال علمي', es: 'Ciencia ficción', fr: 'Science-fiction', de: 'Science-Fiction', pt: 'Ficção científica', hi: 'साइंस फिक्शन', ja: 'SF' },
+  fantasy: { ar: 'فانتازيا', es: 'Fantasía', fr: 'Fantastique', de: 'Fantasy', pt: 'Fantasia', hi: 'फैंटेसी', ja: 'ファンタジー' },
+  animation: { ar: 'أنيميشن', es: 'Animación', fr: 'Animation', de: 'Animation', pt: 'Animação', hi: 'एनीमेशन', ja: 'アニメ' },
+  anime: { ar: 'أنمي', es: 'Anime', fr: 'Anime', de: 'Anime', pt: 'Anime', hi: 'एनीमे', ja: 'アニメ' },
+  romance: { ar: 'رومانسي', es: 'Romance', fr: 'Romance', de: 'Romantik', pt: 'Romance', hi: 'रोमांस', ja: 'ロマンス' },
+  family: { ar: 'عائلي', es: 'Familiar', fr: 'Famille', de: 'Familie', pt: 'Família', hi: 'पारिवारिक', ja: 'ファミリー' },
+  history: { ar: 'تاريخي', es: 'Historia', fr: 'Historique', de: 'Geschichte', pt: 'História', hi: 'ऐतिहासिक', ja: '歴史' },
+  documentary: { ar: 'وثائقي', es: 'Documental', fr: 'Documentaire', de: 'Dokumentation', pt: 'Documentário', hi: 'डॉक्यूमेंट्री', ja: 'ドキュメンタリー' },
+  war: { ar: 'حرب', es: 'Bélica', fr: 'Guerre', de: 'Krieg', pt: 'Guerra', hi: 'युद्ध', ja: '戦争' },
+  rpg: { ar: 'تقمص أدوار', es: 'Rol (RPG)', fr: 'Jeu de rôle', de: 'Rollenspiel', pt: 'RPG', hi: 'आरपीजी', ja: 'RPG' },
+  shooter: { ar: 'تصويب', es: 'Disparos', fr: 'Tir', de: 'Shooter', pt: 'Tiro', hi: 'शूटर', ja: 'シューター' },
+  strategy: { ar: 'استراتيجية', es: 'Estrategia', fr: 'Stratégie', de: 'Strategie', pt: 'Estratégia', hi: 'रणनीति', ja: 'ストラテジー' },
+  puzzle: { ar: 'ألغاز', es: 'Puzles', fr: 'Réflexion', de: 'Rätsel', pt: 'Quebra-cabeça', hi: 'पहेली', ja: 'パズル' },
+  indie: { ar: 'إندي مستقل', es: 'Indie', fr: 'Indépendant', de: 'Indie', pt: 'Indie', hi: 'इंडी', ja: 'インディー' },
+  literature: { ar: 'أدب', es: 'Literatura', fr: 'Littérature', de: 'Literatur', pt: 'Literatura', hi: 'साहित्य', ja: '文学' },
+  classic: { ar: 'كلاسيكي', es: 'Clásico', fr: 'Classique', de: 'Klassiker', pt: 'Clássico', hi: 'क्लासिक', ja: '名作' },
+  fiction: { ar: 'خيال أدبي', es: 'Ficción', fr: 'Fiction', de: 'Belletristik', pt: 'Ficção', hi: 'कथा', ja: 'フィクション' },
+  cinema: { ar: 'سينما', es: 'Cine', fr: 'Cinéma', de: 'Kino', pt: 'Cinema', hi: 'सिनेमा', ja: '映画' },
+  trending: { ar: 'تريند', es: 'Tendencia', fr: 'Tendance', de: 'Im Trend', pt: 'Em alta', hi: 'ट्रेंडिंग', ja: '注目' },
+  'pc game': { ar: 'لعبة كمبيوتر', es: 'Juego PC', fr: 'Jeu PC', de: 'PC-Spiel', pt: 'Jogo de PC', hi: 'पीसी गेम', ja: 'PCゲーム' },
+  deal: { ar: 'عرض خاص', es: 'Oferta', fr: 'Bon plan', de: 'Angebot', pt: 'Oferta', hi: 'डील', ja: 'セール' },
+};
+
+const VERDICT_PREFIX: Record<LangCode, string> = {
+  en: 'Worth Your Time',
+  ar: 'يستاهل وقتك',
+  es: 'Vale tu tiempo',
+  fr: 'Vaut votre temps',
+  de: 'Lohnt sich',
+  pt: 'Vale seu tempo',
+  hi: 'देखने लायक',
+  ja: '観る価値あり',
+};
+
+function translateGenres(genres: string[], lang: LangCode): string[] {
+  if (lang === 'en') return genres;
+  return genres.map((g) => {
+    const hit = GENRE_TRANSLATIONS[g.trim().toLowerCase()]?.[lang];
+    return hit || g;
+  });
+}
+
 export function getLocalizedCopy(item: MediaItem, lang: LangCode): LocalizedCopy & { displayTitle: string } {
-  const tr = item.translations?.[lang] || item.translations?.en;
-  const displayTitle = tr?.title || item.title;
+  const tr = item.translations?.[lang];
+  const enTr = item.translations?.en;
+  const isNative = EDITIONS[lang].nativeCountries.includes(item.originCountry);
+  const displayTitle =
+    tr?.title ||
+    (isNative && item.originalTitle ? item.originalTitle : undefined) ||
+    enTr?.title ||
+    item.title;
+
+  const localizedGenres = translateGenres(item.genres.slice(0, 3), lang).join(' · ');
+  const nativeTagline = localizedGenres ? `${localizedGenres} (${item.year})` : `${item.title} (${item.year})`;
+  const nativeVerdict =
+    lang === 'en'
+      ? `${item.worthScore}/100 ${VERDICT_PREFIX.en}`
+      : `${VERDICT_PREFIX[lang]} ${item.worthScore}/100`;
+
   return {
     displayTitle,
-    title: tr?.title,
-    tagline: tr?.tagline || `${item.genres.slice(0, 3).join(' · ')} (${item.year})`,
-    verdict: tr?.verdict || `${item.worthScore}/100 Worth Your Time`,
-    spoilerFreeHook: tr?.spoilerFreeHook || `${item.runtimeLabel} · ${item.creators.slice(0, 2).join(', ')}`,
+    title: tr?.title || (isNative && item.originalTitle ? item.originalTitle : undefined),
+    tagline: tr?.tagline || (lang === 'en' ? enTr?.tagline : undefined) || nativeTagline,
+    verdict: tr?.verdict || (lang === 'en' ? enTr?.verdict : undefined) || nativeVerdict,
+    spoilerFreeHook:
+      tr?.spoilerFreeHook ||
+      (lang === 'en' ? enTr?.spoilerFreeHook : undefined) ||
+      `${item.runtimeLabel} · ${item.creators.slice(0, 2).join(', ')}`,
   };
 }
 
@@ -195,16 +264,27 @@ export function prioritizeProvidersForEdition(item: MediaItem, lang: LangCode): 
 function culturalRelevanceScore(item: MediaItem, lang: LangCode): number {
   const ed = EDITIONS[lang];
   let bonus = 0;
-  if (item.regions.some((r) => ed.regions.includes(r))) bonus += 15;
-  if (item.cultureTags?.includes(lang)) bonus += 12;
-  if (lang === 'ar' && ['EG', 'SA', 'AE', 'LB'].includes(item.originCountry)) bonus += 35;
-  if (lang === 'ja' && item.originCountry === 'JP') bonus += 28;
-  if (lang === 'hi' && item.originCountry === 'IN') bonus += 32;
-  if (lang === 'de' && item.originCountry === 'DE') bonus += 25;
-  if (lang === 'fr' && item.originCountry === 'FR') bonus += 25;
-  if (lang === 'es' && ['ES', 'MX', 'AR'].includes(item.originCountry)) bonus += 25;
-  if (lang === 'pt' && ['BR', 'PT'].includes(item.originCountry)) bonus += 25;
+  if (ed.nativeCountries.includes(item.originCountry)) bonus += 500;
+  if (item.cultureTags?.includes(lang) && item.cultureTags.length <= 3) bonus += 250;
+  if (item.regions.some((r) => ed.regions.includes(r)) && item.regions.length <= 3) bonus += 150;
+  if (item.translations?.[lang]?.title || item.translations?.[lang]?.tagline) bonus += 60;
   return item.worthScore + bonus;
+}
+
+function buildCulturalOrderClause(lang: LangCode): { sql: string; orderParams: string[] } {
+  const ed = EDITIONS[lang];
+  const countriesSql = ed.nativeCountries.map((c) => `'${c}'`).join(', ');
+  const primaryRegion = ed.defaultRegion;
+  const sql = `ORDER BY (
+    (CASE WHEN origin_country IN (${countriesSql}) THEN 500 ELSE 0 END) +
+    (CASE WHEN culture_tags_json LIKE ? AND LENGTH(culture_tags_json) <= 24 THEN 250 ELSE 0 END) +
+    (CASE WHEN regions_json LIKE ? AND LENGTH(regions_json) <= 24 THEN 150 ELSE 0 END) +
+    worth_score
+  ) DESC, year DESC`;
+  return {
+    sql,
+    orderParams: [`%"${lang}"%`, `%"${primaryRegion}"%`],
+  };
 }
 
 export interface QueryOptions {
@@ -216,6 +296,7 @@ export interface QueryOptions {
   sort?: 'cultural' | 'worth' | 'year' | 'deals';
   page?: number;
   pageSize?: number;
+  skipCount?: boolean;
 }
 
 export async function queryMedia(
@@ -229,53 +310,61 @@ export async function queryMedia(
   if (db) {
     try {
       const where: string[] = [];
-      const params: unknown[] = [];
+      const whereParams: unknown[] = [];
       if (opts.type) {
         where.push('type = ?');
-        params.push(opts.type);
+        whereParams.push(opts.type);
       }
       if (opts.dealsOnly) {
         where.push('deal_json IS NOT NULL');
       }
       if (opts.region) {
         where.push('regions_json LIKE ?');
-        params.push(`%"${opts.region}"%`);
+        whereParams.push(`%"${opts.region}"%`);
       }
 
       const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
-      const orderSql =
-        opts.sort === 'year'
-          ? 'ORDER BY year DESC, worth_score DESC'
-          : 'ORDER BY worth_score DESC, year DESC';
+      const useCultural = opts.sort === 'cultural' || !opts.sort;
+      let orderSql = 'ORDER BY worth_score DESC, year DESC';
+      let orderParams: string[] = [];
 
-      // Fetch a wider slice when familySafe or cultural ranking applies, then paginate cleanly
-      const fetchCap = opts.familySafeOnly || opts.sort === 'cultural' ? 240 : pageSize;
-      const fetchOff = opts.familySafeOnly || opts.sort === 'cultural' ? 0 : offset;
+      if (opts.sort === 'year') {
+        orderSql = 'ORDER BY year DESC, worth_score DESC';
+      } else if (useCultural) {
+        const built = buildCulturalOrderClause(opts.lang);
+        orderSql = built.sql;
+        orderParams = built.orderParams;
+      }
 
-      const countRow = await db
-        .prepare(`SELECT COUNT(*) AS cnt FROM media_items ${whereSql}`)
-        .bind(...params)
-        .first<{ cnt: number }>();
+      const fetchCap = opts.familySafeOnly ? 240 : pageSize;
+      const fetchOff = opts.familySafeOnly ? 0 : offset;
+
+      let totalCount = 0;
+      if (!opts.skipCount && !opts.familySafeOnly) {
+        const countRow = await db
+          .prepare(`SELECT COUNT(*) AS cnt FROM media_items ${whereSql}`)
+          .bind(...whereParams)
+          .first<{ cnt: number }>();
+        totalCount = Number(countRow?.cnt || 0);
+      }
 
       const rowsRes = await db
         .prepare(`SELECT * FROM media_items ${whereSql} ${orderSql} LIMIT ? OFFSET ?`)
-        .bind(...params, fetchCap, fetchOff)
+        .bind(...whereParams, ...orderParams, fetchCap, fetchOff)
         .all<DbRow>();
 
       let items = (rowsRes.results || []).map(rowToItem);
       if (opts.familySafeOnly) {
         items = items.filter((i) => (i.emotions?.familySafe ?? 0) >= 75);
+        totalCount = items.length;
+        return { items: items.slice(offset, offset + pageSize), total: totalCount };
       }
-      if (opts.sort === 'cultural' || !opts.sort) {
+
+      if (useCultural) {
         items.sort((a, b) => culturalRelevanceScore(b, opts.lang) - culturalRelevanceScore(a, opts.lang));
       }
 
-      if (opts.familySafeOnly || opts.sort === 'cultural') {
-        const total = opts.familySafeOnly ? items.length : countRow?.cnt || items.length;
-        return { items: items.slice(offset, offset + pageSize), total };
-      }
-
-      return { items, total: countRow?.cnt || items.length };
+      return { items, total: totalCount || items.length };
     } catch {
       // Fall back smoothly to embedded corpus
     }
@@ -431,11 +520,13 @@ export function computePairDnaScore(
   return { matchPercent: normalized, sharedTraits };
 }
 
-async function getPoolForMatching(db: D1DatabaseLike | null): Promise<MediaItem[]> {
+async function getPoolForMatching(db: D1DatabaseLike | null, lang: LangCode = 'en'): Promise<MediaItem[]> {
   if (db) {
     try {
+      const built = buildCulturalOrderClause(lang);
       const res = await db
-        .prepare('SELECT * FROM media_items ORDER BY worth_score DESC LIMIT 450')
+        .prepare(`SELECT * FROM media_items ${built.sql} LIMIT 450`)
+        .bind(...built.orderParams)
         .all<DbRow>();
       if (res.results && res.results.length > 20) {
         return res.results.map(rowToItem);
@@ -449,24 +540,28 @@ async function getPoolForMatching(db: D1DatabaseLike | null): Promise<MediaItem[
 
 export async function getCrossMediaDnaMatches(
   db: D1DatabaseLike | null,
-  source: MediaItem
+  source: MediaItem,
+  lang: LangCode = 'en'
 ): Promise<DnaMatchResult[]> {
-  const pool = await getPoolForMatching(db);
+  const pool = await getPoolForMatching(db, lang);
+  const ed = EDITIONS[lang];
   const otherTypes: MediaType[] = (['movie', 'series', 'anime', 'game', 'book'] as MediaType[]).filter(
     (t) => t !== source.type
   );
 
   const matches: DnaMatchResult[] = [];
   for (const targetType of otherTypes) {
-    let best: DnaMatchResult | null = null;
+    let best: { res: DnaMatchResult; rank: number } | null = null;
     for (const candidate of pool) {
       if (candidate.type !== targetType || candidate.slug === source.slug) continue;
       const { matchPercent, sharedTraits } = computePairDnaScore(source, candidate);
-      if (!best || matchPercent > best.matchPercent) {
-        best = { item: candidate, matchPercent, sharedTraits };
+      const cultureTieBreak = ed.nativeCountries.includes(candidate.originCountry) ? 2 : candidate.cultureTags?.includes(lang) ? 1 : 0;
+      const rank = matchPercent + cultureTieBreak;
+      if (!best || rank > best.rank) {
+        best = { res: { item: candidate, matchPercent, sharedTraits }, rank };
       }
     }
-    if (best) matches.push(best);
+    if (best) matches.push(best.res);
   }
   return matches.sort((a, b) => b.matchPercent - a.matchPercent);
 }
@@ -529,14 +624,24 @@ export async function getTodayPulse(db: D1DatabaseLike | null, lang: LangCode): 
   if (db) {
     try {
       const rows = await db
-        .prepare('SELECT * FROM media_items ORDER BY year DESC, updated_at DESC, worth_score DESC LIMIT 36')
+        .prepare('SELECT * FROM media_items ORDER BY year DESC, updated_at DESC, worth_score DESC LIMIT 90')
         .all<DbRow>();
       if (rows.results?.length) {
-        return rows.results.map(rowToItem);
+        const list = rows.results.map(rowToItem);
+        list.sort((a, b) => {
+          const aNative = EDITIONS[lang].nativeCountries.includes(a.originCountry) ? 4 : 0;
+          const bNative = EDITIONS[lang].nativeCountries.includes(b.originCountry) ? 4 : 0;
+          return (b.year + bNative) - (a.year + aNative) || culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang);
+        });
+        return list.slice(0, 36);
       }
     } catch {}
   }
-  const items = [...FALLBACK_CORPUS].sort((a, b) => b.year - a.year || culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang));
+  const items = [...FALLBACK_CORPUS].sort((a, b) => {
+    const aNative = EDITIONS[lang].nativeCountries.includes(a.originCountry) ? 4 : 0;
+    const bNative = EDITIONS[lang].nativeCountries.includes(b.originCountry) ? 4 : 0;
+    return (b.year + bNative) - (a.year + aNative) || culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang);
+  });
   return items.slice(0, 36);
 }
 
@@ -572,23 +677,34 @@ export async function getCatalogCounts(db: D1DatabaseLike | null): Promise<{
 export async function getSitemapMediaSlugs(
   db: D1DatabaseLike | null,
   page: number,
-  pageSize = 1000
-): Promise<Array<{ slug: string; updatedAt: string }>> {
+  pageSize = 1000,
+  lang: LangCode = 'en'
+): Promise<Array<{ slug: string; updatedAt: string; isNative: boolean }>> {
   const offset = (Math.max(1, page) - 1) * pageSize;
+  const ed = EDITIONS[lang];
   if (db) {
     try {
+      const built = buildCulturalOrderClause(lang);
       const rows = await db
-        .prepare('SELECT slug, updated_at FROM media_items ORDER BY worth_score DESC LIMIT ? OFFSET ?')
-        .bind(pageSize, offset)
-        .all<{ slug: string; updated_at: string }>();
+        .prepare(`SELECT slug, updated_at, origin_country, culture_tags_json FROM media_items ${built.sql} LIMIT ? OFFSET ?`)
+        .bind(...built.orderParams, pageSize, offset)
+        .all<{ slug: string; updated_at: string; origin_country: string; culture_tags_json?: string | null }>();
       if (rows.results?.length) {
-        return rows.results.map((r) => ({ slug: r.slug, updatedAt: r.updated_at }));
+        return rows.results.map((r) => ({
+          slug: r.slug,
+          updatedAt: r.updated_at,
+          isNative: ed.nativeCountries.includes(r.origin_country) || (r.culture_tags_json || '').includes(`"${lang}"`),
+        }));
       }
     } catch {}
   }
-  return FALLBACK_CORPUS.slice(offset, offset + pageSize).map((i) => ({
+  const sorted = [...FALLBACK_CORPUS].sort(
+    (a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang)
+  );
+  return sorted.slice(offset, offset + pageSize).map((i) => ({
     slug: i.slug,
     updatedAt: i.updatedAt,
+    isNative: ed.nativeCountries.includes(i.originCountry) || Boolean(i.cultureTags?.includes(lang) && i.cultureTags.length <= 3),
   }));
 }
 

@@ -10,8 +10,10 @@ export interface EditionConfig {
   shortCode: string;
   dir: 'ltr' | 'rtl';
   hreflang: string;
+  ogLocale: string;
   defaultRegion: RegionCode;
   regions: RegionCode[];
+  nativeCountries: string[];
   providerPriority: string[];
   culturalFocusLabel: string;
 }
@@ -25,8 +27,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'EN',
     dir: 'ltr',
     hreflang: 'en',
+    ogLocale: 'en_US',
     defaultRegion: 'US',
     regions: ['US'],
+    nativeCountries: ['US', 'GB', 'AU', 'CA', 'NZ'],
     providerPriority: ['Netflix', 'Max', 'Disney+', 'Amazon Prime Video', 'Apple TV+', 'Steam'],
     culturalFocusLabel: 'US, UK & Global Cinema, Series, Games & Books',
   },
@@ -38,8 +42,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'AR',
     dir: 'rtl',
     hreflang: 'ar',
+    ogLocale: 'ar_EG',
     defaultRegion: 'EG',
     regions: ['EG', 'SA'],
+    nativeCountries: ['EG', 'SA', 'AE', 'LB', 'MA', 'SY', 'JO', 'KW', 'TN'],
     providerPriority: ['Shahid VIP', 'Watch IT', 'OSN+', 'Yango Play', 'Netflix'],
     culturalFocusLabel: 'مصر والسعودية والخليج — السينما، دراما رمضان، الكتب والأنمي والألعاب',
   },
@@ -51,8 +57,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'ES',
     dir: 'ltr',
     hreflang: 'es',
+    ogLocale: 'es_ES',
     defaultRegion: 'ES',
     regions: ['ES'],
+    nativeCountries: ['ES', 'MX', 'AR', 'CO', 'CL', 'PE'],
     providerPriority: ['Netflix', 'Movistar+', 'Max', 'ViX', 'Amazon Prime Video'],
     culturalFocusLabel: 'España y Latinoamérica — Cine, Series, Anime, Juegos y Libros',
   },
@@ -64,8 +72,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'FR',
     dir: 'ltr',
     hreflang: 'fr',
+    ogLocale: 'fr_FR',
     defaultRegion: 'FR',
     regions: ['FR'],
+    nativeCountries: ['FR', 'BE', 'CH', 'CA'],
     providerPriority: ['Canal+', 'Netflix', 'Amazon Prime Video', 'Disney+', 'Crunchyroll'],
     culturalFocusLabel: 'France & Francophonie — Cinéma, Séries, Manga, Jeux & Livres',
   },
@@ -77,8 +87,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'DE',
     dir: 'ltr',
     hreflang: 'de',
+    ogLocale: 'de_DE',
     defaultRegion: 'DE',
     regions: ['DE'],
+    nativeCountries: ['DE', 'AT', 'CH'],
     providerPriority: ['WOW', 'RTL+', 'Amazon Prime Video', 'Netflix', 'Steam'],
     culturalFocusLabel: 'Deutschland, Österreich & Schweiz — Filme, Serien, Games & Bücher',
   },
@@ -90,8 +102,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'PT',
     dir: 'ltr',
     hreflang: 'pt',
+    ogLocale: 'pt_BR',
     defaultRegion: 'BR',
     regions: ['BR'],
+    nativeCountries: ['BR', 'PT'],
     providerPriority: ['Globoplay', 'Netflix', 'Amazon Prime Video', 'Max', 'Crunchyroll'],
     culturalFocusLabel: 'Brasil & Portugal — Filmes, Séries, Animes, Jogos & Livros',
   },
@@ -103,8 +117,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'HI',
     dir: 'ltr',
     hreflang: 'hi',
+    ogLocale: 'hi_IN',
     defaultRegion: 'IN',
     regions: ['IN'],
+    nativeCountries: ['IN'],
     providerPriority: ['JioCinema', 'Disney+ Hotstar', 'Netflix', 'Amazon Prime Video', 'ZEE5'],
     culturalFocusLabel: 'भारत — बॉलीवुड, टॉलीवुड, सीरीज़, एनीमे, गेम्स और किताबें',
   },
@@ -116,8 +132,10 @@ export const EDITIONS: Record<LangCode, EditionConfig> = {
     shortCode: 'JA',
     dir: 'ltr',
     hreflang: 'ja',
+    ogLocale: 'ja_JP',
     defaultRegion: 'JP',
     regions: ['JP'],
+    nativeCountries: ['JP'],
     providerPriority: ['U-NEXT', 'Crunchyroll', 'Netflix', 'Amazon Prime Video', 'Steam'],
     culturalFocusLabel: '日本 — アニメ・映画・ドラマ・ゲーム・書籍の総合データベース',
   },

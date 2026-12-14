@@ -22,13 +22,13 @@ const defaultRegion = edition.defaultRegion;
 // Pick 1 flagship title per medium tailored to the active edition's culture
 const showcase: MediaItem[] = [];
 for (const mt of MEDIA_TYPES) {
-  const res = await queryMedia(db, { lang, type: mt.slug, sort: 'cultural', page: 1, pageSize: 1 });
+  const res = await queryMedia(db, { lang, type: mt.slug, sort: 'cultural', page: 1, pageSize: 1, skipCount: true });
   if (res.items[0]) showcase.push(res.items[0]);
 }
 
-const regionalRes = await queryMedia(db, { lang, region: defaultRegion, sort: 'cultural', page: 1, pageSize: 8 });
-const catalogRes = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 24 });
-const dealsRes = await queryMedia(db, { lang, dealsOnly: true, sort: 'deals', page: 1, pageSize: 4 });
+const regionalRes = await queryMedia(db, { lang, region: defaultRegion, sort: 'cultural', page: 1, pageSize: 8, skipCount: true });
+const catalogRes = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 24, skipCount: true });
+const dealsRes = await queryMedia(db, { lang, dealsOnly: true, sort: 'deals', page: 1, pageSize: 4, skipCount: true });
 const vsPairs = await getTopComparisonPairs(db, lang, 8);
 
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;

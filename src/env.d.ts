@@ -34,6 +34,9 @@ declare global {
       envVars: Record<string, string | undefined>;
       runtime?: {
         env?: RuntimeEnv;
+        ctx?: {
+          waitUntil: (promise: Promise<unknown>) => void;
+        };
       };
     }
   }

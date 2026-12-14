@@ -6,7 +6,7 @@ export const GET: APIRoute = async (context) => {
   const page = Math.max(1, Number(context.params.page || 1) || 1);
   const { lang, db } = context.locals;
   const base = `https://${EDITIONS[lang].host}`;
-  const rows = await getSitemapMediaSlugs(db, page, 1000);
+  const rows = await getSitemapMediaSlugs(db, page, 1000, lang);
 
   const urls = rows
     .map((r) => {
@@ -14,7 +14,8 @@ export const GET: APIRoute = async (context) => {
       const alternates = getSubdomainHreflangs(p)
         .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
         .join('\n');
-      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${r.updatedAt}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.75</priority>\n${alternates}\n  </url>`;
+      const priority = r.isNative ? '0.90' : '0.70';
+      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${r.updatedAt}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`;
     })
     .join('\n');
 

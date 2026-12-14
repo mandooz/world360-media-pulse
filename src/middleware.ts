@@ -21,9 +21,32 @@ export const onRequest = defineMiddleware(async (context, next) => {
     ADMIN_PASSPHRASE: typeof runtimeEnv?.ADMIN_PASSPHRASE === 'string' ? runtimeEnv.ADMIN_PASSPHRASE : undefined,
   };
 
+  const pathname = url.pathname;
+  const isCacheableGet =
+    context.request.method === 'GET' &&
+    !url.hostname.includes('localhost') &&
+    !url.hostname.includes('127.0.0.1') &&
+    !pathname.startsWith('/admin') &&
+    !pathname.startsWith('/api/') &&
+    !pathname.startsWith('/watchlist') &&
+    !pathname.startsWith('/search');
+
+  const edgeCache = isCacheableGet
+    ? (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default
+    : undefined;
+  const cacheKey = isCacheableGet ? new Request(url.toString(), { method: 'GET' }) : null;
+
+  if (edgeCache && cacheKey) {
+    try {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) return hit;
+    } catch {
+      // Non-fatal in environments without Cache API support
+    }
+  }
+
   const response = await next();
 
-  const pathname = url.pathname;
   if (
     context.request.method === 'GET' &&
     response.status === 200 &&
@@ -32,13 +55,27 @@ export const onRequest = defineMiddleware(async (context, next) => {
   ) {
     const headers = new Headers(response.headers);
     if (!headers.has('Cache-Control')) {
-      headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+      headers.set('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
     }
-    return new Response(response.body, {
+    if (!headers.has('Vary')) {
+      headers.set('Vary', 'Accept-Encoding');
+    }
+    const cacheableResponse = new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
       headers,
     });
+
+    if (edgeCache && cacheKey && isCacheableGet) {
+      try {
+        const putPromise = edgeCache.put(cacheKey, cacheableResponse.clone()).catch(() => {});
+        context.locals.runtime?.ctx?.waitUntil?.(putPromise);
+      } catch {
+        // Non-fatal
+      }
+    }
+
+    return cacheableResponse;
   }
 
   return response;

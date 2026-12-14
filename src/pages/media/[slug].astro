@@ -27,7 +27,7 @@ if (!item) {
 const copy = getLocalizedCopy(item, lang);
 const typeCfg = MEDIA_TYPES.find((m) => m.slug === item.type);
 const typeLabel = typeCfg?.labels[lang] || item.type;
-const dnaMatches = await getCrossMediaDnaMatches(db, item);
+const dnaMatches = await getCrossMediaDnaMatches(db, item, lang);
 const orderedProviders = prioritizeProvidersForEdition(item, lang);
 const canonicalPath = `/media/${item.slug}`;
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;

@@ -34,7 +34,17 @@ const SUBDOMAIN_HOSTS = [
   'ja.media.world360hub.com',
 ];
 
-const REGION_ROTATION = ['US', 'EG', 'SA', 'ES', 'FR', 'DE', 'BR', 'IN', 'JP'];
+const TMDB_CULTURE_ROTATION = [
+  { lang: 'ar', country: 'EG', region: 'EG', locale: 'ar-EG', verdictPrefix: 'يستاهل وقتك' },
+  { lang: 'ar', country: 'SA', region: 'SA', locale: 'ar-SA', verdictPrefix: 'يستاهل وقتك' },
+  { lang: 'es', country: 'ES', region: 'ES', locale: 'es-ES', verdictPrefix: 'Vale tu tiempo' },
+  { lang: 'fr', country: 'FR', region: 'FR', locale: 'fr-FR', verdictPrefix: 'Vaut votre temps' },
+  { lang: 'de', country: 'DE', region: 'DE', locale: 'de-DE', verdictPrefix: 'Lohnt sich' },
+  { lang: 'pt', country: 'BR', region: 'BR', locale: 'pt-BR', verdictPrefix: 'Vale seu tempo' },
+  { lang: 'hi', country: 'IN', region: 'IN', locale: 'hi-IN', verdictPrefix: 'देखने लायक' },
+  { lang: 'ja', country: 'JP', region: 'JP', locale: 'ja-JP', verdictPrefix: '観る価値あり' },
+  { lang: 'en', country: 'US', region: 'US', locale: 'en-US', verdictPrefix: 'Worth Your Time' },
+] as const;
 const OL_ROTATION = [
   { culture: 'ar', country: 'EG', q: 'Arabic literature novel' },
   { culture: 'hi', country: 'IN', q: 'Indian fiction literature' },
@@ -159,6 +169,7 @@ async function upsertRow(
     sourceId: string;
     sourceUrl: string;
     tagline: string;
+    translations?: Record<string, { title?: string; tagline?: string; verdict?: string; spoilerFreeHook?: string }>;
   }
 ) {
   const now = new Date().toISOString();
@@ -166,7 +177,7 @@ async function upsertRow(
     .join(' ')
     .toLowerCase()
     .slice(0, 600);
-  const translations = {
+  const translations = row.translations || {
     en: { tagline: row.tagline, verdict: `${row.worthScore}/100 Worth Your Time`, spoilerFreeHook: row.runtimeLabel },
   };
 
@@ -391,43 +402,68 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
   }
   await bumpCursor(env.DB, 'openlibrary', olIdx + 1, olAdded);
 
-  // 5. Optional TMDB regional rotation (Movies & Series across all 9 countries)
+  // 5. Optional TMDB regional rotation (Movies & Series across all 8 native languages & cultures)
   if (env.TMDB_API_KEY) {
     const tmdbTick = await getCursor(env.DB, 'tmdb_tick');
-    const reg = REGION_ROTATION[tmdbTick % REGION_ROTATION.length];
-    const page = Math.floor(tmdbTick / REGION_ROTATION.length) + 1;
+    const spec = TMDB_CULTURE_ROTATION[tmdbTick % TMDB_CULTURE_ROTATION.length];
+    const page = (Math.floor(tmdbTick / TMDB_CULTURE_ROTATION.length) % 10) + 1;
     for (const kind of ['movie', 'tv'] as const) {
       const tmdb = await fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; adult?: boolean; overview?: string }> }>(
-        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&watch_region=${reg}&sort_by=popularity.desc&page=${page}`
+        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&with_original_language=${spec.lang}&language=${spec.locale}&sort_by=popularity.desc&page=${page}`
       );
       for (const item of (tmdb?.results || []).slice(0, 12)) {
         if (!item.poster_path) continue;
-        const title = item.title || item.name || `TMDB ${item.id}`;
-        const slug = slugify(`tmdb-${kind}-${title}`);
-        const score = Math.round((item.vote_average || 7.4) * 10);
+        const localizedTitle = item.title || item.name || `TMDB ${item.id}`;
+        const origTitle = item.original_title || item.original_name || localizedTitle;
+        const latinSeed = slugify(origTitle) || slugify(localizedTitle);
+        const slug = latinSeed
+          ? `tmdb-${kind === 'movie' ? 'm' : 'tv'}-${latinSeed}-${item.id}`.slice(0, 64)
+          : `tmdb-${spec.lang}-${kind === 'movie' ? 'm' : 'tv'}-${item.id}`;
+        const score = Math.min(95, Math.max(66, Math.round((item.vote_average || 7.4) * 10)));
+        const worthScore = Math.min(96, Math.max(70, score + 3));
+        const year = Number((item.release_date || item.first_air_date || '2024').slice(0, 4)) || 2024;
+        const tagline = (item.overview || localizedTitle).replace(/\s+/g, ' ').trim().slice(0, 160);
+        const translations: Record<string, { title?: string; tagline?: string; verdict?: string; spoilerFreeHook?: string }> = {
+          [spec.lang]: {
+            title: localizedTitle,
+            tagline,
+            verdict: `${spec.verdictPrefix} ${worthScore}/100`,
+            spoilerFreeHook: `${year}`,
+          },
+        };
+        if (spec.lang !== 'en') {
+          translations.en = {
+            title: origTitle,
+            tagline: `${origTitle} (${year})`,
+            verdict: `${worthScore}/100 Worth Your Time`,
+            spoilerFreeHook: `${year}`,
+          };
+        }
+
         await upsertRow(env.DB, {
           slug,
           type: kind === 'movie' ? 'movie' : 'series',
-          title,
-          originalTitle: item.original_title || item.original_name,
-          year: Number((item.release_date || item.first_air_date || '2024').slice(0, 4)) || 2024,
+          title: spec.lang === 'en' ? localizedTitle : origTitle,
+          originalTitle: origTitle,
+          year,
           runtimeLabel: kind === 'movie' ? 'Feature Film' : 'Series',
           posterUrl: `https://image.tmdb.org/t/p/w780${item.poster_path}`,
           backdropUrl: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : undefined,
           genres: ['Cinema', 'Trending'],
           creators: ['TMDB Catalog'],
-          originCountry: reg,
-          worthScore: Math.min(96, Math.max(70, score + 3)),
+          originCountry: spec.country,
+          worthScore,
           communityScore: score,
           stats: inferStats(['Drama'], kind === 'movie' ? 'movie' : 'series', score, item.adult),
-          regions: ['US', reg],
-          cultureTags: ['en', reg === 'EG' || reg === 'SA' ? 'ar' : reg.toLowerCase()],
+          regions: spec.lang === 'ar' ? ['EG', 'SA'] : [spec.region],
+          cultureTags: [spec.lang],
           trendStatus: 'rising',
           providers: [{ name: 'TMDB Official Watch', type: 'stream', url: `https://www.themoviedb.org/${kind}/${item.id}/watch` }],
           sourcePlatform: 'TMDB',
           sourceId: String(item.id),
           sourceUrl: `https://www.themoviedb.org/${kind}/${item.id}`,
-          tagline: (item.overview || title).slice(0, 140),
+          tagline,
+          translations,
         });
         newSlugs.push(slug);
       }
