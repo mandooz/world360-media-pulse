@@ -1,0 +1,105 @@
+{
+  "slug": "book-atomic-habits",
+  "type": "book",
+  "title": "Atomic Habits",
+  "year": 2018,
+  "runtimeLabel": "320 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/12539702-L.jpg",
+  "genres": [
+    "Non-Fiction",
+    "Psychology",
+    "Self-Growth"
+  ],
+  "creators": [
+    "James Clear"
+  ],
+  "originCountry": "US",
+  "worthScore": 91,
+  "communityScore": 89,
+  "worthTier": "strong-pick",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 20,
+    "depth": 86,
+    "action": 15,
+    "heart": 78,
+    "familySafe": 99,
+    "rewatchability": 95
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "cozy-healing"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "IN",
+    "BR",
+    "ES",
+    "DE"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL17930368W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL17930368W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Atomic Habits",
+      "tagline": "Actionable micro-systems showing how 1% daily compounding reshapes identity and work.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Non-Fiction & Psychology · 320 pages"
+    },
+    "ar": {
+      "title": "Atomic Habits",
+      "tagline": "منهج عملي مدهش يوضح كيف تصنع العادات الصغيرة تحولات جذرية في حياتك.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "es": {
+      "title": "Atomic Habits",
+      "tagline": "libro de Non-Fiction · Psychology por James Clear (2018) · Índice 91/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "fr": {
+      "title": "Atomic Habits",
+      "tagline": "livre (Non-Fiction · Psychology) signé James Clear (2018) · Note 91/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "de": {
+      "title": "Atomic Habits",
+      "tagline": "Buch (Non-Fiction · Psychology) von James Clear (2018) · Zeit-Wert 91/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "pt": {
+      "title": "Atomic Habits",
+      "tagline": "livro de Non-Fiction · Psychology por James Clear (2018) · Nota 91/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "hi": {
+      "title": "Atomic Habits",
+      "tagline": "James Clear की Non-Fiction · Psychology किताब (2018) — वर्थ स्कोर 91/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    },
+    "ja": {
+      "title": "Atomic Habits",
+      "tagline": "James ClearによるNon-Fiction · Psychology書籍（2018年）· 満足度 91/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "Non-Fiction · Psychology · 320 pages"
+    }
+  }
+}

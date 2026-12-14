@@ -1,0 +1,116 @@
+{
+  "slug": "parasite",
+  "type": "movie",
+  "title": "Parasite",
+  "year": 2019,
+  "runtimeLabel": "2h 12m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Parasite+2019+official+trailer",
+  "genres": [
+    "Thriller",
+    "Drama",
+    "Dark Comedy"
+  ],
+  "creators": [
+    "Bong Joon-ho"
+  ],
+  "originCountry": "KR",
+  "worthScore": 96,
+  "communityScore": 92,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 93,
+    "depth": 94,
+    "action": 48,
+    "heart": 62,
+    "familySafe": 40,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "moral-ambiguity",
+    "psychological-thriller",
+    "dystopian-rebellion"
+  ],
+  "pacing": "relentless",
+  "tone": "satirical",
+  "regions": [
+    "US",
+    "FR",
+    "ES",
+    "JP",
+    "BR",
+    "DE"
+  ],
+  "regionalRank": {
+    "FR": 3,
+    "ES": 3,
+    "JP": 3
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Hulu / Max",
+      "type": "stream",
+      "url": "https://www.hulu.com/"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Parasite%202019",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Parasite",
+      "tagline": "Razor-sharp social satire that pivots seamlessly into a razor-taut thriller.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Thriller & Drama · 2h 12m"
+    },
+    "ar": {
+      "title": "طفيلي (Parasite)",
+      "tagline": "كوميديا سوداء حادة عن الفوارق الطبقية تتحول إلى تشويق لا يرحم.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تشويق · دراما · 2h 12m"
+    },
+    "es": {
+      "title": "Parasite",
+      "tagline": "Sátira social impecable que muta en un thriller de tensión quirúrgica.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Thriller · Drama · 2h 12m"
+    },
+    "fr": {
+      "title": "Parasite",
+      "tagline": "Satire sociale mordante qui bascule dans un thriller d’une précision folle.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Thriller · Drame · 2h 12m"
+    },
+    "de": {
+      "title": "Parasite",
+      "tagline": "Messerscharfe Gesellschaftssatire, die nahtlos zum Nerventhriller kippt.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Thriller · Drama · 2h 12m"
+    },
+    "pt": {
+      "title": "Parasite",
+      "tagline": "Sátira social cirúrgica que se transforma em suspense implacável.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Suspense · Drama · 2h 12m"
+    },
+    "hi": {
+      "title": "Parasite",
+      "tagline": "वर्ग-भेद पर तीखा व्यंग्य जो अचानक धारदार थ्रिलर में बदल जाता है।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "थ्रिलर · ड्रामा · 2h 12m"
+    },
+    "ja": {
+      "title": "パラサイト 半地下の家族",
+      "tagline": "格差社会への痛烈な風刺から一転、予測不能なサスペンスへと雪崩れ込む傑作。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "サスペンス · ドラマ · 2h 12m"
+    }
+  }
+}

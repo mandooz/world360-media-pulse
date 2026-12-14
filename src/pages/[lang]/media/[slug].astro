@@ -1,0 +1,300 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EmotionalRadar from '@/components/EmotionalRadar.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { SUPPORTED_LANGS, localePath } from '@/config/i18n';
+import { DNA_TRAIT_LABELS, MEDIA_TYPES, REGIONS, SITE_CONFIG } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { getAllMedia, getCrossMediaDnaMatches, getLocalizedCopy } from '@/lib/media';
+import type { LangCode, MediaItem } from '@/types/media';
+
+export function getStaticPaths() {
+  const all = getAllMedia();
+  const paths: Array<{
+    params: { lang: LangCode; slug: string };
+    props: { lang: LangCode; item: MediaItem };
+  }> = [];
+
+  for (const lang of SUPPORTED_LANGS) {
+    for (const item of all) {
+      paths.push({
+        params: { lang, slug: item.slug },
+        props: { lang, item },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  lang: LangCode;
+  item: MediaItem;
+}
+
+const { lang, item } = Astro.props;
+const t = getUi(lang);
+const copy = getLocalizedCopy(item, lang);
+const typeCfg = MEDIA_TYPES.find((m) => m.slug === item.type);
+const typeLabel = typeCfg?.labels[lang] || item.type;
+const dnaMatches = getCrossMediaDnaMatches(item);
+const canonicalPath = localePath(lang, `media/${item.slug}`);
+const pageUrl = `${SITE_CONFIG.url}${canonicalPath}`;
+const isLandscape = item.type === 'game';
+
+const tierLabelMap = {
+  'must-experience': t.tierMustExperience,
+  'strong-pick': t.tierStrongPick,
+  'niche-gem': t.tierNicheGem,
+  'mood-pick': t.tierMoodPick,
+};
+
+const schemaTypeMap = {
+  movie: 'Movie',
+  series: 'TVSeries',
+  anime: 'TVSeries',
+  game: 'VideoGame',
+  book: 'Book',
+};
+
+const itemSchema = {
+  '@context': 'https://schema.org',
+  '@type': schemaTypeMap[item.type] || 'CreativeWork',
+  name: copy.displayTitle,
+  description: copy.tagline,
+  image: item.posterUrl,
+  datePublished: String(item.year),
+  genre: item.genres,
+  inLanguage: lang,
+  url: pageUrl,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: (item.worthScore / 10).toFixed(1),
+    bestRating: '10',
+    worstRating: '1',
+    ratingCount: 120,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.breadcrumbHome, item: `${SITE_CONFIG.url}${localePath(lang)}` },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: typeLabel,
+      item: `${SITE_CONFIG.url}${localePath(lang, typeCfg?.routeSegment || 'movies')}`,
+    },
+    { '@type': 'ListItem', position: 3, name: copy.displayTitle, item: pageUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${copy.displayTitle} (${item.year}) — ${t.worthTitle}`}
+  description={`${copy.tagline} ${copy.verdict}`}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={item.posterUrl}
+  jsonLd={[itemSchema, breadcrumbSchema]}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localePath(lang)}>{t.breadcrumbHome}</a> /{' '}
+    <a href={localePath(lang, typeCfg?.routeSegment || 'movies')}>{typeLabel}</a> /{' '}
+    <span>{copy.displayTitle}</span>
+  </nav>
+
+  <div class="detail-layout">
+    <article>
+      <header class="panel">
+        <div class="detail-hero-grid">
+          <div class={`detail-poster-box ${isLandscape ? 'is-landscape' : ''}`}>
+            <img src={item.posterUrl} alt={copy.displayTitle} data-fallback="/images/poster-fallback.svg" />
+          </div>
+
+          <div style="min-width:0;">
+            <div class="chip-row" style="margin-bottom:0.7rem;">
+              <span class="type-pill">{typeLabel}</span>
+              <span class="worth-badge tier-top">{t.worthScoreLabel}: {item.worthScore}/100</span>
+              <span class="tag">{tierLabelMap[item.worthTier]}</span>
+            </div>
+
+            <h1 style="margin:0 0 0.45rem; font-size:clamp(1.5rem, 3.2vw, 2.25rem);">
+              {copy.displayTitle}
+            </h1>
+            {item.originalTitle && item.originalTitle !== copy.displayTitle && (
+              <div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.65rem;">
+                {item.originalTitle}
+              </div>
+            )}
+
+            <p style="font-size:1.03rem; color:var(--text-muted); margin-top:0;">{copy.tagline}</p>
+
+            <div class="tag-row" style="margin-bottom:1rem;">
+              <span class="tag">{item.year}</span>
+              <span class="tag">{item.runtimeLabel}</span>
+              <span class="tag">{t.creatorsLabel}: {item.creators.join(', ')}</span>
+              {item.genres.map((g) => (
+                <span class="tag">{g}</span>
+              ))}
+            </div>
+
+            <div class="tag-row" style="margin-bottom:1rem;">
+              {item.dnaTraits.map((tr) => (
+                <span class="tag" style="color:var(--accent); border-color:var(--border-glow);">
+                  {DNA_TRAIT_LABELS[tr]?.[lang] || tr}
+                </span>
+              ))}
+            </div>
+
+            {item.trailerSearchUrl && !item.trailerYoutubeId && (
+              <a
+                href={item.trailerSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="btn btn-outline"
+              >
+                <SvgIcon name="play" size={16} />
+                <span>{t.trailerWatch}</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <ShareBar title={`${copy.displayTitle} (${item.year}) — ${t.siteName}`} url={pageUrl} lang={lang} />
+      </header>
+
+      <!-- Worth Your Time + Emotional Radar -->
+      <section class="panel">
+        <div class="section-head" style="margin-bottom:1rem;">
+          <div>
+            <h2 style="margin:0;">{t.emoTitle}</h2>
+            <p class="section-sub">{t.emoSpoilerFree}</p>
+          </div>
+          <span class="worth-badge tier-top">{tierLabelMap[item.worthTier]}</span>
+        </div>
+
+        <p style="margin-top:0; margin-bottom:1.2rem; font-weight:600; color:var(--text);">
+          {copy.verdict}
+        </p>
+
+        <EmotionalRadar emotions={item.emotions} lang={lang} />
+      </section>
+
+      <AdSlot slot="inArticleNative" />
+
+      {item.trailerYoutubeId && (
+        <section class="panel">
+          <h2 style="display:flex; align-items:center; gap:0.5rem;">
+            <SvgIcon name="play" size={18} />
+            <span>{t.trailerWatch}</span>
+          </h2>
+          <div class="trailer-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${item.trailerYoutubeId}`}
+              title={`${copy.displayTitle} trailer`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            />
+          </div>
+        </section>
+      )}
+
+      <!-- Cross-Media Story DNA Matches -->
+      <section class="panel">
+        <h2 style="display:flex; align-items:center; gap:0.5rem;">
+          <SvgIcon name="dna" size={19} />
+          <span>{t.dnaMatchedAcross}</span>
+        </h2>
+        <p class="section-sub" style="margin-bottom:1rem;">{t.dnaPreviewSub}</p>
+
+        <div class="dna-grid">
+          {dnaMatches.map((m) => {
+            const mCopy = getLocalizedCopy(m.item, lang);
+            const mType = MEDIA_TYPES.find((mt) => mt.slug === m.item.type)?.labels[lang] || m.item.type;
+            return (
+              <a href={localePath(lang, `media/${m.item.slug}`)} class="dna-card">
+                <img
+                  src={m.item.posterUrl}
+                  alt={mCopy.displayTitle}
+                  class="dna-thumb"
+                  loading="lazy"
+                  data-fallback="/images/poster-fallback.svg"
+                />
+                <div style="min-width:0; flex:1;">
+                  <span class="dna-match-pill">{m.matchPercent}% {t.dnaMatchPercent} · {mType}</span>
+                  <div style="font-weight:800; font-size:0.95rem;">{mCopy.displayTitle}</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">
+                    {t.dnaSharedSignals}: {m.sharedTraits.slice(0, 2).map((st) => DNA_TRAIT_LABELS[st]?.[lang] || st).join(' · ')}
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    </article>
+
+    <!-- Legal Where to Watch / Play / Read Sidebar -->
+    <aside>
+      <div class="panel">
+        <h2 style="display:flex; align-items:center; gap:0.45rem;">
+          <SvgIcon name="shield" size={18} />
+          <span>{t.whereToTitle}</span>
+        </h2>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">{t.whereToSub}</p>
+
+        {item.dealInfo && item.dealInfo.savingsPct > 0 && (
+          <div style="padding:0.7rem 0.85rem; border-radius:12px; background:rgba(245, 158, 11, 0.14); border:1px solid var(--border-glow); margin-bottom:0.85rem; font-size:0.86rem;">
+            <strong>{t.dealBadge}: {item.dealInfo.salePrice}</strong>{' '}
+            <span style="text-decoration:line-through; color:var(--text-muted);">{item.dealInfo.normalPrice}</span>{' '}
+            <span>(-{item.dealInfo.savingsPct}%)</span>
+          </div>
+        )}
+
+        <div class="provider-list">
+          {item.providers.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" class="provider-btn">
+              <span>{p.name}</span>
+              <span style="display:inline-flex; align-items:center; gap:0.35rem; color:var(--accent); font-size:0.78rem;">
+                {p.badge && <span>{p.badge}</span>}
+                <SvgIcon name="external" size={14} />
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1.1rem 0;" />
+
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.55rem; font-size:0.85rem;">
+          <li><strong>{t.worthScoreLabel}:</strong> {item.worthScore} / 100</li>
+          <li><strong>{t.communityScoreLabel}:</strong> {item.communityScore} / 100</li>
+          <li><strong>{t.timeCommitmentLabel}:</strong> {item.runtimeLabel}</li>
+          <li>
+            <strong>{t.sourceLabel}:</strong>{' '}
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer nofollow">{item.sourcePlatform}</a>
+          </li>
+        </ul>
+
+        <div style="margin-top:1rem;">
+          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700; margin-bottom:0.4rem;">
+            {t.navTrending}:
+          </div>
+          <div class="tag-row">
+            {item.regions.map((rc) => {
+              const rObj = REGIONS.find((r) => r.code === rc);
+              return <span class="tag">{rc} · {rObj?.names[lang] || rc}</span>;
+            })}
+          </div>
+        </div>
+      </div>
+
+      <AdSlot slot="sidebarSquare" />
+    </aside>
+  </div>
+</BaseLayout>

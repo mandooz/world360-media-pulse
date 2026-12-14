@@ -1,0 +1,122 @@
+{
+  "slug": "el-hashashin",
+  "type": "series",
+  "title": "El Hashashin",
+  "originalTitle": "الحشاشين",
+  "year": 2024,
+  "runtimeLabel": "30 eps · Historical Epic",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMzBhZTM4ZTMtYzYwMi00ZGQwLTljNDEtZTVlNjYwYTZiODEzXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=مسلسل+الحشاشين+الإعلان+الرسمي",
+  "genres": [
+    "History",
+    "Drama",
+    "Intrigue"
+  ],
+  "creators": [
+    "Peter Mimi",
+    "Abdel Rahim Kamal"
+  ],
+  "originCountry": "EG",
+  "worthScore": 91,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 88,
+    "depth": 89,
+    "action": 80,
+    "heart": 66,
+    "familySafe": 60,
+    "rewatchability": 85
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "moral-ambiguity",
+    "epic-worldbuilding",
+    "psychological-thriller"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "EG": 1,
+    "SA": 1
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Watch IT",
+      "type": "stream",
+      "url": "https://www.watchit.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    },
+    {
+      "name": "Shahid / Yango Play",
+      "type": "stream",
+      "url": "https://shahid.mbc.net/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=El+Hashashin",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "El Hashashin",
+      "tagline": "Monumental Arabic historical series chronicling Hassan-i Sabbah and the fortress of Alamut.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "History & Drama · 30 eps · Historical Epic"
+    },
+    "ar": {
+      "title": "الحشاشين",
+      "tagline": "أضخم دراما تاريخية عربية عن حسن الصباح وقلعة آلموت وصراع الفكر والسلطة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تاريخ · دراما · 30 eps · Historical Epic"
+    },
+    "es": {
+      "title": "El Hashashin",
+      "tagline": "Monumental serie histórica árabe sobre Hassan-i Sabbah y la fortaleza de Alamut.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Historia · Drama · 30 eps · Historical Epic"
+    },
+    "fr": {
+      "title": "El Hashashin",
+      "tagline": "Grande fresque historique arabe autour de Hassan al-Sabbah et d’Alamut.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Histoire · Drame · 30 eps · Historical Epic"
+    },
+    "de": {
+      "title": "El Hashashin",
+      "tagline": "Arabisches Historien-Epos über Hassan-i Sabbah und die Festung Alamut.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Geschichte · Drama · 30 eps · Historical Epic"
+    },
+    "pt": {
+      "title": "El Hashashin",
+      "tagline": "Superprodução histórica árabe sobre Hassan-i Sabbah e a fortaleza de Alamut.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "História · Drama · 30 eps · Historical Epic"
+    },
+    "hi": {
+      "title": "El Hashashin",
+      "tagline": "हसन-ए-सबाह और अलमुत के किले की भव्य ऐतिहासिक अरब गाथा।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "इतिहास · ड्रामा · 30 eps · Historical Epic"
+    },
+    "ja": {
+      "title": "エル・ハシャシーン",
+      "tagline": "アラムート城塞を舞台に歴史の暗部を描いたアラブ圏最高峰の歴史大河ドラマ。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "歴史 · ドラマ · 30 eps · Historical Epic"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "limbo",
+  "type": "game",
+  "title": "LIMBO",
+  "year": 2011,
+  "runtimeLabel": "PC Steam Edition",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48000/header.jpg",
+  "genres": [
+    "Action",
+    "PC Game",
+    "Deal"
+  ],
+  "creators": [
+    "Steam Store"
+  ],
+  "originCountry": "US",
+  "worthScore": 88,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "underdog-triumph"
+  ],
+  "emotions": {
+    "suspense": 76,
+    "depth": 90,
+    "action": 93,
+    "heart": 70,
+    "familySafe": 65,
+    "rewatchability": 86
+  },
+  "tone": "epic",
+  "pacing": "relentless",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "BR",
+    "ES",
+    "SA"
+  ],
+  "trendStatus": "deal",
+  "dealInfo": {
+    "salePrice": "$1.24",
+    "normalPrice": "$12.49",
+    "savingsPct": 90,
+    "storeName": "Steam via CheapShark"
+  },
+  "providers": [
+    {
+      "name": "Steam (90% Off)",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=X9XEB%2Fw3H%2BmI80UYR458fzGB9zWEHde%2Bz2e8vPvNWl4%3D",
+      "badge": "$1.24"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=X9XEB%2Fw3H%2BmI80UYR458fzGB9zWEHde%2Bz2e8vPvNWl4%3D",
+  "updatedAt": "2026-12-14T02:52:32.546Z",
+  "translations": {
+    "en": {
+      "title": "LIMBO",
+      "tagline": "Steam Store · Action & PC Game game (2011) rated 88/100 Worth Your Time.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & PC Game · PC Steam Edition"
+    },
+    "ar": {
+      "title": "LIMBO",
+      "tagline": "لعبة أكشن · PC Game من إبداع Steam Store (2011) — تقييم الاستحقاق 88/100.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · PC Game · PC Steam Edition"
+    },
+    "es": {
+      "title": "LIMBO",
+      "tagline": "Videojuego de Acción · PC Game por Steam Store (2011) · Índice 88/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · PC Game · PC Steam Edition"
+    },
+    "fr": {
+      "title": "LIMBO",
+      "tagline": "Jeu (Action · PC Game) signé Steam Store (2011) · Note 88/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · PC Game · PC Steam Edition"
+    },
+    "de": {
+      "title": "LIMBO",
+      "tagline": "Spiel (Action · PC Game) von Steam Store (2011) · Zeit-Wert 88/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · PC Game · PC Steam Edition"
+    },
+    "pt": {
+      "title": "LIMBO",
+      "tagline": "Jogo de Ação · PC Game por Steam Store (2011) · Nota 88/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · PC Game · PC Steam Edition"
+    },
+    "hi": {
+      "title": "LIMBO",
+      "tagline": "Steam Store की एक्शन · PC Game गेम (2011) — वर्थ स्कोर 88/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · PC Game · PC Steam Edition"
+    },
+    "ja": {
+      "title": "LIMBO",
+      "tagline": "Steam Storeによるアクション · PC Gameゲーム（2011年）· 満足度 88/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · PC Game · PC Steam Edition"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "book-brave-new-world",
+  "type": "book",
+  "title": "Brave New World",
+  "year": 1932,
+  "runtimeLabel": "288 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/8231823-L.jpg",
+  "genres": [
+    "Sci-Fi",
+    "Dystopia",
+    "Satire"
+  ],
+  "creators": [
+    "Aldous Huxley"
+  ],
+  "originCountry": "US",
+  "worthScore": 92,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 74,
+    "depth": 95,
+    "action": 25,
+    "heart": 55,
+    "familySafe": 55,
+    "rewatchability": 88
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "cyberpunk-noir",
+    "moral-ambiguity"
+  ],
+  "pacing": "balanced",
+  "tone": "satirical",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "ES",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL64365W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL64365W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Brave New World",
+      "tagline": "Prophetic satire where pleasure and engineered distraction replace force as tools of control.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Dystopia · 288 pages"
+    },
+    "ar": {
+      "title": "Brave New World",
+      "tagline": "ديستوبيا ذكية تتنبأ بالسيطرة على البشر عبر الترفيه المصطنع لا القمع المباشر.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · Dystopia · 288 pages"
+    },
+    "es": {
+      "title": "Brave New World",
+      "tagline": "libro de Ciencia Ficción · Dystopia por Aldous Huxley (1932) · Índice 92/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Dystopia · 288 pages"
+    },
+    "fr": {
+      "title": "Brave New World",
+      "tagline": "livre (Science-Fiction · Dystopia) signé Aldous Huxley (1932) · Note 92/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Dystopia · 288 pages"
+    },
+    "de": {
+      "title": "Brave New World",
+      "tagline": "Buch (Sci-Fi · Dystopia) von Aldous Huxley (1932) · Zeit-Wert 92/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Dystopia · 288 pages"
+    },
+    "pt": {
+      "title": "Brave New World",
+      "tagline": "livro de Ficção Científica · Dystopia por Aldous Huxley (1932) · Nota 92/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Dystopia · 288 pages"
+    },
+    "hi": {
+      "title": "Brave New World",
+      "tagline": "Aldous Huxley की साइंस-फ़िक्शन · Dystopia किताब (1932) — वर्थ स्कोर 92/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · Dystopia · 288 pages"
+    },
+    "ja": {
+      "title": "Brave New World",
+      "tagline": "Aldous HuxleyによるSF · Dystopia書籍（1932年）· 満足度 92/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · Dystopia · 288 pages"
+    }
+  }
+}

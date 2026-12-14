@@ -1,0 +1,109 @@
+{
+  "slug": "paranormal-egypt",
+  "type": "series",
+  "title": "Paranormal",
+  "originalTitle": "ما وراء الطبيعة",
+  "year": 2020,
+  "runtimeLabel": "6 eps · Limited",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/279/698684.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Paranormal+Netflix+Egypt+trailer",
+  "genres": [
+    "Mystery",
+    "Supernatural",
+    "Drama"
+  ],
+  "creators": [
+    "Amr Salama",
+    "Ahmed Khaled Tawfik"
+  ],
+  "originCountry": "EG",
+  "worthScore": 87,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 86,
+    "depth": 79,
+    "action": 48,
+    "heart": 78,
+    "familySafe": 65,
+    "rewatchability": 84
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "psychological-thriller",
+    "historical-intrigue"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "EG",
+    "SA",
+    "US"
+  ],
+  "regionalRank": {
+    "EG": 4,
+    "SA": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/42362/paranormal",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Paranormal",
+      "tagline": "1960s Cairo meets dry wit and eerie folklore in Netflix’s beloved Egyptian adaptation.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Mystery & Supernatural · 6 eps · Limited"
+    },
+    "ar": {
+      "title": "ما وراء الطبيعة",
+      "tagline": "قاهرة الستينيات وسخرية د. رفعت إسماعيل تواجه أساطير العراب أحمد خالد توفيق.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "غموض · Supernatural · 6 eps · Limited"
+    },
+    "es": {
+      "title": "Paranormal",
+      "tagline": "El Cairo de los años 60 se cruza con humor seco y misterio sobrenatural.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Misterio · Supernatural · 6 eps · Limited"
+    },
+    "fr": {
+      "title": "Paranormal",
+      "tagline": "Le Caire des années 1960 entre humour pince-sans-rire et mystères étranges.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Mystère · Supernatural · 6 eps · Limited"
+    },
+    "de": {
+      "title": "Paranormal",
+      "tagline": "Kairo der 1960er trifft auf trockenen Humor und übernatürliche Rätsel.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Mystery · Supernatural · 6 eps · Limited"
+    },
+    "pt": {
+      "title": "Paranormal",
+      "tagline": "O Cairo dos anos 1960 misturado a humor irônico e folclore misterioso.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Mistério · Supernatural · 6 eps · Limited"
+    },
+    "hi": {
+      "title": "Paranormal",
+      "tagline": "1960 के दशक के काहिरा की पृष्ठभूमि में लोककथाओं और रहस्य का अनूठा संगम।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "रहस्य · Supernatural · 6 eps · Limited"
+    },
+    "ja": {
+      "title": "パラノーマル",
+      "tagline": "1960年代カイロを舞台に老医師が怪異に挑むエジプト発ミステリー。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "ミステリー · Supernatural · 6 eps · Limited"
+    }
+  }
+}

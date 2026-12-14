@@ -1,0 +1,2 @@
+# Add your publisher Adsterra / Monetag / Google AdSense lines below
+# Placeholder ready for verification

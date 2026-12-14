@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="25%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g2" cx="80%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g3" cx="55%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0b0f19" />
+  <rect width="1600" height="900" fill="url(#g1)" />
+  <rect width="1600" height="900" fill="url(#g2)" />
+  <rect width="1600" height="900" fill="url(#g3)" />
+  <g stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1">
+    <circle cx="800" cy="450" r="240" />
+    <circle cx="800" cy="450" r="380" />
+    <circle cx="800" cy="450" r="540" />
+    <line x1="0" y1="450" x2="1600" y2="450" />
+    <line x1="800" y1="0" x2="800" y2="900" />
+  </g>
+</svg>

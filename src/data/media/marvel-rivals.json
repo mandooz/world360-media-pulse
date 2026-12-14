@@ -1,0 +1,104 @@
+{
+  "slug": "marvel-rivals",
+  "type": "game",
+  "title": "Marvel Rivals",
+  "year": 2024,
+  "runtimeLabel": "Free-to-Play Live",
+  "posterUrl": "https://www.freetogame.com/g/599/thumbnail.jpg",
+  "genres": [
+    "Shooter",
+    "Multiplayer",
+    "Free-to-Play"
+  ],
+  "creators": [
+    "NetEase"
+  ],
+  "originCountry": "GLOBAL",
+  "worthScore": 87,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 75,
+    "depth": 58,
+    "action": 96,
+    "heart": 68,
+    "familySafe": 82,
+    "rewatchability": 94
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "found-family"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "US",
+    "SA",
+    "EG",
+    "BR",
+    "IN"
+  ],
+  "trendStatus": "rising",
+  "providers": [
+    {
+      "name": "FreeToGame Official",
+      "type": "free",
+      "url": "https://www.freetogame.com/open/marvel-rivals",
+      "badge": "FREE"
+    }
+  ],
+  "sourcePlatform": "FreeToGame",
+  "sourceUrl": "https://www.freetogame.com/open/marvel-rivals",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Marvel Rivals",
+      "tagline": "Free-to-play 6v6 superhero team clash with destructible arenas and dynamic combos.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Shooter & Multiplayer · Free-to-Play Live"
+    },
+    "ar": {
+      "title": "Marvel Rivals",
+      "tagline": "لعبة قتال فرق 6 ضد 6 مجانية بالكامل بإيقاع سريع وساحات قابلة للتدمير.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تصويب · Multiplayer · Free-to-Play Live"
+    },
+    "es": {
+      "title": "Marvel Rivals",
+      "tagline": "videojuego de Shooter · Multiplayer por NetEase (2024) · Índice 87/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Shooter · Multiplayer · Free-to-Play Live"
+    },
+    "fr": {
+      "title": "Marvel Rivals",
+      "tagline": "jeu (Tir · Multiplayer) signé NetEase (2024) · Note 87/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Tir · Multiplayer · Free-to-Play Live"
+    },
+    "de": {
+      "title": "Marvel Rivals",
+      "tagline": "Spiel (Shooter · Multiplayer) von NetEase (2024) · Zeit-Wert 87/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Shooter · Multiplayer · Free-to-Play Live"
+    },
+    "pt": {
+      "title": "Marvel Rivals",
+      "tagline": "jogo de Tiro · Multiplayer por NetEase (2024) · Nota 87/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Tiro · Multiplayer · Free-to-Play Live"
+    },
+    "hi": {
+      "title": "Marvel Rivals",
+      "tagline": "NetEase की शूटर · Multiplayer गेम (2024) — वर्थ स्कोर 87/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "शूटर · Multiplayer · Free-to-Play Live"
+    },
+    "ja": {
+      "title": "Marvel Rivals",
+      "tagline": "NetEaseによるシューティング · Multiplayerゲーム（2024年）· 満足度 87/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "シューティング · Multiplayer · Free-to-Play Live"
+    }
+  }
+}

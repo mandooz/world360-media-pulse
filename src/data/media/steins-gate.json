@@ -1,0 +1,110 @@
+{
+  "slug": "steins-gate",
+  "type": "anime",
+  "title": "Steins;Gate",
+  "originalTitle": "シュタインズ・ゲート",
+  "year": 2011,
+  "runtimeLabel": "24 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n9253-JIhmKgBKsWUN.jpg",
+  "trailerYoutubeId": "27OZc-ku6is",
+  "genres": [
+    "Drama",
+    "Psychological",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 95,
+  "communityScore": 89,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 95,
+    "depth": 93,
+    "action": 45,
+    "heart": 92,
+    "familySafe": 65,
+    "rewatchability": 91
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "psychological-thriller",
+    "found-family"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "US",
+    "DE",
+    "FR"
+  ],
+  "regionalRank": {
+    "JP": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/steinsgate"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/9253",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Steins;Gate",
+      "tagline": "A microwave time-machine turns quirky Tokyo lab banter into an agonizing race against fate.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Drama & Psychological · 24 eps"
+    },
+    "ar": {
+      "title": "Steins;Gate",
+      "tagline": "تجربة سفر عبر الزمن في شوارع طوكيو تتحول من طرافة علمية إلى سباق مأساوي ضد القدر.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "دراما · نفسي · 24 eps"
+    },
+    "es": {
+      "title": "Steins;Gate",
+      "tagline": "anime de Drama · Psicológico por Japanese Animation Studio (2011) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Drama · Psicológico · 24 eps"
+    },
+    "fr": {
+      "title": "Steins;Gate",
+      "tagline": "anime (Drame · Psychologique) signé Japanese Animation Studio (2011) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Drame · Psychologique · 24 eps"
+    },
+    "de": {
+      "title": "Steins;Gate",
+      "tagline": "Anime (Drama · Psychologie) von Japanese Animation Studio (2011) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Drama · Psychologie · 24 eps"
+    },
+    "pt": {
+      "title": "Steins;Gate",
+      "tagline": "anime de Drama · Psicológico por Japanese Animation Studio (2011) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Drama · Psicológico · 24 eps"
+    },
+    "hi": {
+      "title": "Steins;Gate",
+      "tagline": "Japanese Animation Studio की ड्रामा · मनोवैज्ञानिक एनीमे (2011) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "ड्रामा · मनोवैज्ञानिक · 24 eps"
+    },
+    "ja": {
+      "title": "シュタインズ・ゲート",
+      "tagline": "Japanese Animation Studioによるドラマ · 心理アニメ（2011年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ドラマ · 心理 · 24 eps"
+    }
+  }
+}

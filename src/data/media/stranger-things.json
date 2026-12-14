@@ -1,0 +1,110 @@
+{
+  "slug": "stranger-things",
+  "type": "series",
+  "title": "Stranger Things",
+  "year": 2016,
+  "runtimeLabel": "4+ Seasons",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/595/1489169.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Stranger+Things+official+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Mystery",
+    "Adventure"
+  ],
+  "creators": [
+    "The Duffer Brothers"
+  ],
+  "originCountry": "US",
+  "worthScore": 90,
+  "communityScore": 88,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 85,
+    "depth": 70,
+    "action": 80,
+    "heart": 90,
+    "familySafe": 72,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "found-family",
+    "mind-bending-mystery",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "US",
+    "BR",
+    "ES",
+    "SA",
+    "EG",
+    "DE"
+  ],
+  "regionalRank": {
+    "BR": 4,
+    "ES": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/2993/stranger-things",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Stranger Things",
+      "tagline": "80s small-town nostalgia powered by loyal friendship and eerie parallel-dimension dread.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Sci-Fi & Mystery · 4+ Seasons"
+    },
+    "ar": {
+      "title": "أشياء غريبة (Stranger Things)",
+      "tagline": "نوستالجيا الثمانينيات الممزوجة بصداقة مخلصة وغموض العالم الموازي.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "خيال علمي · غموض · 4+ Seasons"
+    },
+    "es": {
+      "title": "Stranger Things",
+      "tagline": "Nostalgia ochentera impulsada por amistad leal y misterio sobrenatural.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Ciencia Ficción · Misterio · 4+ Seasons"
+    },
+    "fr": {
+      "title": "Stranger Things",
+      "tagline": "Nostalgie des années 80 portée par une bande d’amis inoubliable.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Science-Fiction · Mystère · 4+ Seasons"
+    },
+    "de": {
+      "title": "Stranger Things",
+      "tagline": "80er-Nostalgie trifft auf Mystery und echte Freundschaft.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Sci-Fi · Mystery · 4+ Seasons"
+    },
+    "pt": {
+      "title": "Stranger Things",
+      "tagline": "Nostalgia dos anos 80 com amizade leal e mistério sobrenatural.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ficção Científica · Mistério · 4+ Seasons"
+    },
+    "hi": {
+      "title": "Stranger Things",
+      "tagline": "80 के दशक की यादों, सच्ची दोस्ती और समानांतर दुनिया के रहस्य का संगम।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · रहस्य · 4+ Seasons"
+    },
+    "ja": {
+      "title": "ストレンジャー・シングス 未知の世界",
+      "tagline": "80年代カルチャーと少年少女の友情が未知の脅威に立ち向かう王道SFアドベンチャー。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "SF · ミステリー · 4+ Seasons"
+    }
+  }
+}

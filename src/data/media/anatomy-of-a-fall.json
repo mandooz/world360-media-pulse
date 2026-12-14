@@ -1,0 +1,115 @@
+{
+  "slug": "anatomy-of-a-fall",
+  "type": "movie",
+  "title": "Anatomy of a Fall",
+  "originalTitle": "Anatomie d’une chute",
+  "year": 2023,
+  "runtimeLabel": "2h 31m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BYTk3MjFkZmQtMThiYi00N2JhLTk2YzItZTE5ZGUxZTIyZDVkXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Anatomy+of+a+Fall+official+trailer",
+  "genres": [
+    "Mystery",
+    "Drama",
+    "Crime"
+  ],
+  "creators": [
+    "Justine Triet"
+  ],
+  "originCountry": "FR",
+  "worthScore": 91,
+  "communityScore": 86,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 88,
+    "depth": 94,
+    "action": 15,
+    "heart": 76,
+    "familySafe": 45,
+    "rewatchability": 80
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "psychological-thriller",
+    "moral-ambiguity"
+  ],
+  "pacing": "slow-burn",
+  "tone": "dark",
+  "regions": [
+    "FR",
+    "DE",
+    "ES",
+    "US"
+  ],
+  "regionalRank": {
+    "FR": 2,
+    "DE": 4,
+    "ES": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Hulu / Canal+",
+      "type": "stream",
+      "url": "https://www.canalplus.com/"
+    },
+    {
+      "name": "MUBI / Apple TV+",
+      "type": "rent",
+      "url": "https://tv.apple.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Anatomy+of+a+Fall",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Anatomy of a Fall",
+      "tagline": "Palme d’Or courtroom dissection of truth, memory, and marriage under blinding scrutiny.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Mystery & Drama · 2h 31m"
+    },
+    "ar": {
+      "title": "تشريح سقوط",
+      "tagline": "تحقيق قضائي ونفسي مشدود يحلّل الحقيقة والشك داخل علاقة زوجية معقدة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "غموض · دراما · 2h 31m"
+    },
+    "es": {
+      "title": "Anatomy of a Fall",
+      "tagline": "Disección judicial brillante sobre la verdad y la ambigüedad humana.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Misterio · Drama · 2h 31m"
+    },
+    "fr": {
+      "title": "Anatomy of a Fall",
+      "tagline": "Palme d’Or captivante disséquant vérité, doute et intimité au tribunal.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Mystère · Drame · 2h 31m"
+    },
+    "de": {
+      "title": "Anatomy of a Fall",
+      "tagline": "Packendes Gerichtsdrama über Wahrheit, Erinnerung und menschliche Abgründe.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Mystery · Drama · 2h 31m"
+    },
+    "pt": {
+      "title": "Anatomy of a Fall",
+      "tagline": "Drama de tribunal hipnotizante sobre verdade, dúvida e percepção.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Mistério · Drama · 2h 31m"
+    },
+    "hi": {
+      "title": "Anatomy of a Fall",
+      "tagline": "अदालत के कटघरे में सच, स्मृति और मानवीय जटिलताओं का सधा हुआ विश्लेषण।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "रहस्य · ड्रामा · 2h 31m"
+    },
+    "ja": {
+      "title": "落下の解剖学",
+      "tagline": "法廷で暴かれる記憶と真実の曖昧さを描くカンヌ最高賞の心理ミステリー。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ミステリー · ドラマ · 2h 31m"
+    }
+  }
+}

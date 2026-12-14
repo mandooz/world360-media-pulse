@@ -1,0 +1,104 @@
+{
+  "slug": "pubg-battlegrounds",
+  "type": "game",
+  "title": "PUBG: BATTLEGROUNDS",
+  "year": 2022,
+  "runtimeLabel": "Free-to-Play Live",
+  "posterUrl": "https://www.freetogame.com/g/516/thumbnail.jpg",
+  "genres": [
+    "Shooter",
+    "Multiplayer",
+    "Free-to-Play"
+  ],
+  "creators": [
+    "KRAFTON, Inc."
+  ],
+  "originCountry": "GLOBAL",
+  "worthScore": 84,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 94,
+    "depth": 60,
+    "action": 92,
+    "heart": 55,
+    "familySafe": 65,
+    "rewatchability": 95
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "psychological-thriller"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "IN",
+    "EG",
+    "SA",
+    "BR",
+    "US"
+  ],
+  "trendStatus": "rising",
+  "providers": [
+    {
+      "name": "FreeToGame Official",
+      "type": "free",
+      "url": "https://www.freetogame.com/open/pubg",
+      "badge": "FREE"
+    }
+  ],
+  "sourcePlatform": "FreeToGame",
+  "sourceUrl": "https://www.freetogame.com/open/pubg",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "Tactical free-to-play battle royale where every circle squeeze rewards nerve and positioning.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Shooter & Multiplayer · Free-to-Play Live"
+    },
+    "ar": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "تجربة الباتل رويال التكتيكية المجانية الأشهر عالمياً وفي المنطقة العربية والهند.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تصويب · Multiplayer · Free-to-Play Live"
+    },
+    "es": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "videojuego de Shooter · Multiplayer por KRAFTON, Inc. (2022) · Índice 84/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Shooter · Multiplayer · Free-to-Play Live"
+    },
+    "fr": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "jeu (Tir · Multiplayer) signé KRAFTON, Inc. (2022) · Note 84/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Tir · Multiplayer · Free-to-Play Live"
+    },
+    "de": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "Spiel (Shooter · Multiplayer) von KRAFTON, Inc. (2022) · Zeit-Wert 84/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Shooter · Multiplayer · Free-to-Play Live"
+    },
+    "pt": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "jogo de Tiro · Multiplayer por KRAFTON, Inc. (2022) · Nota 84/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Tiro · Multiplayer · Free-to-Play Live"
+    },
+    "hi": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "KRAFTON, Inc. की शूटर · Multiplayer गेम (2022) — वर्थ स्कोर 84/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "शूटर · Multiplayer · Free-to-Play Live"
+    },
+    "ja": {
+      "title": "PUBG: BATTLEGROUNDS",
+      "tagline": "KRAFTON, Inc.によるシューティング · Multiplayerゲーム（2022年）· 満足度 84/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "シューティング · Multiplayer · Free-to-Play Live"
+    }
+  }
+}

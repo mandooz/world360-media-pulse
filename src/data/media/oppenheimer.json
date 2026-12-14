@@ -1,0 +1,123 @@
+{
+  "slug": "oppenheimer",
+  "type": "movie",
+  "title": "Oppenheimer",
+  "year": 2023,
+  "runtimeLabel": "3h 00m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Oppenheimer+official+trailer",
+  "genres": [
+    "History",
+    "Drama",
+    "Thriller"
+  ],
+  "creators": [
+    "Christopher Nolan"
+  ],
+  "originCountry": "US",
+  "worthScore": 94,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 92,
+    "depth": 96,
+    "action": 45,
+    "heart": 68,
+    "familySafe": 50,
+    "rewatchability": 84
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "moral-ambiguity",
+    "psychological-thriller"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES",
+    "IN",
+    "JP",
+    "BR"
+  ],
+  "regionalRank": {
+    "US": 3,
+    "DE": 1,
+    "FR": 2,
+    "JP": 2
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Peacock / Sky",
+      "type": "stream",
+      "url": "https://www.peacocktv.com/"
+    },
+    {
+      "name": "Apple TV+",
+      "type": "rent",
+      "url": "https://tv.apple.com/"
+    },
+    {
+      "name": "Amazon Prime Video",
+      "type": "stream",
+      "url": "https://www.primevideo.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Oppenheimer",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Oppenheimer",
+      "tagline": "A breathless three-hour thriller built entirely out of scientific ambition and moral fallout.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "History & Drama · 3h 00m"
+    },
+    "ar": {
+      "title": "أوبنهايمر",
+      "tagline": "تشويق نفسي وتاريخي محموم حول عبقرية العلم وثمنه الأخلاقي الثقيل.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تاريخ · دراما · 3h 00m"
+    },
+    "es": {
+      "title": "Oppenheimer",
+      "tagline": "Thriller histórico frenético sobre la ambición científica y su dilema moral.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Historia · Drama · 3h 00m"
+    },
+    "fr": {
+      "title": "Oppenheimer",
+      "tagline": "Un thriller historique haletant sur l’ambition scientifique et ses conséquences.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Histoire · Drame · 3h 00m"
+    },
+    "de": {
+      "title": "Oppenheimer",
+      "tagline": "Atemloser Historien-Thriller über wissenschaftliche Hybris und moralische Schuld.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Geschichte · Drama · 3h 00m"
+    },
+    "pt": {
+      "title": "Oppenheimer",
+      "tagline": "Thriller histórico eletrizante sobre ambição científica e peso moral.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "História · Drama · 3h 00m"
+    },
+    "hi": {
+      "title": "Oppenheimer",
+      "tagline": "वैज्ञानिक महत्वाकांक्षा और नैतिक द्वंद्व पर आधारित सांस रोक देने वाला थ्रिलर।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "इतिहास · ड्रामा · 3h 00m"
+    },
+    "ja": {
+      "title": "オッペンハイマー",
+      "tagline": "科学の野心と倫理的葛藤を圧倒的緊張感で描く3時間の歴史スリラー。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "歴史 · ドラマ · 3h 00m"
+    }
+  }
+}

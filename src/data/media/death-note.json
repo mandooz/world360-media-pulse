@@ -1,0 +1,123 @@
+{
+  "slug": "death-note",
+  "type": "anime",
+  "title": "Death Note",
+  "originalTitle": "DEATH NOTE",
+  "year": 2006,
+  "runtimeLabel": "37 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535.jpg",
+  "trailerYoutubeId": "NlJZ-YgAt-c",
+  "genres": [
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 94,
+  "communityScore": 84,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 97,
+    "depth": 90,
+    "action": 45,
+    "heart": 48,
+    "familySafe": 45,
+    "rewatchability": 94
+  },
+  "dnaTraits": [
+    "psychological-thriller",
+    "moral-ambiguity",
+    "mind-bending-mystery"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "JP",
+    "US",
+    "EG",
+    "SA",
+    "ES",
+    "BR"
+  ],
+  "regionalRank": {
+    "EG": 1,
+    "SA": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/death-note"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/70204970"
+    },
+    {
+      "name": "Tubi TV",
+      "type": "stream",
+      "url": "https://tubitv.com/series/1630/death_note"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/1535",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Death Note",
+      "tagline": "Cat-and-mouse genius duel between two minds convinced they alone define justice.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Mystery & Psychological · 37 eps"
+    },
+    "ar": {
+      "title": "Death Note",
+      "tagline": "مبارزة عقول عبقرية وأيقونية حول العدالة والسلطة المطلقة بتشويق لا يهدأ.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "غموض · نفسي · 37 eps"
+    },
+    "es": {
+      "title": "Death Note",
+      "tagline": "anime de Misterio · Psicológico por Japanese Animation Studio (2006) · Índice 94/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Misterio · Psicológico · 37 eps"
+    },
+    "fr": {
+      "title": "Death Note",
+      "tagline": "anime (Mystère · Psychologique) signé Japanese Animation Studio (2006) · Note 94/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Mystère · Psychologique · 37 eps"
+    },
+    "de": {
+      "title": "Death Note",
+      "tagline": "Anime (Mystery · Psychologie) von Japanese Animation Studio (2006) · Zeit-Wert 94/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Mystery · Psychologie · 37 eps"
+    },
+    "pt": {
+      "title": "Death Note",
+      "tagline": "anime de Mistério · Psicológico por Japanese Animation Studio (2006) · Nota 94/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Mistério · Psicológico · 37 eps"
+    },
+    "hi": {
+      "title": "Death Note",
+      "tagline": "Japanese Animation Studio की रहस्य · मनोवैज्ञानिक एनीमे (2006) — वर्थ स्कोर 94/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "रहस्य · मनोवैज्ञानिक · 37 eps"
+    },
+    "ja": {
+      "title": "DEATH NOTE",
+      "tagline": "Japanese Animation Studioによるミステリー · 心理アニメ（2006年）· 満足度 94/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ミステリー · 心理 · 37 eps"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "vinland-saga",
+  "type": "anime",
+  "title": "Vinland Saga",
+  "originalTitle": "ヴィンランド・サガ",
+  "year": 2019,
+  "runtimeLabel": "24 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-2fhDFPCuMNiz.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101348-pivKKffCAwAY.jpg",
+  "trailerYoutubeId": "5xqEp7R9SYM",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 94,
+  "communityScore": 87,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 82,
+    "depth": 95,
+    "action": 84,
+    "heart": 90,
+    "familySafe": 35,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "redemption-arc",
+    "moral-ambiguity"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "US",
+    "DE",
+    "FR",
+    "EG"
+  ],
+  "regionalRank": {
+    "DE": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "HIDIVE",
+      "type": "stream",
+      "url": "https://www.hidive.com/tv/vinland-saga"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/81249833"
+    },
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/series/GEXH3WKK0/vinland-saga"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/101348",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Vinland Saga",
+      "tagline": "Viking revenge tale that matures into one of animation’s most profound meditations on peace.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Adventure · 24 eps"
+    },
+    "ar": {
+      "title": "Vinland Saga",
+      "tagline": "من رحلة انتقام دموية في عصر الفايكنج إلى أعمق رحلة نضج وخلاص روحي وإنساني.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · مغامرة · 24 eps"
+    },
+    "es": {
+      "title": "Vinland Saga",
+      "tagline": "anime de Acción · Aventura por Japanese Animation Studio (2019) · Índice 94/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Aventura · 24 eps"
+    },
+    "fr": {
+      "title": "Vinland Saga",
+      "tagline": "anime (Action · Aventure) signé Japanese Animation Studio (2019) · Note 94/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Aventure · 24 eps"
+    },
+    "de": {
+      "title": "Vinland Saga",
+      "tagline": "Anime (Action · Abenteuer) von Japanese Animation Studio (2019) · Zeit-Wert 94/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Abenteuer · 24 eps"
+    },
+    "pt": {
+      "title": "Vinland Saga",
+      "tagline": "anime de Ação · Aventura por Japanese Animation Studio (2019) · Nota 94/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Aventura · 24 eps"
+    },
+    "hi": {
+      "title": "Vinland Saga",
+      "tagline": "Japanese Animation Studio की एक्शन · एडवेंचर एनीमे (2019) — वर्थ स्कोर 94/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 24 eps"
+    },
+    "ja": {
+      "title": "ヴィンランド・サガ",
+      "tagline": "Japanese Animation Studioによるアクション · アドベンチャーアニメ（2019年）· 満足度 94/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 24 eps"
+    }
+  }
+}

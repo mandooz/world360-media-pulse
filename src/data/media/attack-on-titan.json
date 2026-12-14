@@ -1,0 +1,120 @@
+{
+  "slug": "attack-on-titan",
+  "type": "anime",
+  "title": "Attack on Titan",
+  "originalTitle": "進撃の巨人",
+  "year": 2013,
+  "runtimeLabel": "25 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg",
+  "trailerYoutubeId": "LHtdKWJdif4",
+  "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 96,
+  "communityScore": 85,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 95,
+    "depth": 91,
+    "action": 94,
+    "heart": 80,
+    "familySafe": 35,
+    "rewatchability": 93
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "historical-intrigue",
+    "moral-ambiguity",
+    "epic-worldbuilding"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "EG",
+    "BR",
+    "FR"
+  ],
+  "regionalRank": {
+    "JP": 3,
+    "SA": 2,
+    "EG": 3
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/attack-on-titan"
+    },
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/attack-on-titan"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/16498",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Attack on Titan",
+      "tagline": "Relentless mystery inside walled humanity that escalates into a shattering war of perspectives.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Drama · 25 eps"
+    },
+    "ar": {
+      "title": "Attack on Titan",
+      "tagline": "ملحمة إنسانية مذهلة تبدأ بصراع البقاء وتتصاعد لتكشف تعقيد الحروب والهوية.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · دراما · 25 eps"
+    },
+    "es": {
+      "title": "Attack on Titan",
+      "tagline": "anime de Acción · Drama por Japanese Animation Studio (2013) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Drama · 25 eps"
+    },
+    "fr": {
+      "title": "Attack on Titan",
+      "tagline": "anime (Action · Drame) signé Japanese Animation Studio (2013) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Drame · 25 eps"
+    },
+    "de": {
+      "title": "Attack on Titan",
+      "tagline": "Anime (Action · Drama) von Japanese Animation Studio (2013) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Drama · 25 eps"
+    },
+    "pt": {
+      "title": "Attack on Titan",
+      "tagline": "anime de Ação · Drama por Japanese Animation Studio (2013) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Drama · 25 eps"
+    },
+    "hi": {
+      "title": "Attack on Titan",
+      "tagline": "Japanese Animation Studio की एक्शन · ड्रामा एनीमे (2013) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · ड्रामा · 25 eps"
+    },
+    "ja": {
+      "title": "進撃の巨人",
+      "tagline": "Japanese Animation Studioによるアクション · ドラマアニメ（2013年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · ドラマ · 25 eps"
+    }
+  }
+}

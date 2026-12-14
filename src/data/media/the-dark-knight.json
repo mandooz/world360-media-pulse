@@ -1,0 +1,116 @@
+{
+  "slug": "the-dark-knight",
+  "type": "movie",
+  "title": "The Dark Knight",
+  "year": 2008,
+  "runtimeLabel": "2h 32m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=The+Dark+Knight+official+trailer",
+  "genres": [
+    "Crime",
+    "Action",
+    "Drama"
+  ],
+  "creators": [
+    "Christopher Nolan"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 94,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 94,
+    "depth": 89,
+    "action": 90,
+    "heart": 72,
+    "familySafe": 60,
+    "rewatchability": 97
+  },
+  "dnaTraits": [
+    "moral-ambiguity",
+    "psychological-thriller",
+    "cyberpunk-noir"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "DE",
+    "BR",
+    "ES"
+  ],
+  "regionalRank": {
+    "US": 2,
+    "SA": 5,
+    "BR": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Max",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=The+Dark+Knight",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "The Dark Knight",
+      "tagline": "Crime saga disguised as a superhero film, built on philosophical brinkmanship.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Crime & Action · 2h 32m"
+    },
+    "ar": {
+      "title": "فارس الظلام (The Dark Knight)",
+      "tagline": "دراما جريمة نوار متكاملة تطرح أخطر أسئلة الفوضى والعدالة والأخلاق.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Crime · أكشن · 2h 32m"
+    },
+    "es": {
+      "title": "The Dark Knight",
+      "tagline": "Thriller criminal de alto voltaje sobre caos, orden y sacrificio moral.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Crime · Acción · 2h 32m"
+    },
+    "fr": {
+      "title": "The Dark Knight",
+      "tagline": "Polar crépusculaire et duel philosophique entre ordre et chaos.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Crime · Action · 2h 32m"
+    },
+    "de": {
+      "title": "The Dark Knight",
+      "tagline": "Düsterer Großstadt-Crime-Thriller über Chaos und moralische Grenzen.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Crime · Action · 2h 32m"
+    },
+    "pt": {
+      "title": "The Dark Knight",
+      "tagline": "Suspense criminal urbano sobre caos, ética e sacrifício.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Crime · Ação · 2h 32m"
+    },
+    "hi": {
+      "title": "The Dark Knight",
+      "tagline": "अराजकता और न्याय के बीच दार्शनिक टकराव पर आधारित कालजयी क्राइम थ्रिलर।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Crime · एक्शन · 2h 32m"
+    },
+    "ja": {
+      "title": "ダークナイト",
+      "tagline": "秩序と混沌の哲学がぶつかり合う、映画史に残るクライム・サスペンス。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Crime · アクション · 2h 32m"
+    }
+  }
+}

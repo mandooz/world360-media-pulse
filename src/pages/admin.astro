@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG, MEDIA_TYPES } from '@/config/site';
+import { getAllMedia } from '@/lib/media';
+
+const items = getAllMedia();
+const counts = MEDIA_TYPES.map((mt) => ({
+  name: mt.labels.en,
+  count: items.filter((i) => i.type === mt.slug).length,
+}));
+---
+
+<BaseLayout
+  title="Operations Control Center"
+  description={`Internal automation and indexing control center for ${SITE_CONFIG.name}.`}
+  lang="en"
+  canonicalPath="/admin"
+  noindex={true}
+  includeHreflang={false}
+>
+  <div id="admin-gate" class="panel" style="max-width:460px; margin:3rem auto; text-align:center;">
+    <span class="hero-badge">Owner Access Only</span>
+    <h1 style="margin:0.5rem 0;">Control Center Locked</h1>
+    <p style="color:var(--text-muted); font-size:0.9rem;">
+      Enter your owner passphrase to manage daily automation, TMDB/Gemini sync, and IndexNow status.
+    </p>
+    <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+      <input id="admin-pass-input" type="password" class="search-input" placeholder="Passphrase (default: world360-admin)" />
+      <button type="button" id="admin-unlock-btn" class="btn btn-primary">Unlock</button>
+    </div>
+    <p id="admin-gate-err" style="color:var(--red); font-size:0.85rem; margin-top:0.6rem;"></p>
+  </div>
+
+  <div id="admin-shell" style="display:none;">
+    <section class="panel">
+      <h1 style="margin-top:0;">World360 Media Pulse — Control Center</h1>
+      <p style="color:var(--text-muted); margin-bottom:0;">
+        Automated daily updates at 05:00 UTC across 8 languages. Never publicly linked.
+      </p>
+    </section>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div style="color:var(--text-muted); font-size:0.84rem;">Indexed Titles</div>
+        <div class="kpi-num">{items.length}</div>
+        <div style="font-size:0.8rem; color:var(--green);">{items.length * 8} Localized Pages</div>
+      </div>
+      {counts.map((c) => (
+        <div class="kpi-card">
+          <div style="color:var(--text-muted); font-size:0.84rem;">{c.name}</div>
+          <div class="kpi-num">{c.count}</div>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Legal API Verified</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="detail-layout">
+      <section class="panel">
+        <h2>GitHub Actions Daily Pipeline</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">
+          Trigger an immediate fetch from TMDB, Jikan/AniList, FreeToGame, CheapShark &amp; Open Library + IndexNow ping.
+        </p>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <input
+            id="gh-token-input"
+            type="password"
+            class="search-input"
+            style="flex:1; min-width:220px;"
+            placeholder="GitHub PAT (workflow scope) stored in localStorage"
+          />
+          <button type="button" id="save-token-btn" class="btn btn-outline">Save Locally</button>
+          <button type="button" id="trigger-run-btn" class="btn btn-primary">Run Update Now</button>
+        </div>
+        <div id="action-msg" style="font-size:0.88rem; margin-bottom:1rem; color:var(--green);"></div>
+        <div id="runs-list" style="display:grid; gap:0.5rem; font-size:0.86rem; color:var(--text-muted);">
+          Loading recent workflow runs...
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Operations Checklist</h2>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.65rem; font-size:0.88rem;">
+          <li><a href={`https://github.com/${SITE_CONFIG.githubRepo}/settings/secrets/actions`} target="_blank" rel="noopener">Configure TMDB_API_KEY &amp; GEMINI_API_KEY</a></li>
+          <li><a href={`https://github.com/${SITE_CONFIG.githubRepo}/actions`} target="_blank" rel="noopener">GitHub Actions Logs</a></li>
+          <li><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages &amp; Subdomains</a></li>
+          <li><a href={`/${SITE_CONFIG.indexNowKey}.txt`} target="_blank" rel="noopener">Verify IndexNow Key File</a></li>
+          <li><a href="/sitemap-index.xml" target="_blank" rel="noopener">Inspect Sitemap XML</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ repo: SITE_CONFIG.githubRepo }}>
+    var gate = document.getElementById('admin-gate');
+    var shell = document.getElementById('admin-shell');
+    var passInput = document.getElementById('admin-pass-input');
+    var unlockBtn = document.getElementById('admin-unlock-btn');
+    var gateErr = document.getElementById('admin-gate-err');
+    var tokenInput = document.getElementById('gh-token-input');
+    var saveBtn = document.getElementById('save-token-btn');
+    var triggerBtn = document.getElementById('trigger-run-btn');
+    var msgEl = document.getElementById('action-msg');
+    var runsEl = document.getElementById('runs-list');
+
+    var stored = localStorage.getItem('w360_media_gh_pat') || '';
+    if (tokenInput && stored) tokenInput.value = stored;
+
+    function loadRuns() {
+      fetch('https://api.github.com/repos/' + repo + '/actions/runs?per_page=5')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var runs = data.workflow_runs || [];
+          if (!runsEl) return;
+          if (!runs.length) {
+            runsEl.textContent = 'No workflow runs yet.';
+            return;
+          }
+          runsEl.innerHTML = runs.map(function (r) {
+            return '<div style="display:flex; justify-content:space-between; padding:0.5rem; border:1px solid var(--border); border-radius:8px;"><span><strong>' + r.name + '</strong> · ' + (r.conclusion || r.status) + '</span><a href="' + r.html_url + '" target="_blank" rel="noopener">' + new Date(r.created_at).toLocaleString() + '</a></div>';
+          }).join('');
+        })
+        .catch(function () {
+          if (runsEl) runsEl.textContent = 'Unable to load GitHub Actions status right now.';
+        });
+    }
+
+    function unlockAdmin() {
+      if (gate) gate.style.display = 'none';
+      if (shell) shell.style.display = 'block';
+      loadRuns();
+    }
+
+    if (sessionStorage.getItem('w360_media_admin') === '1') {
+      unlockAdmin();
+    }
+
+    unlockBtn && unlockBtn.addEventListener('click', function () {
+      var expected = localStorage.getItem('w360_media_admin_pass') || 'world360-admin';
+      var val = passInput ? passInput.value.trim() : '';
+      if (val === expected) {
+        sessionStorage.setItem('w360_media_admin', '1');
+        unlockAdmin();
+      } else if (gateErr) {
+        gateErr.textContent = 'Incorrect passphrase.';
+      }
+    });
+
+    saveBtn && saveBtn.addEventListener('click', function () {
+      if (tokenInput) {
+        localStorage.setItem('w360_media_gh_pat', tokenInput.value.trim());
+        if (msgEl) msgEl.textContent = 'Token saved locally.';
+      }
+    });
+
+    triggerBtn && triggerBtn.addEventListener('click', function () {
+      var pat = localStorage.getItem('w360_media_gh_pat') || (tokenInput ? tokenInput.value.trim() : '');
+      if (!pat) {
+        if (msgEl) msgEl.textContent = 'Paste a GitHub PAT with workflow permission first.';
+        return;
+      }
+      if (msgEl) msgEl.textContent = 'Dispatching workflow...';
+      fetch('https://api.github.com/repos/' + repo + '/actions/workflows/daily-update.yml/dispatches', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + pat,
+          Accept: 'application/vnd.github+json',
+        },
+        body: JSON.stringify({ ref: 'main' }),
+      }).then(function (res) {
+        if (msgEl) {
+          msgEl.textContent = res.status === 204
+            ? 'Automation triggered! Refreshing runs shortly...'
+            : 'GitHub returned HTTP ' + res.status;
+        }
+        if (res.status === 204) setTimeout(loadRuns, 3000);
+      }).catch(function () {
+        if (msgEl) msgEl.textContent = 'Network error while triggering workflow.';
+      });
+    });
+  </script>
+</BaseLayout>

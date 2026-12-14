@@ -1,0 +1,114 @@
+{
+  "slug": "arcane",
+  "type": "series",
+  "title": "Arcane",
+  "year": 2021,
+  "runtimeLabel": "2 Seasons · 18 eps",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Arcane+Netflix+official+trailer",
+  "genres": [
+    "Animation",
+    "Action",
+    "Drama"
+  ],
+  "creators": [
+    "Christian Linke",
+    "Alex Yee",
+    "Fortiche"
+  ],
+  "originCountry": "FR",
+  "worthScore": 96,
+  "communityScore": 94,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 87,
+    "depth": 89,
+    "action": 94,
+    "heart": 92,
+    "familySafe": 55,
+    "rewatchability": 95
+  },
+  "dnaTraits": [
+    "cyberpunk-noir",
+    "dystopian-rebellion",
+    "moral-ambiguity",
+    "epic-worldbuilding"
+  ],
+  "pacing": "relentless",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "FR",
+    "BR",
+    "ES",
+    "JP",
+    "SA"
+  ],
+  "regionalRank": {
+    "FR": 1,
+    "BR": 2,
+    "US": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/45232/arcane",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Arcane",
+      "tagline": "Painterly French animation elevates a sisterhood tragedy into instant television art.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Animation & Action · 2 Seasons · 18 eps"
+    },
+    "ar": {
+      "title": "آركين (Arcane)",
+      "tagline": "تحفة تحريك فرنسية مرسومة يدوياً تحوّل صراع المدينتين إلى دراما إنسانية مؤلمة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Animation · أكشن · 2 Seasons · 18 eps"
+    },
+    "es": {
+      "title": "Arcane",
+      "tagline": "Animación pictórica francesa convertida en tragedia urbana inolvidable.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Animation · Acción · 2 Seasons · 18 eps"
+    },
+    "fr": {
+      "title": "Arcane",
+      "tagline": "Chef-d’œuvre d’animation français mêlant peinture, drame et steampunk.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Animation · Action · 2 Seasons · 18 eps"
+    },
+    "de": {
+      "title": "Arcane",
+      "tagline": "Malerische Animationskunst voller tragischer Konflikte und enormer Wucht.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Animation · Action · 2 Seasons · 18 eps"
+    },
+    "pt": {
+      "title": "Arcane",
+      "tagline": "Animação de tirar o fôlego que transforma tragédia familiar em arte.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Animation · Ação · 2 Seasons · 18 eps"
+    },
+    "hi": {
+      "title": "Arcane",
+      "tagline": "पेंटिंग जैसा अद्भुत एनीमेशन और दो बहनों की दिल दहला देने वाली कहानी।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Animation · एक्शन · 2 Seasons · 18 eps"
+    },
+    "ja": {
+      "title": "アーケイン",
+      "tagline": "フランスForticheの圧倒的映像美が姉妹の宿命を芸術へと昇華させた傑作。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Animation · アクション · 2 Seasons · 18 eps"
+    }
+  }
+}

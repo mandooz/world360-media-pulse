@@ -1,0 +1,116 @@
+{
+  "slug": "succession",
+  "type": "series",
+  "title": "Succession",
+  "year": 2018,
+  "runtimeLabel": "4 Seasons · 39 eps",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/453/1134275.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Succession+HBO+trailer",
+  "genres": [
+    "Drama",
+    "Satire"
+  ],
+  "creators": [
+    "Jesse Armstrong"
+  ],
+  "originCountry": "US",
+  "worthScore": 94,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 84,
+    "depth": 92,
+    "action": 20,
+    "heart": 48,
+    "familySafe": 25,
+    "rewatchability": 88
+  },
+  "dnaTraits": [
+    "moral-ambiguity",
+    "psychological-thriller",
+    "historical-intrigue"
+  ],
+  "pacing": "relentless",
+  "tone": "satirical",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "ES"
+  ],
+  "regionalRank": {
+    "US": 6,
+    "FR": 6
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Max",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    },
+    {
+      "name": "OSN+",
+      "type": "stream",
+      "url": "https://osnplus.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/29713/succession",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Succession",
+      "tagline": "Shakespearean family warfare over a global media empire, written with lethal wit.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Drama & Satire · 4 Seasons · 39 eps"
+    },
+    "ar": {
+      "title": "الخلافة (Succession)",
+      "tagline": "صراع عائلي شكسبيري لا يرحم على إمبراطورية إعلامية بحوارات قاتلة الذكاء.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "دراما · Satire · 4 Seasons · 39 eps"
+    },
+    "es": {
+      "title": "Succession",
+      "tagline": "Guerra familiar shakesperiana por un imperio mediático con diálogos letales.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Drama · Satire · 4 Seasons · 39 eps"
+    },
+    "fr": {
+      "title": "Succession",
+      "tagline": "Tragédie shakespearienne féroce au cœur d’un empire médiatique.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Drame · Satire · 4 Seasons · 39 eps"
+    },
+    "de": {
+      "title": "Succession",
+      "tagline": "Bitterböse Familienschlacht um die Kontrolle eines Medienimperiums.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Drama · Satire · 4 Seasons · 39 eps"
+    },
+    "pt": {
+      "title": "Succession",
+      "tagline": "Drama shakesperiano mordaz sobre poder, família e sucessão.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Drama · Satire · 4 Seasons · 39 eps"
+    },
+    "hi": {
+      "title": "Succession",
+      "tagline": "एक मीडिया साम्राज्य के उत्तराधिकार के लिए परिवार के भीतर तीखी राजनीतिक जंग।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "ड्रामा · Satire · 4 Seasons · 39 eps"
+    },
+    "ja": {
+      "title": "メディア王 〜華麗なる一族〜",
+      "tagline": "巨大メディア帝国を巡る一族の骨肉の後継者争いを辛辣に描く人間ドラマ。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ドラマ · Satire · 4 Seasons · 39 eps"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "bioshock-2",
+  "type": "game",
+  "title": "BioShock 2",
+  "year": 2010,
+  "runtimeLabel": "PC Steam Edition",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8850/header.jpg",
+  "genres": [
+    "Action",
+    "PC Game",
+    "Deal"
+  ],
+  "creators": [
+    "Steam Store"
+  ],
+  "originCountry": "US",
+  "worthScore": 88,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "underdog-triumph"
+  ],
+  "emotions": {
+    "suspense": 76,
+    "depth": 90,
+    "action": 93,
+    "heart": 70,
+    "familySafe": 65,
+    "rewatchability": 86
+  },
+  "tone": "epic",
+  "pacing": "relentless",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "BR",
+    "ES",
+    "SA"
+  ],
+  "trendStatus": "deal",
+  "dealInfo": {
+    "salePrice": "$2.00",
+    "normalPrice": "$19.99",
+    "savingsPct": 90,
+    "storeName": "Steam via CheapShark"
+  },
+  "providers": [
+    {
+      "name": "Steam (90% Off)",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=O%2BSZ%2FWxXnuj0dNBuB1ytb2ytFK8WOK%2FfmZWTYDPjTF4%3D",
+      "badge": "$2.00"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=O%2BSZ%2FWxXnuj0dNBuB1ytb2ytFK8WOK%2FfmZWTYDPjTF4%3D",
+  "updatedAt": "2026-12-14T02:52:32.543Z",
+  "translations": {
+    "en": {
+      "title": "BioShock 2",
+      "tagline": "Steam Store · Action & PC Game game (2010) rated 88/100 Worth Your Time.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & PC Game · PC Steam Edition"
+    },
+    "ar": {
+      "title": "BioShock 2",
+      "tagline": "لعبة أكشن · PC Game من إبداع Steam Store (2010) — تقييم الاستحقاق 88/100.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · PC Game · PC Steam Edition"
+    },
+    "es": {
+      "title": "BioShock 2",
+      "tagline": "Videojuego de Acción · PC Game por Steam Store (2010) · Índice 88/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · PC Game · PC Steam Edition"
+    },
+    "fr": {
+      "title": "BioShock 2",
+      "tagline": "Jeu (Action · PC Game) signé Steam Store (2010) · Note 88/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · PC Game · PC Steam Edition"
+    },
+    "de": {
+      "title": "BioShock 2",
+      "tagline": "Spiel (Action · PC Game) von Steam Store (2010) · Zeit-Wert 88/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · PC Game · PC Steam Edition"
+    },
+    "pt": {
+      "title": "BioShock 2",
+      "tagline": "Jogo de Ação · PC Game por Steam Store (2010) · Nota 88/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · PC Game · PC Steam Edition"
+    },
+    "hi": {
+      "title": "BioShock 2",
+      "tagline": "Steam Store की एक्शन · PC Game गेम (2010) — वर्थ स्कोर 88/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · PC Game · PC Steam Edition"
+    },
+    "ja": {
+      "title": "BioShock 2",
+      "tagline": "Steam Storeによるアクション · PC Gameゲーム（2010年）· 満足度 88/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · PC Game · PC Steam Edition"
+    }
+  }
+}

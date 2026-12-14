@@ -1,0 +1,106 @@
+{
+  "slug": "anime-black-clover-season-2",
+  "type": "anime",
+  "title": "Black Clover Season 2",
+  "originalTitle": "ブラッククローバー 第2期",
+  "year": 2026,
+  "runtimeLabel": "Airing",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195604-tSZcfKbVqSEG.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195604-lQpCzTziSA17.jpg",
+  "trailerYoutubeId": "4MYo8FfiXMA",
+  "genres": [
+    "Action",
+    "Fantasy"
+  ],
+  "creators": [
+    "Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 92,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "underdog-triumph"
+  ],
+  "emotions": {
+    "suspense": 76,
+    "depth": 72,
+    "action": 93,
+    "heart": 70,
+    "familySafe": 65,
+    "rewatchability": 86
+  },
+  "tone": "epic",
+  "pacing": "relentless",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "EG",
+    "BR",
+    "IN"
+  ],
+  "trendStatus": "rising",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/series/GRE50KV36/black-clover"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/195604",
+  "updatedAt": "2026-12-14T02:51:46.025Z",
+  "translations": {
+    "en": {
+      "title": "Black Clover Season 2",
+      "tagline": "Animation Studio · Action & Fantasy anime (2026) rated 92/100 Worth Your Time.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Fantasy · Airing"
+    },
+    "ar": {
+      "title": "Black Clover Season 2",
+      "tagline": "أنمي أكشن · فانتازيا من إبداع Animation Studio (2026) — تقييم الاستحقاق 92/100.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · فانتازيا · Airing"
+    },
+    "es": {
+      "title": "Black Clover Season 2",
+      "tagline": "anime de Acción · Fantasía por Animation Studio (2026) · Índice 92/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Fantasía · Airing"
+    },
+    "fr": {
+      "title": "Black Clover Season 2",
+      "tagline": "anime (Action · Fantastique) signé Animation Studio (2026) · Note 92/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Fantastique · Airing"
+    },
+    "de": {
+      "title": "Black Clover Season 2",
+      "tagline": "Anime (Action · Fantasy) von Animation Studio (2026) · Zeit-Wert 92/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Fantasy · Airing"
+    },
+    "pt": {
+      "title": "Black Clover Season 2",
+      "tagline": "anime de Ação · Fantasia por Animation Studio (2026) · Nota 92/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Fantasia · Airing"
+    },
+    "hi": {
+      "title": "Black Clover Season 2",
+      "tagline": "Animation Studio की एक्शन · फ़ैंटेसी एनीमे (2026) — वर्थ स्कोर 92/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · फ़ैंटेसी · Airing"
+    },
+    "ja": {
+      "title": "ブラッククローバー 第2期",
+      "tagline": "Animation Studioによるアクション · ファンタジーアニメ（2026年）· 満足度 92/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · ファンタジー · Airing"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+---
+import SvgIcon from '@/components/SvgIcon.astro';
+import { LANG_META, SUPPORTED_LANGS, localePath, stripLangPrefix } from '@/config/i18n';
+import { getUi } from '@/i18n/translations';
+import type { LangCode } from '@/types/media';
+
+interface Props {
+  lang: LangCode;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = getUi(lang);
+const cleanRest = stripLangPrefix(currentPath).replace(/^\/+/, '');
+const langMeta = LANG_META[lang];
+
+const navLinks = [
+  { href: localePath(lang), label: t.navHome, icon: 'pulse' as const },
+  { href: localePath(lang, 'movies'), label: t.navMovies, icon: 'movie' as const },
+  { href: localePath(lang, 'series'), label: t.navSeries, icon: 'series' as const },
+  { href: localePath(lang, 'anime'), label: t.navAnime, icon: 'anime' as const },
+  { href: localePath(lang, 'games'), label: t.navGames, icon: 'game' as const },
+  { href: localePath(lang, 'books'), label: t.navBooks, icon: 'book' as const },
+  { href: localePath(lang, 'dna'), label: t.navDna, icon: 'dna' as const, highlight: true },
+  { href: localePath(lang, 'trending'), label: t.navTrending, icon: 'trend' as const },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={localePath(lang)} class="brand">
+      <img src="/images/logo.svg" alt={t.siteName} class="brand-logo" width="34" height="34" />
+      <span>{t.siteName}</span>
+    </a>
+
+    <nav class="nav-links" id="main-nav" aria-label="Main Navigation">
+      {navLinks.map((item) => {
+        const isActive = currentPath === item.href || (item.href !== localePath(lang) && currentPath.startsWith(item.href));
+        return (
+          <a
+            href={item.href}
+            class={`nav-item ${isActive ? 'active' : ''} ${item.highlight ? 'nav-highlight' : ''}`}
+          >
+            <SvgIcon name={item.icon} size={14} />
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="header-search-btn" id="open-global-search" aria-label={t.searchLabel}>
+        <SvgIcon name="search" size={14} />
+        <span class="search-hide-sm">{t.searchLabel}</span>
+        <span class="kbd search-hide-sm">Ctrl K</span>
+      </button>
+
+      <div class="lang-wrap" id="lang-wrap">
+        <button
+          type="button"
+          class="icon-btn"
+          id="lang-menu-btn"
+          aria-expanded="false"
+          aria-label={t.languageLabel}
+        >
+          <SvgIcon name="globe" size={14} />
+          <span>{langMeta.shortCode}</span>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu">
+          {SUPPORTED_LANGS.map((code) => {
+            const meta = LANG_META[code];
+            const targetHref = cleanRest ? `/${code}/${cleanRest}` : `/${code}`;
+            return (
+              <a
+                href={targetHref}
+                class={`lang-option ${code === lang ? 'active' : ''}`}
+                role="menuitem"
+                hreflang={meta.hreflang}
+              >
+                <span>{meta.nativeName}</span>
+                <span style="font-size:0.74rem; color:var(--text-muted);">{meta.shortCode}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label={t.themeToggleLabel} title={t.themeToggleLabel}>
+        <span id="theme-icon-sun" style="display:inline-flex;">
+          <SvgIcon name="sun" size={15} />
+        </span>
+        <span id="theme-icon-moon" style="display:none;">
+          <SvgIcon name="moon" size={15} />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <SvgIcon name="menu" size={16} />
+      </button>
+    </div>
+  </div>
+</header>

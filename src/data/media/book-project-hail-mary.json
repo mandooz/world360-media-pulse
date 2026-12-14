@@ -1,0 +1,105 @@
+{
+  "slug": "book-project-hail-mary",
+  "type": "book",
+  "title": "Project Hail Mary",
+  "year": 2021,
+  "runtimeLabel": "476 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/11200092-L.jpg",
+  "genres": [
+    "Sci-Fi",
+    "Survival",
+    "Mystery"
+  ],
+  "creators": [
+    "Andy Weir"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 93,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 90,
+    "depth": 84,
+    "action": 64,
+    "heart": 96,
+    "familySafe": 88,
+    "rewatchability": 94
+  },
+  "dnaTraits": [
+    "cosmic-awe",
+    "found-family",
+    "underdog-triumph",
+    "mind-bending-mystery"
+  ],
+  "pacing": "relentless",
+  "tone": "uplifting",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "BR",
+    "IN"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL21745884W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL21745884W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Project Hail Mary",
+      "tagline": "One amnesiac scientist, impossible cosmic physics, and the most heartwarming friendship in modern sci-fi.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Survival · 476 pages"
+    },
+    "ar": {
+      "title": "Project Hail Mary",
+      "tagline": "عالم يستيقظ وحيداً في الفضاء لإنقاذ الأرض عبر العلم وصداقة غير متوقعة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · Survival · 476 pages"
+    },
+    "es": {
+      "title": "Project Hail Mary",
+      "tagline": "libro de Ciencia Ficción · Survival por Andy Weir (2021) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Survival · 476 pages"
+    },
+    "fr": {
+      "title": "Project Hail Mary",
+      "tagline": "livre (Science-Fiction · Survival) signé Andy Weir (2021) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Survival · 476 pages"
+    },
+    "de": {
+      "title": "Project Hail Mary",
+      "tagline": "Buch (Sci-Fi · Survival) von Andy Weir (2021) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Survival · 476 pages"
+    },
+    "pt": {
+      "title": "Project Hail Mary",
+      "tagline": "livro de Ficção Científica · Survival por Andy Weir (2021) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Survival · 476 pages"
+    },
+    "hi": {
+      "title": "Project Hail Mary",
+      "tagline": "Andy Weir की साइंस-फ़िक्शन · Survival किताब (2021) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · Survival · 476 pages"
+    },
+    "ja": {
+      "title": "Project Hail Mary",
+      "tagline": "Andy WeirによるSF · Survival書籍（2021年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · Survival · 476 pages"
+    }
+  }
+}

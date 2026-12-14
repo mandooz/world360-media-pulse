@@ -1,0 +1,118 @@
+{
+  "slug": "chernobyl",
+  "type": "series",
+  "title": "Chernobyl",
+  "year": 2019,
+  "runtimeLabel": "5 eps · Limited",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/193/482599.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Chernobyl+HBO+trailer",
+  "genres": [
+    "History",
+    "Drama",
+    "Thriller"
+  ],
+  "creators": [
+    "Craig Mazin"
+  ],
+  "originCountry": "US",
+  "worthScore": 97,
+  "communityScore": 95,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 97,
+    "depth": 95,
+    "action": 40,
+    "heart": 88,
+    "familySafe": 45,
+    "rewatchability": 85
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "psychological-thriller",
+    "dystopian-rebellion"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "DE": 5,
+    "FR": 5
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Max",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    },
+    {
+      "name": "OSN+",
+      "type": "stream",
+      "url": "https://osnplus.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/30770/chernobyl",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Chernobyl",
+      "tagline": "Five taut hours examining the cost of lies and the quiet heroism of ordinary scientists.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "History & Drama · 5 eps · Limited"
+    },
+    "ar": {
+      "title": "تشيرنوبل (Chernobyl)",
+      "tagline": "خمس ساعات مشدودة الأعصاب حول ثمن التستر وبطولة العلماء أمام الكارثة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تاريخ · دراما · 5 eps · Limited"
+    },
+    "es": {
+      "title": "Chernobyl",
+      "tagline": "Cinco horas tensas sobre el precio de la mentira y el sacrificio silencioso.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Historia · Drama · 5 eps · Limited"
+    },
+    "fr": {
+      "title": "Chernobyl",
+      "tagline": "Cinq heures suffocantes sur le prix du mensonge et le courage civique.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Histoire · Drame · 5 eps · Limited"
+    },
+    "de": {
+      "title": "Chernobyl",
+      "tagline": "Fünf beklemmende Stunden über Systemversagen und stillen Mut.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Geschichte · Drama · 5 eps · Limited"
+    },
+    "pt": {
+      "title": "Chernobyl",
+      "tagline": "Cinco episódios arrepiantes sobre o custo da mentira e coragem humana.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "História · Drama · 5 eps · Limited"
+    },
+    "hi": {
+      "title": "Chernobyl",
+      "tagline": "झूठ की कीमत और वैज्ञानिकों के साहस को दिखाती पाँच एपिसोड की अद्वितीय सीरीज़।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "इतिहास · ड्रामा · 5 eps · Limited"
+    },
+    "ja": {
+      "title": "チェルノブイリ",
+      "tagline": "隠蔽の代償と現場の勇気を息詰まる緊迫感で描いた全5話の傑作ミニシリーズ。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "歴史 · ドラマ · 5 eps · Limited"
+    }
+  }
+}

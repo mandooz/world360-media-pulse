@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import DnaMatcherWidget from '@/components/DnaMatcherWidget.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { LANG_META, SUPPORTED_LANGS, localePath } from '@/config/i18n';
+import { MEDIA_TYPES } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { getAllMedia, getLocalizedCopy } from '@/lib/media';
+import type { MediaItem } from '@/types/media';
+
+const lang = 'en';
+const t = getUi(lang);
+const all = getAllMedia();
+
+const showcase: MediaItem[] = [];
+for (const mt of MEDIA_TYPES) {
+  const top = all.find((item) => item.type === mt.slug);
+  if (top) showcase.push(top);
+}
+const featuredCatalog = all.slice(0, 15);
+---
+
+<BaseLayout
+  title={t.siteName}
+  description={t.tagline}
+  lang="en"
+  canonicalPath="/en"
+>
+  <section class="hero-stage">
+    <span class="hero-badge">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>{t.heroBadge}</span>
+    </span>
+    <h1>
+      <span>{t.heroTitleStart}</span>{' '}
+      <span class="hero-highlight">{t.heroTitleHighlight}</span>
+    </h1>
+    <p class="hero-sub">{t.heroSub}</p>
+
+    <div class="chip-row" style="justify-content:center; margin-bottom:1.35rem;">
+      {SUPPORTED_LANGS.map((code) => (
+        <a href={localePath(code)} class={`chip-btn ${code === 'en' ? 'active' : ''}`} hreflang={LANG_META[code].hreflang}>
+          {LANG_META[code].nativeName}
+        </a>
+      ))}
+    </div>
+
+    <div class="hero-cta-row">
+      <a href={localePath('en', 'dna')} class="btn btn-primary">
+        <SvgIcon name="dna" size={16} />
+        <span>{t.dnaOpenStudio}</span>
+      </a>
+      <a href={localePath('en', 'trending')} class="btn btn-outline">
+        <SvgIcon name="trend" size={16} />
+        <span>{t.radarViewAll}</span>
+      </a>
+    </div>
+
+    <div class="hero-mosaic">
+      {showcase.map((item) => {
+        const copy = getLocalizedCopy(item, lang);
+        const typeLbl = MEDIA_TYPES.find((m) => m.slug === item.type)?.labels[lang] || item.type;
+        return (
+          <a href={localePath(lang, `media/${item.slug}`)} class="hero-mini-poster">
+            <img src={item.posterUrl} alt={copy.displayTitle} loading="eager" data-fallback="/images/poster-fallback.svg" />
+            <div class="hero-mini-cap">
+              <span class="hero-mini-type">{typeLbl}</span>
+              <span class="hero-mini-title">{copy.displayTitle}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <DnaMatcherWidget lang={lang} compact={true} />
+
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>{t.allMediaTitle}</h2>
+        <p class="section-sub">{t.legalNotice}</p>
+      </div>
+      <a href={localePath('en', 'movies')} class="btn btn-outline">{t.exploreBtn}</a>
+    </div>
+    <div class="media-grid">
+      {featuredCatalog.map((item) => (
+        <MediaCard item={item} lang={lang} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

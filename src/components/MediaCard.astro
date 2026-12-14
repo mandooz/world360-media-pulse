@@ -1,0 +1,75 @@
+---
+import { localePath } from '@/config/i18n';
+import { DNA_TRAIT_LABELS, MEDIA_TYPES } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { getLocalizedCopy } from '@/lib/media';
+import type { LangCode, MediaItem } from '@/types/media';
+
+interface Props {
+  item: MediaItem;
+  lang: LangCode;
+}
+
+const { item, lang } = Astro.props;
+const t = getUi(lang);
+const copy = getLocalizedCopy(item, lang);
+const typeCfg = MEDIA_TYPES.find((m) => m.slug === item.type);
+const typeLabel = typeCfg?.labels[lang] || item.type;
+const isLandscape = item.type === 'game';
+const detailUrl = localePath(lang, `media/${item.slug}`);
+const worthClass = item.worthScore >= 92 ? 'tier-top' : 'tier-good';
+---
+
+<article
+  class="media-card"
+  data-media-card
+  data-type={item.type}
+  data-worth={item.worthScore}
+  data-year={item.year}
+  data-regions={item.regions.join(',')}
+  data-trend={item.trendStatus}
+>
+  <a
+    href={detailUrl}
+    class={`poster-frame ${isLandscape ? 'is-landscape' : ''}`}
+    aria-label={copy.displayTitle}
+  >
+    <div class="poster-blur-bg" style={`background-image:url('${item.posterUrl}');`} aria-hidden="true" />
+    <img
+      class="poster-img"
+      src={item.posterUrl}
+      alt={copy.displayTitle}
+      loading="lazy"
+      decoding="async"
+      data-fallback="/images/poster-fallback.svg"
+    />
+    <div class="poster-badges">
+      <span class="type-pill">{typeLabel}</span>
+      <span class={`worth-badge ${worthClass}`}>{item.worthScore}/100</span>
+    </div>
+    {item.dealInfo && item.dealInfo.savingsPct > 0 && (
+      <span class="deal-ribbon">-{item.dealInfo.savingsPct}% · {item.dealInfo.salePrice}</span>
+    )}
+  </a>
+
+  <div class="media-body">
+    <h3 class="media-title">
+      <a href={detailUrl}>{copy.displayTitle}</a>
+    </h3>
+    <div class="media-meta-line">
+      {item.year} · {item.runtimeLabel}
+    </div>
+    <p class="media-hook">{copy.tagline}</p>
+
+    <div class="tag-row">
+      {item.dnaTraits.slice(0, 2).map((trait) => (
+        <span class="tag">{DNA_TRAIT_LABELS[trait]?.[lang] || trait}</span>
+      ))}
+    </div>
+
+    <div class="card-foot">
+      <span style="color:var(--text-muted); font-size:0.75rem;">{item.providers[0]?.name || item.sourcePlatform}</span>
+      <a href={detailUrl}>{t.exploreBtn}</a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,89 @@
+---
+import { getUi } from '@/i18n/translations';
+import type { EmotionalProfile, LangCode } from '@/types/media';
+
+interface Props {
+  emotions: EmotionalProfile;
+  lang: LangCode;
+}
+
+const { emotions, lang } = Astro.props;
+const t = getUi(lang);
+
+const axes = [
+  { key: 'suspense', label: t.emoSuspense, val: emotions.suspense },
+  { key: 'depth', label: t.emoDepth, val: emotions.depth },
+  { key: 'action', label: t.emoAction, val: emotions.action },
+  { key: 'heart', label: t.emoHeart, val: emotions.heart },
+  { key: 'familySafe', label: t.emoFamily, val: emotions.familySafe },
+  { key: 'rewatchability', label: t.emoRewatch, val: emotions.rewatchability },
+];
+
+const cx = 105;
+const cy = 105;
+const maxR = 72;
+
+function polarPoint(index: number, pct: number): string {
+  const angle = -Math.PI / 2 + (index * Math.PI * 2) / 6;
+  const r = (pct / 100) * maxR;
+  const x = (cx + Math.cos(angle) * r).toFixed(1);
+  const y = (cy + Math.sin(angle) * r).toFixed(1);
+  return `${x},${y}`;
+}
+
+const polygonPoints = axes.map((a, i) => polarPoint(i, a.val)).join(' ');
+const ringLevels = [33, 66, 100];
+---
+
+<div class="radar-wrap">
+  <svg viewBox="0 0 210 210" width="210" height="210" role="img" aria-label={t.emoTitle} style="margin:0 auto; display:block;">
+    {ringLevels.map((lvl) => (
+      <polygon
+        points={axes.map((_, i) => polarPoint(i, lvl)).join(' ')}
+        fill="none"
+        stroke="currentColor"
+        stroke-opacity="0.16"
+        stroke-width="1"
+      />
+    ))}
+    {axes.map((_, i) => {
+      const end = polarPoint(i, 100).split(',');
+      return (
+        <line
+          x1={cx}
+          y1={cy}
+          x2={end[0]}
+          y2={end[1]}
+          stroke="currentColor"
+          stroke-opacity="0.14"
+          stroke-width="1"
+        />
+      );
+    })}
+    <polygon
+      points={polygonPoints}
+      fill="rgba(245, 158, 11, 0.25)"
+      stroke="#f59e0b"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    {axes.map((a, i) => {
+      const [px, py] = polarPoint(i, a.val).split(',');
+      return <circle cx={px} cy={py} r="3.4" fill="#38bdf8" />;
+    })}
+  </svg>
+
+  <div class="emo-bars">
+    {axes.map((axis) => (
+      <div>
+        <div class="emo-row-head">
+          <span>{axis.label}</span>
+          <span style="color:var(--accent);">{axis.val}/100</span>
+        </div>
+        <div class="emo-track">
+          <div class="emo-fill" style={`width:${axis.val}%;`} />
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,104 @@
+{
+  "slug": "persona-5-royal",
+  "type": "game",
+  "title": "Persona 5 Royal",
+  "year": 2020,
+  "runtimeLabel": "90–110h JRPG",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg",
+  "genres": [
+    "JRPG",
+    "Social Sim",
+    "Mystery"
+  ],
+  "creators": [
+    "ATLUS"
+  ],
+  "originCountry": "JP",
+  "worthScore": 95,
+  "communityScore": 95,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 84,
+    "depth": 86,
+    "action": 78,
+    "heart": 95,
+    "familySafe": 70,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "found-family",
+    "psychological-thriller"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "JP",
+    "US",
+    "FR",
+    "BR",
+    "ES"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Steam Store",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=GU418B6WsDwRvIPiffA%2BQLq%2BoIKttwAodAF0ooBRdmw%3D"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=GU418B6WsDwRvIPiffA%2BQLq%2BoIKttwAodAF0ooBRdmw%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Persona 5 Royal",
+      "tagline": "ATLUS landmark: JRPG, Social Sim, Mystery with 95% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "JRPG & Social Sim · 90–110h JRPG"
+    },
+    "ar": {
+      "title": "Persona 5 Royal",
+      "tagline": "علامة فارقة من ATLUS في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "es": {
+      "title": "Persona 5 Royal",
+      "tagline": "videojuego de JRPG · Social Sim por ATLUS (2020) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "fr": {
+      "title": "Persona 5 Royal",
+      "tagline": "jeu (JRPG · Social Sim) signé ATLUS (2020) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "de": {
+      "title": "Persona 5 Royal",
+      "tagline": "Spiel (JRPG · Social Sim) von ATLUS (2020) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "pt": {
+      "title": "Persona 5 Royal",
+      "tagline": "jogo de JRPG · Social Sim por ATLUS (2020) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "hi": {
+      "title": "Persona 5 Royal",
+      "tagline": "ATLUS की JRPG · Social Sim गेम (2020) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    },
+    "ja": {
+      "title": "Persona 5 Royal",
+      "tagline": "ATLUSによるJRPG · Social Simゲーム（2020年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "JRPG · Social Sim · 90–110h JRPG"
+    }
+  }
+}

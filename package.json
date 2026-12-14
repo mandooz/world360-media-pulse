@@ -1,0 +1,21 @@
+{
+  "name": "world360-media-pulse",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "fetch-media": "node scripts/fetch-media.mjs",
+    "verify-health": "node scripts/verify-health.mjs",
+    "notify-indexnow": "node scripts/notify-indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.3.0",
+    "@google/genai": "^1.0.0",
+    "astro": "^5.7.0",
+    "typescript": "^5.8.0"
+  }
+}

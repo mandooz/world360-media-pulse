@@ -1,0 +1,115 @@
+{
+  "slug": "rrr-2022",
+  "type": "movie",
+  "title": "RRR",
+  "year": 2022,
+  "runtimeLabel": "3h 07m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BNWMwODYyMjQtMTczMi00NTQ1LWFkYjItMGJhMWRkY2E3NDAyXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=RRR+official+trailer",
+  "genres": [
+    "Action",
+    "Drama",
+    "History"
+  ],
+  "creators": [
+    "S. S. Rajamouli"
+  ],
+  "originCountry": "IN",
+  "worthScore": 90,
+  "communityScore": 87,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 78,
+    "depth": 72,
+    "action": 98,
+    "heart": 91,
+    "familySafe": 72,
+    "rewatchability": 92
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "found-family",
+    "historical-intrigue",
+    "underdog-triumph"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "IN",
+    "US",
+    "JP",
+    "SA",
+    "EG"
+  ],
+  "regionalRank": {
+    "IN": 1,
+    "JP": 5
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    },
+    {
+      "name": "Disney+ Hotstar / ZEE5",
+      "type": "stream",
+      "url": "https://www.zee5.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=RRR",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "RRR",
+      "tagline": "Operatic brotherhood, gravity-defying set pieces, and pure mythic spectacle from India.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Drama · 3h 07m"
+    },
+    "ar": {
+      "title": "آر آر آر (RRR)",
+      "tagline": "أخوّة ملحمية ومشاهد أكشن أوبرالية مبهرة في تحفة السينما الهندية الحديثة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · دراما · 3h 07m"
+    },
+    "es": {
+      "title": "RRR",
+      "tagline": "Hermandad épica, acción desbordante y espectáculo puro desde la India.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Drama · 3h 07m"
+    },
+    "fr": {
+      "title": "RRR",
+      "tagline": "Fraternité opératique et grand spectacle d’action venu d’Inde.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Drame · 3h 07m"
+    },
+    "de": {
+      "title": "RRR",
+      "tagline": "Monumentales indisches Kino voller Brüderlichkeit, Musik und Action-Wucht.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Drama · 3h 07m"
+    },
+    "pt": {
+      "title": "RRR",
+      "tagline": "Espetáculo épico indiano de irmandade, música e ação grandiosa.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Drama · 3h 07m"
+    },
+    "hi": {
+      "title": "RRR",
+      "tagline": "भारतीय सिनेमा का महाकाव्य — दोस्ती, क्रांति और अद्भुत एक्शन का संगम।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · ड्रामा · 3h 07m"
+    },
+    "ja": {
+      "title": "ＲＲＲ",
+      "tagline": "熱き友情と圧巻のアクションがスクリーンを爆発させるインド映画の金字塔。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · ドラマ · 3h 07m"
+    }
+  }
+}

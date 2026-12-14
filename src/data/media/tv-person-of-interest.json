@@ -1,0 +1,104 @@
+{
+  "slug": "tv-person-of-interest",
+  "type": "series",
+  "title": "Person of Interest",
+  "year": 2011,
+  "runtimeLabel": "60m / ep",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/163/407679.jpg",
+  "genres": [
+    "Action",
+    "Crime",
+    "Science-Fiction"
+  ],
+  "creators": [
+    "CBS"
+  ],
+  "originCountry": "US",
+  "worthScore": 88,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "dnaTraits": [
+    "psychological-thriller",
+    "moral-ambiguity",
+    "underdog-triumph"
+  ],
+  "emotions": {
+    "suspense": 92,
+    "depth": 72,
+    "action": 93,
+    "heart": 70,
+    "familySafe": 35,
+    "rewatchability": 86
+  },
+  "tone": "dark",
+  "pacing": "relentless",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "CBS",
+      "type": "stream",
+      "url": "http://www.cbs.com/shows/person_of_interest/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/2/person-of-interest",
+  "updatedAt": "2026-12-14T02:52:32.541Z",
+  "translations": {
+    "en": {
+      "title": "Person of Interest",
+      "tagline": "CBS · Action & Crime series (2011) rated 88/100 Worth Your Time.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Crime · 60m / ep"
+    },
+    "ar": {
+      "title": "Person of Interest",
+      "tagline": "مسلسل أكشن · Crime من إبداع CBS (2011) — تقييم الاستحقاق 88/100.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · Crime · 60m / ep"
+    },
+    "es": {
+      "title": "Person of Interest",
+      "tagline": "Serie de Acción · Crime por CBS (2011) · Índice 88/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Crime · 60m / ep"
+    },
+    "fr": {
+      "title": "Person of Interest",
+      "tagline": "Série (Action · Crime) signé CBS (2011) · Note 88/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Crime · 60m / ep"
+    },
+    "de": {
+      "title": "Person of Interest",
+      "tagline": "Serie (Action · Crime) von CBS (2011) · Zeit-Wert 88/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Crime · 60m / ep"
+    },
+    "pt": {
+      "title": "Person of Interest",
+      "tagline": "Série de Ação · Crime por CBS (2011) · Nota 88/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Crime · 60m / ep"
+    },
+    "hi": {
+      "title": "Person of Interest",
+      "tagline": "CBS की एक्शन · Crime सीरीज़ (2011) — वर्थ स्कोर 88/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · Crime · 60m / ep"
+    },
+    "ja": {
+      "title": "Person of Interest",
+      "tagline": "CBSによるアクション · Crimeドラマ（2011年）· 満足度 88/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · Crime · 60m / ep"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SUPPORTED_LANGS, localePath } from '@/config/i18n';
+import { getUi } from '@/i18n/translations';
+import type { LangCode } from '@/types/media';
+
+type TrustSlug = 'about' | 'editorial-policy' | 'privacy-policy' | 'terms' | 'contact';
+
+export function getStaticPaths() {
+  const trustSlugs: TrustSlug[] = ['about', 'editorial-policy', 'privacy-policy', 'terms', 'contact'];
+  const paths: Array<{
+    params: { lang: LangCode; trust: TrustSlug };
+    props: { lang: LangCode; trust: TrustSlug };
+  }> = [];
+
+  for (const lang of SUPPORTED_LANGS) {
+    for (const trust of trustSlugs) {
+      paths.push({
+        params: { lang, trust },
+        props: { lang, trust },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  lang: LangCode;
+  trust: TrustSlug;
+}
+
+const { lang, trust } = Astro.props;
+const t = getUi(lang);
+
+const map: Record<TrustSlug, { title: string; body: string }> = {
+  about: { title: t.trustAboutTitle, body: t.trustAboutBody },
+  'editorial-policy': { title: t.trustEditorialTitle, body: t.trustEditorialBody },
+  'privacy-policy': { title: t.trustPrivacyTitle, body: t.trustPrivacyBody },
+  terms: { title: t.trustTermsTitle, body: t.trustTermsBody },
+  contact: { title: t.trustContactTitle, body: t.trustContactBody },
+};
+
+const page = map[trust];
+const canonicalPath = localePath(lang, trust);
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.body}
+  lang={lang}
+  canonicalPath={canonicalPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localePath(lang)}>{t.breadcrumbHome}</a> / <span>{page.title}</span>
+  </nav>
+
+  <article class="panel" style="max-width:820px;">
+    <h1 style="margin-top:0;">{page.title}</h1>
+    <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.75;">{page.body}</p>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-top:1.5rem;">
+      {t.legalNotice}
+    </p>
+  </article>
+</BaseLayout>

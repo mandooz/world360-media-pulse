@@ -1,0 +1,122 @@
+{
+  "slug": "solo-leveling",
+  "type": "anime",
+  "title": "Solo Leveling",
+  "originalTitle": "俺だけレベルアップな件",
+  "year": 2024,
+  "runtimeLabel": "12 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
+  "trailerYoutubeId": "HkIKAnwLZCw",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 89,
+  "communityScore": 80,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 84,
+    "depth": 62,
+    "action": 98,
+    "heart": 68,
+    "familySafe": 55,
+    "rewatchability": 92
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "epic-worldbuilding"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "EG",
+    "IN",
+    "BR"
+  ],
+  "regionalRank": {
+    "SA": 1,
+    "EG": 2,
+    "IN": 2
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/solo-leveling"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/watch/81748512"
+    },
+    {
+      "name": "Amazon Prime Video",
+      "type": "stream",
+      "url": "https://www.primevideo.com/detail/Solo-Leveling/0PBBLSIQOPO9EUYQ4CY4U9CPFD"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/151807",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Solo Leveling",
+      "tagline": "Pure adrenaline power progression as the weakest hunter unlocks a system nobody else can see.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Action & Adventure · 12 eps"
+    },
+    "ar": {
+      "title": "Solo Leveling",
+      "tagline": "أدرينالين خالص وتطور متصاعد لأضعف صياد يكتشف نظاماً سرياً يقلب موازين القوة.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "أكشن · مغامرة · 12 eps"
+    },
+    "es": {
+      "title": "Solo Leveling",
+      "tagline": "anime de Acción · Aventura por Japanese Animation Studio (2024) · Índice 89/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Acción · Aventura · 12 eps"
+    },
+    "fr": {
+      "title": "Solo Leveling",
+      "tagline": "anime (Action · Aventure) signé Japanese Animation Studio (2024) · Note 89/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Action · Aventure · 12 eps"
+    },
+    "de": {
+      "title": "Solo Leveling",
+      "tagline": "Anime (Action · Abenteuer) von Japanese Animation Studio (2024) · Zeit-Wert 89/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Action · Abenteuer · 12 eps"
+    },
+    "pt": {
+      "title": "Solo Leveling",
+      "tagline": "anime de Ação · Aventura por Japanese Animation Studio (2024) · Nota 89/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ação · Aventura · 12 eps"
+    },
+    "hi": {
+      "title": "Solo Leveling",
+      "tagline": "Japanese Animation Studio की एक्शन · एडवेंचर एनीमे (2024) — वर्थ स्कोर 89/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 12 eps"
+    },
+    "ja": {
+      "title": "俺だけレベルアップな件",
+      "tagline": "Japanese Animation Studioによるアクション · アドベンチャーアニメ（2024年）· 満足度 89/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 12 eps"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "severance",
+  "type": "series",
+  "title": "Severance",
+  "year": 2022,
+  "runtimeLabel": "2 Seasons · 19 eps",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/548/1371406.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Severance+Apple+TV+official+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Mystery",
+    "Psychological Thriller"
+  ],
+  "creators": [
+    "Dan Erickson",
+    "Ben Stiller"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 91,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 95,
+    "depth": 94,
+    "action": 35,
+    "heart": 76,
+    "familySafe": 55,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "dystopian-rebellion",
+    "psychological-thriller"
+  ],
+  "pacing": "slow-burn",
+  "tone": "satirical",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "ES",
+    "BR",
+    "SA"
+  ],
+  "regionalRank": {
+    "US": 1,
+    "DE": 2,
+    "FR": 2
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Apple TV+",
+      "type": "stream",
+      "url": "https://tv.apple.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/44933/severance",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Severance",
+      "tagline": "Chillingly funny corporate dystopia where work memories and personal life are surgically split.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Mystery · 2 Seasons · 19 eps"
+    },
+    "ar": {
+      "title": "الانفصال (Severance)",
+      "tagline": "ديستوبيا شركات مرعبة ومحبوكة حيث يُفصل وعي العمل تماماً عن الحياة الشخصية.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · غموض · 2 Seasons · 19 eps"
+    },
+    "es": {
+      "title": "Severance",
+      "tagline": "Distopía corporativa hipnótica donde memoria laboral y vida privada se dividen.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Misterio · 2 Seasons · 19 eps"
+    },
+    "fr": {
+      "title": "Severance",
+      "tagline": "Dystopie de bureau glaçante où souvenirs professionnels et privés sont séparés.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Mystère · 2 Seasons · 19 eps"
+    },
+    "de": {
+      "title": "Severance",
+      "tagline": "Geniale Corporate-Dystopie über chirurgisch getrennte Arbeits- und Privaterinnerungen.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Mystery · 2 Seasons · 19 eps"
+    },
+    "pt": {
+      "title": "Severance",
+      "tagline": "Distopia corporativa brilhante onde trabalho e vida pessoal são separados na mente.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Mistério · 2 Seasons · 19 eps"
+    },
+    "hi": {
+      "title": "Severance",
+      "tagline": "एक विचित्र कॉर्पोरेट दुनिया जहाँ काम और निजी जीवन की यादें अलग कर दी जाती हैं।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · रहस्य · 2 Seasons · 19 eps"
+    },
+    "ja": {
+      "title": "セヴェランス",
+      "tagline": "仕事と私生活の記憶を手術で分離された社員たちが謎に迫る戦慄のオフィスSF。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · ミステリー · 2 Seasons · 19 eps"
+    }
+  }
+}

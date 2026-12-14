@@ -1,0 +1,120 @@
+{
+  "slug": "the-last-of-us",
+  "type": "series",
+  "title": "The Last of Us",
+  "year": 2023,
+  "runtimeLabel": "2 Seasons",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/563/1409008.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=The+Last+of+Us+HBO+trailer",
+  "genres": [
+    "Drama",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "creators": [
+    "Craig Mazin",
+    "Neil Druckmann"
+  ],
+  "originCountry": "US",
+  "worthScore": 92,
+  "communityScore": 89,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 88,
+    "depth": 86,
+    "action": 74,
+    "heart": 95,
+    "familySafe": 35,
+    "rewatchability": 84
+  },
+  "dnaTraits": [
+    "found-family",
+    "moral-ambiguity",
+    "redemption-arc"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "BR",
+    "ES",
+    "SA",
+    "DE"
+  ],
+  "regionalRank": {
+    "BR": 3,
+    "ES": 2,
+    "SA": 4
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Max",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    },
+    {
+      "name": "OSN+",
+      "type": "stream",
+      "url": "https://osnplus.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/46562/the-last-of-us",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "The Last of Us",
+      "tagline": "Post-collapse road story that trades cheap scares for tender, devastating humanity.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Drama & Sci-Fi · 2 Seasons"
+    },
+    "ar": {
+      "title": "آخرنا (The Last of Us)",
+      "tagline": "رحلة بقاء إنسانية تركز على الروابط الصادقة وسط عالم منهار.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "دراما · خيال علمي · 2 Seasons"
+    },
+    "es": {
+      "title": "The Last of Us",
+      "tagline": "Historia de supervivencia que prioriza la humanidad sobre el susto fácil.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Drama · Ciencia Ficción · 2 Seasons"
+    },
+    "fr": {
+      "title": "The Last of Us",
+      "tagline": "Récit de survie bouleversant centré sur l’attachement humain.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Drame · Science-Fiction · 2 Seasons"
+    },
+    "de": {
+      "title": "The Last of Us",
+      "tagline": "Endzeit-Reise mit großer emotionaler Tiefe und starken Figuren.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Drama · Sci-Fi · 2 Seasons"
+    },
+    "pt": {
+      "title": "The Last of Us",
+      "tagline": "Drama pós-apocalíptico focado em afeto, perda e escolhas difíceis.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Drama · Ficção Científica · 2 Seasons"
+    },
+    "hi": {
+      "title": "The Last of Us",
+      "tagline": "बिखरी हुई दुनिया में इंसानी रिश्तों और उम्मीद की मार्मिक यात्रा।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "ड्रामा · साइंस-फ़िक्शन · 2 Seasons"
+    },
+    "ja": {
+      "title": "THE LAST OF US",
+      "tagline": "荒廃した世界で芽生える擬似親子の絆を重厚に描いた実写ドラマの成功例。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ドラマ · SF · 2 Seasons"
+    }
+  }
+}

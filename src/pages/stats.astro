@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { MEDIA_TYPES, REGIONS, SITE_CONFIG } from '@/config/site';
+import { getAllMedia } from '@/lib/media';
+
+const items = getAllMedia();
+const avgWorth = items.length
+  ? Math.round(items.reduce((acc, x) => acc + x.worthScore, 0) / items.length)
+  : 0;
+---
+
+<BaseLayout
+  title="Catalog Telemetry"
+  description={`Catalog coverage and regional pulse stats for ${SITE_CONFIG.name}.`}
+  lang="en"
+  canonicalPath="/stats"
+  noindex={true}
+  includeHreflang={false}
+>
+  <section class="panel">
+    <h1 style="margin-top:0;">Media Pulse Telemetry</h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">
+      Internal directory statistics across 5 media types and 9 regional markets.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div style="color:var(--text-muted); font-size:0.84rem;">Total Media Titles</div>
+      <div class="kpi-num">{items.length}</div>
+    </div>
+    <div class="kpi-card">
+      <div style="color:var(--text-muted); font-size:0.84rem;">Localized Static Pages</div>
+      <div class="kpi-num">{items.length * 8}</div>
+    </div>
+    <div class="kpi-card">
+      <div style="color:var(--text-muted); font-size:0.84rem;">Avg Worth Score</div>
+      <div class="kpi-num">{avgWorth}/100</div>
+    </div>
+    <div class="kpi-card">
+      <div style="color:var(--text-muted); font-size:0.84rem;">Active Regions</div>
+      <div class="kpi-num">{REGIONS.length}</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Coverage by Medium</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Medium</th>
+          <th>Items</th>
+        </tr>
+      </thead>
+      <tbody>
+        {MEDIA_TYPES.map((mt) => (
+          <tr>
+            <td><strong>{mt.labels.en}</strong></td>
+            <td>{items.filter((i) => i.type === mt.slug).length}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>

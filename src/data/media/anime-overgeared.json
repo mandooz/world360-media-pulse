@@ -1,0 +1,109 @@
+{
+  "slug": "anime-overgeared",
+  "type": "anime",
+  "title": "Overgeared",
+  "originalTitle": "テムパル～アイテムの力～",
+  "year": 2026,
+  "runtimeLabel": "12 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212888-NhyvqPt5aIuJ.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/212888-ZsnNegBCKXQq.jpg",
+  "trailerYoutubeId": "e1Km0FqUZl0",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+  ],
+  "creators": [
+    "Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 83,
+  "communityScore": 79,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "cozy-healing",
+    "underdog-triumph"
+  ],
+  "emotions": {
+    "suspense": 67,
+    "depth": 63,
+    "action": 84,
+    "heart": 79,
+    "familySafe": 90,
+    "rewatchability": 77
+  },
+  "tone": "uplifting",
+  "pacing": "relentless",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "EG",
+    "BR",
+    "IN"
+  ],
+  "trendStatus": "rising",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/series/GT00384004"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/212888",
+  "updatedAt": "2026-12-14T02:51:46.023Z",
+  "translations": {
+    "en": {
+      "title": "Overgeared",
+      "tagline": "Animation Studio · Action & Adventure anime (2026) rated 83/100 Worth Your Time.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Action & Adventure · 12 eps"
+    },
+    "ar": {
+      "title": "Overgeared",
+      "tagline": "أنمي أكشن · مغامرة من إبداع Animation Studio (2026) — تقييم الاستحقاق 83/100.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "أكشن · مغامرة · 12 eps"
+    },
+    "es": {
+      "title": "Overgeared",
+      "tagline": "anime de Acción · Aventura por Animation Studio (2026) · Índice 83/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Acción · Aventura · 12 eps"
+    },
+    "fr": {
+      "title": "Overgeared",
+      "tagline": "anime (Action · Aventure) signé Animation Studio (2026) · Note 83/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Action · Aventure · 12 eps"
+    },
+    "de": {
+      "title": "Overgeared",
+      "tagline": "Anime (Action · Abenteuer) von Animation Studio (2026) · Zeit-Wert 83/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Action · Abenteuer · 12 eps"
+    },
+    "pt": {
+      "title": "Overgeared",
+      "tagline": "anime de Ação · Aventura por Animation Studio (2026) · Nota 83/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ação · Aventura · 12 eps"
+    },
+    "hi": {
+      "title": "Overgeared",
+      "tagline": "Animation Studio की एक्शन · एडवेंचर एनीमे (2026) — वर्थ स्कोर 83/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 12 eps"
+    },
+    "ja": {
+      "title": "テムパル～アイテムの力～",
+      "tagline": "Animation Studioによるアクション · アドベンチャーアニメ（2026年）· 満足度 83/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 12 eps"
+    }
+  }
+}

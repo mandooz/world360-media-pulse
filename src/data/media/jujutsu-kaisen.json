@@ -1,0 +1,117 @@
+{
+  "slug": "jujutsu-kaisen",
+  "type": "anime",
+  "title": "JUJUTSU KAISEN",
+  "originalTitle": "呪術廻戦",
+  "year": 2020,
+  "runtimeLabel": "24 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg",
+  "trailerYoutubeId": "RIyb52EMx8c",
+  "genres": [
+    "Action",
+    "Drama",
+    "Supernatural"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 91,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 88,
+    "depth": 75,
+    "action": 97,
+    "heart": 78,
+    "familySafe": 45,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "found-family",
+    "moral-ambiguity"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "BR",
+    "IN",
+    "FR"
+  ],
+  "regionalRank": {
+    "JP": 2,
+    "BR": 1
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/jujutsu-kaisen"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/81278456"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/113415",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "Razor-choreographed cursed sorcery clashes with high-stakes urban tragedy.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Action & Drama · 24 eps"
+    },
+    "ar": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "قتالات سحرية بتحريك سينمائي مذهل في صراع شرس ضد اللعنات في قلب اليابان.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "أكشن · دراما · 24 eps"
+    },
+    "es": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "anime de Acción · Drama por Japanese Animation Studio (2020) · Índice 91/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Acción · Drama · 24 eps"
+    },
+    "fr": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "anime (Action · Drame) signé Japanese Animation Studio (2020) · Note 91/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Action · Drame · 24 eps"
+    },
+    "de": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "Anime (Action · Drama) von Japanese Animation Studio (2020) · Zeit-Wert 91/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Action · Drama · 24 eps"
+    },
+    "pt": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "anime de Ação · Drama por Japanese Animation Studio (2020) · Nota 91/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ação · Drama · 24 eps"
+    },
+    "hi": {
+      "title": "JUJUTSU KAISEN",
+      "tagline": "Japanese Animation Studio की एक्शन · ड्रामा एनीमे (2020) — वर्थ स्कोर 91/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "एक्शन · ड्रामा · 24 eps"
+    },
+    "ja": {
+      "title": "呪術廻戦",
+      "tagline": "Japanese Animation Studioによるアクション · ドラマアニメ（2020年）· 満足度 91/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "アクション · ドラマ · 24 eps"
+    }
+  }
+}

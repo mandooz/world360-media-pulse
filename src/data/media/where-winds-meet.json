@@ -1,0 +1,104 @@
+{
+  "slug": "where-winds-meet",
+  "type": "game",
+  "title": "Where Winds Meet",
+  "year": 2025,
+  "runtimeLabel": "Free-to-Play Live",
+  "posterUrl": "https://www.freetogame.com/g/626/thumbnail.jpg",
+  "genres": [
+    "RPG",
+    "Multiplayer",
+    "Free-to-Play"
+  ],
+  "creators": [
+    "NetEase Games"
+  ],
+  "originCountry": "GLOBAL",
+  "worthScore": 86,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 80,
+    "depth": 78,
+    "action": 92,
+    "heart": 74,
+    "familySafe": 68,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "epic-worldbuilding",
+    "redemption-arc"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "JP",
+    "IN",
+    "US",
+    "SA"
+  ],
+  "trendStatus": "rising",
+  "providers": [
+    {
+      "name": "FreeToGame Official",
+      "type": "free",
+      "url": "https://www.freetogame.com/open/where-winds-meet",
+      "badge": "FREE"
+    }
+  ],
+  "sourcePlatform": "FreeToGame",
+  "sourceUrl": "https://www.freetogame.com/open/where-winds-meet",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Where Winds Meet",
+      "tagline": "Free-to-play Wuxia open-world action RPG set across turbulent tenth-century China.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "RPG & Multiplayer · Free-to-Play Live"
+    },
+    "ar": {
+      "title": "Where Winds Meet",
+      "tagline": "لعبة عالم مفتوح مجانية مستوحاة من فنون القتال الصينية الكلاسيكية والتاريخ.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تقمص أدوار RPG · Multiplayer · Free-to-Play Live"
+    },
+    "es": {
+      "title": "Where Winds Meet",
+      "tagline": "videojuego de RPG · Multiplayer por NetEase Games (2025) · Índice 86/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "RPG · Multiplayer · Free-to-Play Live"
+    },
+    "fr": {
+      "title": "Where Winds Meet",
+      "tagline": "jeu (RPG · Multiplayer) signé NetEase Games (2025) · Note 86/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "RPG · Multiplayer · Free-to-Play Live"
+    },
+    "de": {
+      "title": "Where Winds Meet",
+      "tagline": "Spiel (Rollenspiel · Multiplayer) von NetEase Games (2025) · Zeit-Wert 86/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Rollenspiel · Multiplayer · Free-to-Play Live"
+    },
+    "pt": {
+      "title": "Where Winds Meet",
+      "tagline": "jogo de RPG · Multiplayer por NetEase Games (2025) · Nota 86/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "RPG · Multiplayer · Free-to-Play Live"
+    },
+    "hi": {
+      "title": "Where Winds Meet",
+      "tagline": "NetEase Games की RPG · Multiplayer गेम (2025) — वर्थ स्कोर 86/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "RPG · Multiplayer · Free-to-Play Live"
+    },
+    "ja": {
+      "title": "Where Winds Meet",
+      "tagline": "NetEase GamesによるRPG · Multiplayerゲーム（2025年）· 満足度 86/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "RPG · Multiplayer · Free-to-Play Live"
+    }
+  }
+}

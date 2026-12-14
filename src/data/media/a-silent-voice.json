@@ -1,0 +1,110 @@
+{
+  "slug": "a-silent-voice",
+  "type": "anime",
+  "title": "A Silent Voice",
+  "originalTitle": "聲の形",
+  "year": 2016,
+  "runtimeLabel": "1 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20954-sYRfE5jQRtSB.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20954-f30bHMXa5Qoe.jpg",
+  "trailerYoutubeId": "Sy4bPCuzfiQ",
+  "genres": [
+    "Drama",
+    "Romance",
+    "Slice of Life"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 94,
+  "communityScore": 88,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 52,
+    "depth": 89,
+    "action": 10,
+    "heart": 99,
+    "familySafe": 82,
+    "rewatchability": 88
+  },
+  "dnaTraits": [
+    "redemption-arc",
+    "cozy-healing",
+    "found-family"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "FR",
+    "DE",
+    "US",
+    "ES"
+  ],
+  "regionalRank": {
+    "JP": 6
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/80223226"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/20954",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "A Silent Voice",
+      "tagline": "Luminous drama of remorse, listening, and learning to forgive oneself.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Drama & Romance · 1 eps"
+    },
+    "ar": {
+      "title": "A Silent Voice",
+      "tagline": "دراما إنسانية رقيقة ومؤثرة عن الندم والاستماع وقبول الذات.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "دراما · Romance · 1 eps"
+    },
+    "es": {
+      "title": "A Silent Voice",
+      "tagline": "anime de Drama · Romance por Japanese Animation Studio (2016) · Índice 94/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Drama · Romance · 1 eps"
+    },
+    "fr": {
+      "title": "A Silent Voice",
+      "tagline": "anime (Drame · Romance) signé Japanese Animation Studio (2016) · Note 94/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Drame · Romance · 1 eps"
+    },
+    "de": {
+      "title": "A Silent Voice",
+      "tagline": "Anime (Drama · Romance) von Japanese Animation Studio (2016) · Zeit-Wert 94/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Drama · Romance · 1 eps"
+    },
+    "pt": {
+      "title": "A Silent Voice",
+      "tagline": "anime de Drama · Romance por Japanese Animation Studio (2016) · Nota 94/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Drama · Romance · 1 eps"
+    },
+    "hi": {
+      "title": "A Silent Voice",
+      "tagline": "Japanese Animation Studio की ड्रामा · Romance एनीमे (2016) — वर्थ स्कोर 94/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "ड्रामा · Romance · 1 eps"
+    },
+    "ja": {
+      "title": "聲の形",
+      "tagline": "Japanese Animation Studioによるドラマ · Romanceアニメ（2016年）· 満足度 94/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ドラマ · Romance · 1 eps"
+    }
+  }
+}

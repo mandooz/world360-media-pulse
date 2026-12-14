@@ -1,0 +1,123 @@
+{
+  "slug": "frieren-beyond-journeys-end",
+  "type": "anime",
+  "title": "Frieren: Beyond Journey’s End",
+  "originalTitle": "葬送のフリーレン",
+  "year": 2023,
+  "runtimeLabel": "28 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
+  "trailerYoutubeId": "tR8YH0G67Rk",
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 97,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 58,
+    "depth": 92,
+    "action": 68,
+    "heart": 98,
+    "familySafe": 90,
+    "rewatchability": 95
+  },
+  "dnaTraits": [
+    "cozy-healing",
+    "epic-worldbuilding",
+    "found-family"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "US",
+    "FR",
+    "DE",
+    "BR",
+    "ES"
+  ],
+  "regionalRank": {
+    "JP": 1,
+    "US": 1,
+    "DE": 1
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/81726714"
+    },
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/series/frieren-beyond-journeys-end-1d4725f8-06d1-43fb-a077-72143ac5502f"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/154587",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "Poetic fantasy asking what happens after the quest ends—tender, wistful, and breathtakingly animated.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Adventure & Drama · 28 eps"
+    },
+    "ar": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "فانتازيا شاعرية تسأل: ماذا يحدث بعد انتهاء الرحلة الكبرى؟ دفء وإبداع بصري مذهل.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "مغامرة · دراما · 28 eps"
+    },
+    "es": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "anime de Aventura · Drama por Japanese Animation Studio (2023) · Índice 97/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Aventura · Drama · 28 eps"
+    },
+    "fr": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "anime (Aventure · Drame) signé Japanese Animation Studio (2023) · Note 97/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Aventure · Drame · 28 eps"
+    },
+    "de": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "Anime (Abenteuer · Drama) von Japanese Animation Studio (2023) · Zeit-Wert 97/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Abenteuer · Drama · 28 eps"
+    },
+    "pt": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "anime de Aventura · Drama por Japanese Animation Studio (2023) · Nota 97/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Aventura · Drama · 28 eps"
+    },
+    "hi": {
+      "title": "Frieren: Beyond Journey’s End",
+      "tagline": "Japanese Animation Studio की एडवेंचर · ड्रामा एनीमे (2023) — वर्थ स्कोर 97/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एडवेंचर · ड्रामा · 28 eps"
+    },
+    "ja": {
+      "title": "葬送のフリーレン",
+      "tagline": "Japanese Animation Studioによるアドベンチャー · ドラマアニメ（2023年）· 満足度 97/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アドベンチャー · ドラマ · 28 eps"
+    }
+  }
+}

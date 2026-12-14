@@ -1,0 +1,16 @@
+{
+  "name": "World360 Media Pulse",
+  "short_name": "Media Pulse",
+  "description": "Global Cross-Media Discovery, Worth Your Time Ratings, Emotional Radar & Regional Trends across Movies, Series, Anime, Games & Books.",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

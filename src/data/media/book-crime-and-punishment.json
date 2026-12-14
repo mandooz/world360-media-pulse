@@ -1,0 +1,105 @@
+{
+  "slug": "book-crime-and-punishment",
+  "type": "book",
+  "title": "Crime and Punishment",
+  "year": 1866,
+  "runtimeLabel": "545 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/9411873-L.jpg",
+  "genres": [
+    "Classic",
+    "Psychological Drama",
+    "Philosophy"
+  ],
+  "creators": [
+    "Fyodor Dostoevsky"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 94,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 88,
+    "depth": 99,
+    "action": 22,
+    "heart": 85,
+    "familySafe": 65,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "psychological-thriller",
+    "moral-ambiguity",
+    "redemption-arc"
+  ],
+  "pacing": "slow-burn",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "EG",
+    "ES",
+    "JP"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL166894W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL166894W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Crime and Punishment",
+      "tagline": "Feverish plunge inside a guilty mind testing whether intellect justifies murder.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Classic & Psychological Drama · 545 pages"
+    },
+    "ar": {
+      "title": "Crime and Punishment",
+      "tagline": "غوص نفسي وفلسفي لا مثيل له في أعماق الجريمة وتأنيب الضمير وطلب الخلاص.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "كلاسيكي · Psychological Drama · 545 pages"
+    },
+    "es": {
+      "title": "Crime and Punishment",
+      "tagline": "libro de Clásico · Psychological Drama por Fyodor Dostoevsky (1866) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Clásico · Psychological Drama · 545 pages"
+    },
+    "fr": {
+      "title": "Crime and Punishment",
+      "tagline": "livre (Classique · Psychological Drama) signé Fyodor Dostoevsky (1866) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Classique · Psychological Drama · 545 pages"
+    },
+    "de": {
+      "title": "Crime and Punishment",
+      "tagline": "Buch (Klassiker · Psychological Drama) von Fyodor Dostoevsky (1866) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Klassiker · Psychological Drama · 545 pages"
+    },
+    "pt": {
+      "title": "Crime and Punishment",
+      "tagline": "livro de Clássico · Psychological Drama por Fyodor Dostoevsky (1866) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Clássico · Psychological Drama · 545 pages"
+    },
+    "hi": {
+      "title": "Crime and Punishment",
+      "tagline": "Fyodor Dostoevsky की क्लासिक · Psychological Drama किताब (1866) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "क्लासिक · Psychological Drama · 545 pages"
+    },
+    "ja": {
+      "title": "Crime and Punishment",
+      "tagline": "Fyodor Dostoevskyによる名作 · Psychological Drama書籍（1866年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "名作 · Psychological Drama · 545 pages"
+    }
+  }
+}

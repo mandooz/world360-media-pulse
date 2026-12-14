@@ -1,0 +1,112 @@
+{
+  "slug": "safah-el-giza",
+  "type": "series",
+  "title": "Safah El Giza",
+  "originalTitle": "سفاح الجيزة",
+  "year": 2023,
+  "runtimeLabel": "8 eps · Mini-Series",
+  "posterUrl": "https://upload.wikimedia.org/wikipedia/ar/2/29/%D9%85%D9%84%D8%B5%D9%82_%D9%85%D8%B3%D9%84%D8%B3%D9%84_%D8%B3%D9%81%D8%A7%D8%AD_%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.jpg?utm_source=ar.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=سفاح+الجيزة+الإعلان+الرسمي",
+  "genres": [
+    "Crime",
+    "Psychological Thriller",
+    "Drama"
+  ],
+  "creators": [
+    "Hadi El Bagoury",
+    "Mohamed Salah El Azab"
+  ],
+  "originCountry": "EG",
+  "worthScore": 86,
+  "communityScore": 83,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 93,
+    "depth": 77,
+    "action": 40,
+    "heart": 35,
+    "familySafe": 15,
+    "rewatchability": 78
+  },
+  "dnaTraits": [
+    "psychological-thriller",
+    "moral-ambiguity",
+    "mind-bending-mystery"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "EG": 2,
+    "SA": 2
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Shahid VIP",
+      "type": "stream",
+      "url": "https://shahid.mbc.net/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Safah+El+Giza",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Safah El Giza",
+      "tagline": "Chilling Egyptian psychological true-crime study told in tight, atmospheric 8 episodes.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Crime & Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "ar": {
+      "title": "سفاح الجيزة",
+      "tagline": "دراسة نفسية مرعبة عن الجريمة والازدواجية في ٨ حلقات محكمة الإيقاع.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "es": {
+      "title": "Safah El Giza",
+      "tagline": "Escalofriante estudio psicológico egipcio de crimen en solo 8 episodios.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "fr": {
+      "title": "Safah El Giza",
+      "tagline": "Série criminelle psychologique égyptienne glaçante en 8 épisodes tendus.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "de": {
+      "title": "Safah El Giza",
+      "tagline": "Beklemmende ägyptische True-Crime-Psychostudie in 8 dichten Folgen.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "pt": {
+      "title": "Safah El Giza",
+      "tagline": "Série egípcia de suspense criminal psicológico em 8 episódios intensos.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "hi": {
+      "title": "Safah El Giza",
+      "tagline": "मिस्र की 8 एपिसोड की बेहद कसी हुई साइकोलॉजिकल क्राइम थ्रिलर सीरीज़।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    },
+    "ja": {
+      "title": "ギザの連続殺人鬼",
+      "tagline": "実話に着想を得た緊迫の全8話、エジプト発の冷徹なサイコ・クライムドラマ。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "Crime · Psychological Thriller · 8 eps · Mini-Series"
+    }
+  }
+}

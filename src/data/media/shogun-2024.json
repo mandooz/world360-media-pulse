@@ -1,0 +1,111 @@
+{
+  "slug": "shogun-2024",
+  "type": "series",
+  "title": "Shōgun",
+  "year": 2024,
+  "runtimeLabel": "10 eps · ~10h",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265637.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Shogun+FX+official+trailer",
+  "genres": [
+    "History",
+    "Drama",
+    "War"
+  ],
+  "creators": [
+    "Rachel Kondo",
+    "Justin Marks"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 91,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 89,
+    "depth": 94,
+    "action": 68,
+    "heart": 84,
+    "familySafe": 40,
+    "rewatchability": 87
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "moral-ambiguity",
+    "epic-worldbuilding"
+  ],
+  "pacing": "slow-burn",
+  "tone": "epic",
+  "regions": [
+    "JP",
+    "US",
+    "FR",
+    "DE",
+    "BR"
+  ],
+  "regionalRank": {
+    "JP": 2,
+    "US": 4,
+    "DE": 3
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Disney+ / Hulu",
+      "type": "stream",
+      "url": "https://www.disneyplus.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/37947/shogun",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Shōgun",
+      "tagline": "Feudal political chess rendered with exquisite Japanese period authenticity.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "History & Drama · 10 eps · ~10h"
+    },
+    "ar": {
+      "title": "شوغون (Shōgun)",
+      "tagline": "شطرنج سياسي في اليابان الإقطاعية بأعلى دقة تاريخية وبصرية.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تاريخ · دراما · 10 eps · ~10h"
+    },
+    "es": {
+      "title": "Shōgun",
+      "tagline": "Ajedrez político feudal con autenticidad histórica japonesa impecable.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Historia · Drama · 10 eps · ~10h"
+    },
+    "fr": {
+      "title": "Shōgun",
+      "tagline": "Jeux de pouvoir féodaux d’une authenticité culturelle fascinante.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Histoire · Drame · 10 eps · ~10h"
+    },
+    "de": {
+      "title": "Shōgun",
+      "tagline": "Politisches Machtspiel im feudalen Japan auf Kinoniveau.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Geschichte · Drama · 10 eps · ~10h"
+    },
+    "pt": {
+      "title": "Shōgun",
+      "tagline": "Intriga política feudal com rigor histórico impressionante.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "História · Drama · 10 eps · ~10h"
+    },
+    "hi": {
+      "title": "Shōgun",
+      "tagline": "सामंती जापान की राजनीतिक बिसात और सम्मान की गहरी कहानी।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "इतिहास · ड्रामा · 10 eps · ~10h"
+    },
+    "ja": {
+      "title": "SHOGUN 将軍",
+      "tagline": "戦国末期の権謀術数と誇りを圧倒的リアリズムで描いたエミー賞席巻作。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "歴史 · ドラマ · 10 eps · ~10h"
+    }
+  }
+}

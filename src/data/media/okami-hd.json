@@ -1,0 +1,110 @@
+{
+  "slug": "okami-hd",
+  "type": "game",
+  "title": "Okami HD",
+  "year": 2017,
+  "runtimeLabel": "35h Folklore Adventure",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/587620/header.jpg",
+  "genres": [
+    "Adventure",
+    "Fantasy",
+    "Art"
+  ],
+  "creators": [
+    "Clover Studio",
+    "Capcom"
+  ],
+  "originCountry": "JP",
+  "worthScore": 91,
+  "communityScore": 92,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 60,
+    "depth": 78,
+    "action": 72,
+    "heart": 94,
+    "familySafe": 94,
+    "rewatchability": 84
+  },
+  "dnaTraits": [
+    "cozy-healing",
+    "epic-worldbuilding",
+    "redemption-arc"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "JP",
+    "FR",
+    "US"
+  ],
+  "trendStatus": "deal",
+  "dealInfo": {
+    "salePrice": "$9.99",
+    "normalPrice": "$19.99",
+    "savingsPct": 50,
+    "storeName": "Steam via CheapShark"
+  },
+  "providers": [
+    {
+      "name": "Steam (50% Off)",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=yB4ddiCxuUR5vgNKJkjpb8DJ4325r5FDKdMMAxp41OY%3D",
+      "badge": "$9.99"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=yB4ddiCxuUR5vgNKJkjpb8DJ4325r5FDKdMMAxp41OY%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Okami HD",
+      "tagline": "Clover Studio landmark: Adventure, Fantasy, Art with 92% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Adventure & Fantasy · 35h Folklore Adventure"
+    },
+    "ar": {
+      "title": "Okami HD",
+      "tagline": "علامة فارقة من Clover Studio في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "مغامرة · فانتازيا · 35h Folklore Adventure"
+    },
+    "es": {
+      "title": "Okami HD",
+      "tagline": "videojuego de Aventura · Fantasía por Clover Studio (2017) · Índice 91/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Aventura · Fantasía · 35h Folklore Adventure"
+    },
+    "fr": {
+      "title": "Okami HD",
+      "tagline": "jeu (Aventure · Fantastique) signé Clover Studio (2017) · Note 91/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Aventure · Fantastique · 35h Folklore Adventure"
+    },
+    "de": {
+      "title": "Okami HD",
+      "tagline": "Spiel (Abenteuer · Fantasy) von Clover Studio (2017) · Zeit-Wert 91/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Abenteuer · Fantasy · 35h Folklore Adventure"
+    },
+    "pt": {
+      "title": "Okami HD",
+      "tagline": "jogo de Aventura · Fantasia por Clover Studio (2017) · Nota 91/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Aventura · Fantasia · 35h Folklore Adventure"
+    },
+    "hi": {
+      "title": "Okami HD",
+      "tagline": "Clover Studio की एडवेंचर · फ़ैंटेसी गेम (2017) — वर्थ स्कोर 91/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एडवेंचर · फ़ैंटेसी · 35h Folklore Adventure"
+    },
+    "ja": {
+      "title": "Okami HD",
+      "tagline": "Clover Studioによるアドベンチャー · ファンタジーゲーム（2017年）· 満足度 91/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アドベンチャー · ファンタジー · 35h Folklore Adventure"
+    }
+  }
+}

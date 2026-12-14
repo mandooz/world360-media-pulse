@@ -1,0 +1,118 @@
+{
+  "slug": "demon-slayer",
+  "type": "anime",
+  "title": "Demon Slayer: Kimetsu no Yaiba",
+  "originalTitle": "鬼滅の刃",
+  "year": 2019,
+  "runtimeLabel": "26 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg",
+  "trailerYoutubeId": "6vMuWuWlW4I",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Supernatural"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 90,
+  "communityScore": 82,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 84,
+    "depth": 72,
+    "action": 97,
+    "heart": 92,
+    "familySafe": 65,
+    "rewatchability": 89
+  },
+  "dnaTraits": [
+    "found-family",
+    "underdog-triumph",
+    "redemption-arc"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "IN",
+    "BR"
+  ],
+  "regionalRank": {
+    "JP": 5,
+    "IN": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba"
+    },
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/demon-slayer-kimetsu-no-yaiba"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/101922",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "Ufotable’s jaw-dropping visual spectacle anchored by fierce sibling devotion.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Action & Adventure · 26 eps"
+    },
+    "ar": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "لوحات بصرية مبهرة وتضحية أخوية صادقة في مواجهة الشياطين.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "أكشن · مغامرة · 26 eps"
+    },
+    "es": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "anime de Acción · Aventura por Japanese Animation Studio (2019) · Índice 90/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Acción · Aventura · 26 eps"
+    },
+    "fr": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "anime (Action · Aventure) signé Japanese Animation Studio (2019) · Note 90/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Action · Aventure · 26 eps"
+    },
+    "de": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "Anime (Action · Abenteuer) von Japanese Animation Studio (2019) · Zeit-Wert 90/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Action · Abenteuer · 26 eps"
+    },
+    "pt": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "anime de Ação · Aventura por Japanese Animation Studio (2019) · Nota 90/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ação · Aventura · 26 eps"
+    },
+    "hi": {
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "tagline": "Japanese Animation Studio की एक्शन · एडवेंचर एनीमे (2019) — वर्थ स्कोर 90/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 26 eps"
+    },
+    "ja": {
+      "title": "鬼滅の刃",
+      "tagline": "Japanese Animation Studioによるアクション · アドベンチャーアニメ（2019年）· 満足度 90/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 26 eps"
+    }
+  }
+}

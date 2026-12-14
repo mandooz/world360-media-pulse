@@ -1,0 +1,113 @@
+{
+  "slug": "squid-game",
+  "type": "series",
+  "title": "Squid Game",
+  "originalTitle": "오징어 게임",
+  "year": 2021,
+  "runtimeLabel": "2 Seasons",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/576/1440521.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Squid+Game+Netflix+official+trailer",
+  "genres": [
+    "Thriller",
+    "Survival",
+    "Drama"
+  ],
+  "creators": [
+    "Hwang Dong-hyuk"
+  ],
+  "originCountry": "KR",
+  "worthScore": 89,
+  "communityScore": 85,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 95,
+    "depth": 78,
+    "action": 78,
+    "heart": 76,
+    "familySafe": 20,
+    "rewatchability": 80
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "moral-ambiguity",
+    "psychological-thriller"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "IN",
+    "BR",
+    "ES",
+    "JP"
+  ],
+  "regionalRank": {
+    "IN": 4,
+    "BR": 5,
+    "EG": 6
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/43687/squid-game",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Squid Game",
+      "tagline": "Neon-bright childhood games turned into razor-sharp allegories of debt and desperation.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Thriller & Survival · 2 Seasons"
+    },
+    "ar": {
+      "title": "لعبة الحبار (Squid Game)",
+      "tagline": "ألعاب طفولة بريئة تتحول إلى اختبار بقاء وحشي يكشف أزمة الديون والطبقية.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تشويق · Survival · 2 Seasons"
+    },
+    "es": {
+      "title": "Squid Game",
+      "tagline": "Juegos infantiles convertidos en cruda alegoría sobre deuda y supervivencia.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Thriller · Survival · 2 Seasons"
+    },
+    "fr": {
+      "title": "Squid Game",
+      "tagline": "Jeux d’enfants détournés en allégorie féroce sur l’endettement.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Thriller · Survival · 2 Seasons"
+    },
+    "de": {
+      "title": "Squid Game",
+      "tagline": "Kinderspiele als erbarmungslose Kapitalismus-Parabel.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Thriller · Survival · 2 Seasons"
+    },
+    "pt": {
+      "title": "Squid Game",
+      "tagline": "Brincadeiras infantis transformadas em crítica social de alta tensão.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Suspense · Survival · 2 Seasons"
+    },
+    "hi": {
+      "title": "Squid Game",
+      "tagline": "बचपन के खेल जो कर्ज़ और इंसानी लालच की खौफनाक परीक्षा बन जाते हैं।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "थ्रिलर · Survival · 2 Seasons"
+    },
+    "ja": {
+      "title": "イカゲーム",
+      "tagline": "子供の遊びと巨額の借金が交差する世界的サバイバル・スリラー。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "サスペンス · Survival · 2 Seasons"
+    }
+  }
+}

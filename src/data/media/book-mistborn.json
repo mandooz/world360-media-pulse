@@ -1,0 +1,104 @@
+{
+  "slug": "book-mistborn",
+  "type": "book",
+  "title": "Mistborn: The Final Empire",
+  "year": 2006,
+  "runtimeLabel": "541 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/14658160-L.jpg",
+  "genres": [
+    "Fantasy",
+    "Heist",
+    "Revolution"
+  ],
+  "creators": [
+    "Brandon Sanderson"
+  ],
+  "originCountry": "US",
+  "worthScore": 92,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 86,
+    "depth": 84,
+    "action": 90,
+    "heart": 86,
+    "familySafe": 80,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "epic-worldbuilding",
+    "found-family",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "US",
+    "ES",
+    "BR",
+    "DE"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL5738148W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL5738148W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "What if the Dark Lord won? A crew of magic-powered thieves plots to topple an immortal empire.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Fantasy & Heist · 541 pages"
+    },
+    "ar": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "ماذا لو انتصر الشر؟ عصابة لصوص بسحر المعادن تخطط لإسقاط إمبراطورية خالدة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "فانتازيا · Heist · 541 pages"
+    },
+    "es": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "libro de Fantasía · Heist por Brandon Sanderson (2006) · Índice 92/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Fantasía · Heist · 541 pages"
+    },
+    "fr": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "livre (Fantastique · Heist) signé Brandon Sanderson (2006) · Note 92/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Fantastique · Heist · 541 pages"
+    },
+    "de": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "Buch (Fantasy · Heist) von Brandon Sanderson (2006) · Zeit-Wert 92/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Fantasy · Heist · 541 pages"
+    },
+    "pt": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "livro de Fantasia · Heist por Brandon Sanderson (2006) · Nota 92/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Fantasia · Heist · 541 pages"
+    },
+    "hi": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "Brandon Sanderson की फ़ैंटेसी · Heist किताब (2006) — वर्थ स्कोर 92/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "फ़ैंटेसी · Heist · 541 pages"
+    },
+    "ja": {
+      "title": "Mistborn: The Final Empire",
+      "tagline": "Brandon Sandersonによるファンタジー · Heist書籍（2006年）· 満足度 92/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ファンタジー · Heist · 541 pages"
+    }
+  }
+}

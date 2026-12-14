@@ -1,0 +1,121 @@
+{
+  "slug": "welad-rizk-3",
+  "type": "movie",
+  "title": "Welad Rizk 3: El Qadia",
+  "originalTitle": "ولاد رزق ٣: القاضية",
+  "year": 2024,
+  "runtimeLabel": "2h 06m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDlmNmQ5Y2ItZGU2Mi00NzZiLWJhMDItNmUxNWFhMDk4OWEyXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=ولاد+رزق+3+الإعلان+الرسمي",
+  "genres": [
+    "Action",
+    "Crime",
+    "Heist"
+  ],
+  "creators": [
+    "Tarek Alarian",
+    "Salah El Gehiny"
+  ],
+  "originCountry": "EG",
+  "worthScore": 84,
+  "communityScore": 82,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 79,
+    "depth": 55,
+    "action": 94,
+    "heart": 76,
+    "familySafe": 45,
+    "rewatchability": 85
+  },
+  "dnaTraits": [
+    "found-family",
+    "moral-ambiguity",
+    "underdog-triumph"
+  ],
+  "pacing": "relentless",
+  "tone": "epic",
+  "regions": [
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "EG": 3,
+    "SA": 1
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Shahid VIP",
+      "type": "stream",
+      "url": "https://shahid.mbc.net/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    },
+    {
+      "name": "Watch IT",
+      "type": "stream",
+      "url": "https://www.watchit.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Welad+Rizk+3",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "High-octane Arab heist spectacle filmed across Cairo and Riyadh with blockbuster stunts.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Action & Crime · 2h 06m"
+    },
+    "ar": {
+      "title": "ولاد رزق ٣: القاضية",
+      "tagline": "أكبر إنتاج أكشن وسرقة عربي بين القاهرة والرياض بإيقاع سريع ومطاردات ضخمة.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "أكشن · Crime · 2h 06m"
+    },
+    "es": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "Espectáculo de acción y atraco árabe de alto octanaje entre El Cairo y Riad.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Acción · Crime · 2h 06m"
+    },
+    "fr": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "Grand film d’action et de braquage arabe entre Le Caire et Riyad.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Action · Crime · 2h 06m"
+    },
+    "de": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "Temporeiches arabisches Heist-Actionspektakel zwischen Kairo und Riad.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Action · Crime · 2h 06m"
+    },
+    "pt": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "Ação e assalto de alto orçamento filmado entre Cairo e Riade.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Ação · Crime · 2h 06m"
+    },
+    "hi": {
+      "title": "Welad Rizk 3: El Qadia",
+      "tagline": "काहिरा और रियाद में फ़िल्माई गई हाई-ऑक्टेन अरब हाइस्ट एक्शन फ़िल्म।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "एक्शन · Crime · 2h 06m"
+    },
+    "ja": {
+      "title": "ウェラード・リズク 3",
+      "tagline": "カイロとリヤドを舞台に繰り広げられるアラブ圏最大級のハイスト・アクション。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "アクション · Crime · 2h 06m"
+    }
+  }
+}

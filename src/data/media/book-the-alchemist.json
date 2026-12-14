@@ -1,0 +1,105 @@
+{
+  "slug": "book-the-alchemist",
+  "type": "book",
+  "title": "The Alchemist",
+  "year": 1988,
+  "runtimeLabel": "197 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/7414780-L.jpg",
+  "genres": [
+    "Fiction",
+    "Spiritual",
+    "Adventure"
+  ],
+  "creators": [
+    "Paulo Coelho"
+  ],
+  "originCountry": "BR",
+  "worthScore": 87,
+  "communityScore": 85,
+  "worthTier": "strong-pick",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 40,
+    "depth": 79,
+    "action": 30,
+    "heart": 92,
+    "familySafe": 98,
+    "rewatchability": 86
+  },
+  "dnaTraits": [
+    "cozy-healing",
+    "redemption-arc",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "BR",
+    "ES",
+    "SA",
+    "EG",
+    "IN",
+    "FR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL796465W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL796465W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "The Alchemist",
+      "tagline": "Andalusian shepherd’s poetic fable across the Egyptian desert in search of Personal Legend.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Fiction & Spiritual · 197 pages"
+    },
+    "ar": {
+      "title": "The Alchemist",
+      "tagline": "حكاية رمزية شاعرية لراعٍ يعبر الصحراء نحو الأهرامات بحثاً عن أسطورته الشخصية.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "es": {
+      "title": "The Alchemist",
+      "tagline": "libro de Fiction · Spiritual por Paulo Coelho (1988) · Índice 87/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "fr": {
+      "title": "The Alchemist",
+      "tagline": "livre (Fiction · Spiritual) signé Paulo Coelho (1988) · Note 87/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "de": {
+      "title": "The Alchemist",
+      "tagline": "Buch (Fiction · Spiritual) von Paulo Coelho (1988) · Zeit-Wert 87/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "pt": {
+      "title": "The Alchemist",
+      "tagline": "livro de Fiction · Spiritual por Paulo Coelho (1988) · Nota 87/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "hi": {
+      "title": "The Alchemist",
+      "tagline": "Paulo Coelho की Fiction · Spiritual किताब (1988) — वर्थ स्कोर 87/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    },
+    "ja": {
+      "title": "The Alchemist",
+      "tagline": "Paulo CoelhoによるFiction · Spiritual書籍（1988年）· 満足度 87/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "Fiction · Spiritual · 197 pages"
+    }
+  }
+}

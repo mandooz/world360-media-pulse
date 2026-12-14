@@ -1,0 +1,118 @@
+{
+  "slug": "spider-man-across-the-spider-verse",
+  "type": "movie",
+  "title": "Spider-Man: Across the Spider-Verse",
+  "year": 2023,
+  "runtimeLabel": "2h 20m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDFkMjQ2MWMtMTliYi00MWZmLWJmOGYtZjE5MDM1YmU2ZDMyXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Spider-Man+Across+the+Spider-Verse+trailer",
+  "genres": [
+    "Animation",
+    "Action",
+    "Sci-Fi"
+  ],
+  "creators": [
+    "Joaquim Dos Santos",
+    "Kemp Powers",
+    "Justin K. Thompson"
+  ],
+  "originCountry": "US",
+  "worthScore": 93,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 82,
+    "depth": 80,
+    "action": 95,
+    "heart": 89,
+    "familySafe": 90,
+    "rewatchability": 94
+  },
+  "dnaTraits": [
+    "underdog-triumph",
+    "found-family",
+    "epic-worldbuilding"
+  ],
+  "pacing": "relentless",
+  "tone": "uplifting",
+  "regions": [
+    "US",
+    "BR",
+    "ES",
+    "JP",
+    "SA",
+    "IN"
+  ],
+  "regionalRank": {
+    "BR": 2,
+    "ES": 2,
+    "US": 4
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    },
+    {
+      "name": "Apple TV+",
+      "type": "buy",
+      "url": "https://tv.apple.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Across+the+Spider-Verse",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "Kinetic comic-art revolution packed with heart, identity, and dazzling multiverse craft.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Animation & Action · 2h 20m"
+    },
+    "ar": {
+      "title": "سبايدرمان: عبر عالم العنكبوت",
+      "tagline": "ثورة بصرية مذهلة في التحريك تمزج بين الإيقاع السريع والبحث عن الهوية.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Animation · أكشن · 2h 20m"
+    },
+    "es": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "Revolución visual animada llena de ritmo, identidad y corazón.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Animation · Acción · 2h 20m"
+    },
+    "fr": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "Révolution graphique éblouissante portée par une émotion sincère.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Animation · Action · 2h 20m"
+    },
+    "de": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "Visuelles Animations-Feuerwerk voller Tempo, Herz und Kreativität.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Animation · Action · 2h 20m"
+    },
+    "pt": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "Revolução visual na animação com energia, coração e identidade.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Animation · Ação · 2h 20m"
+    },
+    "hi": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "tagline": "रंगों और एनीमेशन की क्रांति, जिसमें दिल और रोमांच दोनों भरपूर हैं।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Animation · एक्शन · 2h 20m"
+    },
+    "ja": {
+      "title": "スパイダーマン：アクロス・ザ・スパイダーバース",
+      "tagline": "アニメーションの常識を塗り替える映像美と疾走感、そして成長の物語。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Animation · アクション · 2h 20m"
+    }
+  }
+}

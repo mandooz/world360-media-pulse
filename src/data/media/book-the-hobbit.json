@@ -1,0 +1,105 @@
+{
+  "slug": "book-the-hobbit",
+  "type": "book",
+  "title": "The Hobbit",
+  "year": 1937,
+  "runtimeLabel": "310 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/14627509-L.jpg",
+  "genres": [
+    "Fantasy",
+    "Adventure",
+    "Classic"
+  ],
+  "creators": [
+    "J.R.R. Tolkien"
+  ],
+  "originCountry": "US",
+  "worthScore": 94,
+  "communityScore": 92,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 72,
+    "depth": 80,
+    "action": 74,
+    "heart": 92,
+    "familySafe": 98,
+    "rewatchability": 95
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "found-family",
+    "cozy-healing",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "uplifting",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL27482W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL27482W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "The Hobbit",
+      "tagline": "Warm, sunlit fireside adventure turning a reluctant homebody into the heart of a quest.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Fantasy & Adventure · 310 pages"
+    },
+    "ar": {
+      "title": "The Hobbit",
+      "tagline": "مغامرة فانتازيا دافئة ومحبوبة تأخذك من هدوء البيت إلى قلب التنانين والكنوز.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "فانتازيا · مغامرة · 310 pages"
+    },
+    "es": {
+      "title": "The Hobbit",
+      "tagline": "libro de Fantasía · Aventura por J.R.R. Tolkien (1937) · Índice 94/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Fantasía · Aventura · 310 pages"
+    },
+    "fr": {
+      "title": "The Hobbit",
+      "tagline": "livre (Fantastique · Aventure) signé J.R.R. Tolkien (1937) · Note 94/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Fantastique · Aventure · 310 pages"
+    },
+    "de": {
+      "title": "The Hobbit",
+      "tagline": "Buch (Fantasy · Abenteuer) von J.R.R. Tolkien (1937) · Zeit-Wert 94/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Fantasy · Abenteuer · 310 pages"
+    },
+    "pt": {
+      "title": "The Hobbit",
+      "tagline": "livro de Fantasia · Aventura por J.R.R. Tolkien (1937) · Nota 94/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Fantasia · Aventura · 310 pages"
+    },
+    "hi": {
+      "title": "The Hobbit",
+      "tagline": "J.R.R. Tolkien की फ़ैंटेसी · एडवेंचर किताब (1937) — वर्थ स्कोर 94/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "फ़ैंटेसी · एडवेंचर · 310 pages"
+    },
+    "ja": {
+      "title": "The Hobbit",
+      "tagline": "J.R.R. Tolkienによるファンタジー · アドベンチャー書籍（1937年）· 満足度 94/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "ファンタジー · アドベンチャー · 310 pages"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "tv-homeland",
+  "type": "series",
+  "title": "Homeland",
+  "year": 2011,
+  "runtimeLabel": "60m / ep",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/498/1245275.jpg",
+  "genres": [
+    "Drama",
+    "Thriller",
+    "Espionage"
+  ],
+  "creators": [
+    "Paramount+ with Showtime"
+  ],
+  "originCountry": "US",
+  "worthScore": 82,
+  "communityScore": 82,
+  "worthTier": "strong-pick",
+  "timeVerdict": "binge-worthy",
+  "dnaTraits": [
+    "psychological-thriller",
+    "moral-ambiguity"
+  ],
+  "emotions": {
+    "suspense": 86,
+    "depth": 84,
+    "action": 47,
+    "heart": 82,
+    "familySafe": 35,
+    "rewatchability": 80
+  },
+  "tone": "dark",
+  "pacing": "relentless",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Paramount+ with Showtime",
+      "type": "stream",
+      "url": "http://www.sho.com/sho/homeland/home"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/7/homeland",
+  "updatedAt": "2026-12-14T02:52:32.545Z",
+  "translations": {
+    "en": {
+      "title": "Homeland",
+      "tagline": "Paramount+ with Showtime · Drama & Thriller series (2011) rated 82/100 Worth Your Time.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Drama & Thriller · 60m / ep"
+    },
+    "ar": {
+      "title": "Homeland",
+      "tagline": "مسلسل دراما · تشويق من إبداع Paramount+ with Showtime (2011) — تقييم الاستحقاق 82/100.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "دراما · تشويق · 60m / ep"
+    },
+    "es": {
+      "title": "Homeland",
+      "tagline": "Serie de Drama · Thriller por Paramount+ with Showtime (2011) · Índice 82/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Drama · Thriller · 60m / ep"
+    },
+    "fr": {
+      "title": "Homeland",
+      "tagline": "Série (Drame · Thriller) signé Paramount+ with Showtime (2011) · Note 82/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Drame · Thriller · 60m / ep"
+    },
+    "de": {
+      "title": "Homeland",
+      "tagline": "Serie (Drama · Thriller) von Paramount+ with Showtime (2011) · Zeit-Wert 82/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Drama · Thriller · 60m / ep"
+    },
+    "pt": {
+      "title": "Homeland",
+      "tagline": "Série de Drama · Suspense por Paramount+ with Showtime (2011) · Nota 82/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Drama · Suspense · 60m / ep"
+    },
+    "hi": {
+      "title": "Homeland",
+      "tagline": "Paramount+ with Showtime की ड्रामा · थ्रिलर सीरीज़ (2011) — वर्थ स्कोर 82/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "ड्रामा · थ्रिलर · 60m / ep"
+    },
+    "ja": {
+      "title": "Homeland",
+      "tagline": "Paramount+ with Showtimeによるドラマ · サスペンスドラマ（2011年）· 満足度 82/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "ドラマ · サスペンス · 60m / ep"
+    }
+  }
+}

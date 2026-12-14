@@ -1,0 +1,107 @@
+{
+  "slug": "book-1984",
+  "type": "book",
+  "title": "1984",
+  "year": 1949,
+  "runtimeLabel": "328 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/9267242-L.jpg",
+  "genres": [
+    "Dystopia",
+    "Political Fiction",
+    "Classic"
+  ],
+  "creators": [
+    "George Orwell"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 94,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 90,
+    "depth": 98,
+    "action": 30,
+    "heart": 62,
+    "familySafe": 65,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "psychological-thriller",
+    "moral-ambiguity"
+  ],
+  "pacing": "balanced",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "ES",
+    "FR",
+    "DE",
+    "BR",
+    "IN"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL1168083W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL1168083W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "1984",
+      "tagline": "The chilling blueprint for surveillance, language control, and quiet rebellion.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Dystopia & Political Fiction · 328 pages"
+    },
+    "ar": {
+      "title": "1984",
+      "tagline": "الرواية التحذيرية الأبرز في التاريخ عن المراقبة والسيطرة والتمرد الفردي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "es": {
+      "title": "1984",
+      "tagline": "libro de Dystopia · Political Fiction por George Orwell (1949) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "fr": {
+      "title": "1984",
+      "tagline": "livre (Dystopia · Political Fiction) signé George Orwell (1949) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "de": {
+      "title": "1984",
+      "tagline": "Buch (Dystopia · Political Fiction) von George Orwell (1949) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "pt": {
+      "title": "1984",
+      "tagline": "livro de Dystopia · Political Fiction por George Orwell (1949) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "hi": {
+      "title": "1984",
+      "tagline": "George Orwell की Dystopia · Political Fiction किताब (1949) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    },
+    "ja": {
+      "title": "1984",
+      "tagline": "George OrwellによるDystopia · Political Fiction書籍（1949年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Dystopia · Political Fiction · 328 pages"
+    }
+  }
+}

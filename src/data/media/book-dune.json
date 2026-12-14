@@ -1,0 +1,106 @@
+{
+  "slug": "book-dune",
+  "type": "book",
+  "title": "Dune",
+  "year": 1965,
+  "runtimeLabel": "412 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/11481354-L.jpg",
+  "genres": [
+    "Sci-Fi",
+    "Classic",
+    "Politics"
+  ],
+  "creators": [
+    "Frank Herbert"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 94,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 85,
+    "depth": 97,
+    "action": 66,
+    "heart": 72,
+    "familySafe": 78,
+    "rewatchability": 93
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "dystopian-rebellion",
+    "cosmic-awe",
+    "moral-ambiguity"
+  ],
+  "pacing": "slow-burn",
+  "tone": "epic",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "ES",
+    "SA",
+    "EG"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL893414W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL893414W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Dune",
+      "tagline": "Ecology, empire, and messianic danger fused in science fiction’s towering cornerstone.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Classic · 412 pages"
+    },
+    "ar": {
+      "title": "Dune",
+      "tagline": "الرواية المؤسسة لملحمة كثيب: صراع الإمبراطورية والبيئة والنبوءة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · كلاسيكي · 412 pages"
+    },
+    "es": {
+      "title": "Dune",
+      "tagline": "libro de Ciencia Ficción · Clásico por Frank Herbert (1965) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Clásico · 412 pages"
+    },
+    "fr": {
+      "title": "Dune",
+      "tagline": "livre (Science-Fiction · Classique) signé Frank Herbert (1965) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Classique · 412 pages"
+    },
+    "de": {
+      "title": "Dune",
+      "tagline": "Buch (Sci-Fi · Klassiker) von Frank Herbert (1965) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Klassiker · 412 pages"
+    },
+    "pt": {
+      "title": "Dune",
+      "tagline": "livro de Ficção Científica · Clássico por Frank Herbert (1965) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Clássico · 412 pages"
+    },
+    "hi": {
+      "title": "Dune",
+      "tagline": "Frank Herbert की साइंस-फ़िक्शन · क्लासिक किताब (1965) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · क्लासिक · 412 pages"
+    },
+    "ja": {
+      "title": "Dune",
+      "tagline": "Frank HerbertによるSF · 名作書籍（1965年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · 名作 · 412 pages"
+    }
+  }
+}

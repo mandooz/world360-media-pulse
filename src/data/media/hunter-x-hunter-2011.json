@@ -1,0 +1,120 @@
+{
+  "slug": "hunter-x-hunter-2011",
+  "type": "anime",
+  "title": "Hunter x Hunter (2011)",
+  "originalTitle": "HUNTER×HUNTER (2011)",
+  "year": 2011,
+  "runtimeLabel": "148 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg",
+  "trailerYoutubeId": "d6kBeJjTGnY",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 95,
+  "communityScore": 89,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 91,
+    "depth": 90,
+    "action": 88,
+    "heart": 89,
+    "familySafe": 60,
+    "rewatchability": 93
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "psychological-thriller",
+    "found-family"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "US",
+    "SA",
+    "BR",
+    "EG"
+  ],
+  "regionalRank": {
+    "SA": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/hunter-x-hunter"
+    },
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/hunter-x-hunter"
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/70300472"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/11061",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "Starts bright and adventurous before evolving into astonishing strategic and psychological depth.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Adventure · 148 eps"
+    },
+    "ar": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "يبدأ كمغامرة مشرقة قبل أن يتطور إلى أعمق بناء استراتيجي ونفسي في عالم الشونين.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · مغامرة · 148 eps"
+    },
+    "es": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "anime de Acción · Aventura por Japanese Animation Studio (2011) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Aventura · 148 eps"
+    },
+    "fr": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "anime (Action · Aventure) signé Japanese Animation Studio (2011) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Aventure · 148 eps"
+    },
+    "de": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "Anime (Action · Abenteuer) von Japanese Animation Studio (2011) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Abenteuer · 148 eps"
+    },
+    "pt": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "anime de Ação · Aventura por Japanese Animation Studio (2011) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Aventura · 148 eps"
+    },
+    "hi": {
+      "title": "Hunter x Hunter (2011)",
+      "tagline": "Japanese Animation Studio की एक्शन · एडवेंचर एनीमे (2011) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 148 eps"
+    },
+    "ja": {
+      "title": "HUNTER×HUNTER (2011)",
+      "tagline": "Japanese Animation Studioによるアクション · アドベンチャーアニメ（2011年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 148 eps"
+    }
+  }
+}

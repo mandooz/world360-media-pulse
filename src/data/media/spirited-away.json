@@ -1,0 +1,118 @@
+{
+  "slug": "spirited-away",
+  "type": "movie",
+  "title": "Spirited Away",
+  "originalTitle": "千と千尋の神隠し",
+  "year": 2001,
+  "runtimeLabel": "2h 05m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Spirited+Away+official+trailer",
+  "genres": [
+    "Animation",
+    "Fantasy",
+    "Family"
+  ],
+  "creators": [
+    "Hayao Miyazaki",
+    "Studio Ghibli"
+  ],
+  "originCountry": "JP",
+  "worthScore": 96,
+  "communityScore": 93,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 68,
+    "depth": 88,
+    "action": 52,
+    "heart": 94,
+    "familySafe": 96,
+    "rewatchability": 97
+  },
+  "dnaTraits": [
+    "cozy-healing",
+    "epic-worldbuilding",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "FR",
+    "US",
+    "EG",
+    "SA",
+    "DE",
+    "BR"
+  ],
+  "regionalRank": {
+    "JP": 1,
+    "FR": 4
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Netflix (Global ex-US)",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    },
+    {
+      "name": "Max (US)",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Spirited+Away",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Spirited Away",
+      "tagline": "Hand-painted wonder where childhood courage tames a haunted spirit bathhouse.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Animation & Fantasy · 2h 05m"
+    },
+    "ar": {
+      "title": "المخطوفة (Spirited Away)",
+      "tagline": "تحفة استوديو جيبلي الخالدة عن الشجاعة واكتشاف الذات في عالم الأرواح الساحر.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Animation · فانتازيا · 2h 05m"
+    },
+    "es": {
+      "title": "Spirited Away",
+      "tagline": "Maravilla artesanal de Ghibli sobre valentía infantil en un mundo espiritual.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Animation · Fantasía · 2h 05m"
+    },
+    "fr": {
+      "title": "Spirited Away",
+      "tagline": "Chef-d’œuvre intemporel de Miyazaki où le courage apprivoise un monde magique.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Animation · Fantastique · 2h 05m"
+    },
+    "de": {
+      "title": "Spirited Away",
+      "tagline": "Zeitloses Ghibli-Meisterwerk über Mut, Erinnerung und eine Geisterwelt.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Animation · Fantasy · 2h 05m"
+    },
+    "pt": {
+      "title": "Spirited Away",
+      "tagline": "Obra-prima eterna de Miyazaki sobre coragem e amadurecimento em um mundo mágico.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Animation · Fantasia · 2h 05m"
+    },
+    "hi": {
+      "title": "Spirited Away",
+      "tagline": "स्टूडियो घिबली की जादुई दुनिया में साहस और आत्म-खोज की अमर कहानी।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Animation · फ़ैंटेसी · 2h 05m"
+    },
+    "ja": {
+      "title": "千と千尋の神隠し",
+      "tagline": "少女の勇気が不思議な神々の世界で輝きを放つ、宮崎駿の不朽の名作。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Animation · ファンタジー · 2h 05m"
+    }
+  }
+}

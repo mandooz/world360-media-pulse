@@ -1,0 +1,122 @@
+{
+  "slug": "fullmetal-alchemist-brotherhood",
+  "type": "anime",
+  "title": "Fullmetal Alchemist: Brotherhood",
+  "originalTitle": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+  "year": 2009,
+  "runtimeLabel": "64 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/5114-q0V5URebphSG.jpg",
+  "trailerYoutubeId": "1ac3_YdSSy0",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 97,
+  "communityScore": 90,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 88,
+    "depth": 92,
+    "action": 88,
+    "heart": 95,
+    "familySafe": 75,
+    "rewatchability": 96
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "found-family",
+    "moral-ambiguity",
+    "redemption-arc"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "JP",
+    "US",
+    "FR",
+    "DE",
+    "BR"
+  ],
+  "regionalRank": {
+    "FR": 2
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Hulu",
+      "type": "stream",
+      "url": "https://www.hulu.com/fullmetal-alchemist-brotherhood"
+    },
+    {
+      "name": "Crunchyroll",
+      "type": "stream",
+      "url": "https://www.crunchyroll.com/fullmetal-alchemist-brotherhood"
+    },
+    {
+      "name": "Amazon Prime Video",
+      "type": "stream",
+      "url": "https://www.amazon.com/One-All/dp/B002T8C202/ref=sr_1_52/146-1307517-0174061?s=instant-video&rps=1&ie=UTF8&qid=1528858933&sr=1-52&refinements=p_n_theme_browse-bin%3A2650364011%2Cp_85%3A2470955011%2Cp_n_entity_type%3A14069184011%7C14069185011"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/5114",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "The complete adventure—brotherhood, alchemy rules, political conspiracy, and unforgettable payoff.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Adventure · 64 eps"
+    },
+    "ar": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "المغامرة المتكاملة: أخوّة وتضحية ومؤامرة سياسية ونهاية من أروع ما قُدّم في الأنمي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · مغامرة · 64 eps"
+    },
+    "es": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "anime de Acción · Aventura por Japanese Animation Studio (2009) · Índice 97/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Aventura · 64 eps"
+    },
+    "fr": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "anime (Action · Aventure) signé Japanese Animation Studio (2009) · Note 97/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Aventure · 64 eps"
+    },
+    "de": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "Anime (Action · Abenteuer) von Japanese Animation Studio (2009) · Zeit-Wert 97/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Abenteuer · 64 eps"
+    },
+    "pt": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "anime de Ação · Aventura por Japanese Animation Studio (2009) · Nota 97/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Aventura · 64 eps"
+    },
+    "hi": {
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "tagline": "Japanese Animation Studio की एक्शन · एडवेंचर एनीमे (2009) — वर्थ स्कोर 97/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 64 eps"
+    },
+    "ja": {
+      "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+      "tagline": "Japanese Animation Studioによるアクション · アドベンチャーアニメ（2009年）· 満足度 97/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 64 eps"
+    }
+  }
+}

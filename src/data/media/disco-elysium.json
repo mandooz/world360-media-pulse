@@ -1,0 +1,104 @@
+{
+  "slug": "disco-elysium",
+  "type": "game",
+  "title": "Disco Elysium",
+  "year": 2020,
+  "runtimeLabel": "30–45h Narrative RPG",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/header.jpg",
+  "genres": [
+    "RPG",
+    "Detective",
+    "Noir"
+  ],
+  "creators": [
+    "ZA/UM"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 97,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 86,
+    "depth": 99,
+    "action": 15,
+    "heart": 88,
+    "familySafe": 25,
+    "rewatchability": 92
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "psychological-thriller",
+    "moral-ambiguity",
+    "cyberpunk-noir"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Steam Store",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=Uk9pH81%2BgPUwbkh9YzwMnYLT%2B%2FEaktqN8AgwMr6Y2wQ%3D"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=Uk9pH81%2BgPUwbkh9YzwMnYLT%2B%2FEaktqN8AgwMr6Y2wQ%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Disco Elysium",
+      "tagline": "ZA/UM landmark: RPG, Detective, Noir with 95% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "RPG & Detective · 30–45h Narrative RPG"
+    },
+    "ar": {
+      "title": "Disco Elysium",
+      "tagline": "علامة فارقة من ZA/UM في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تقمص أدوار RPG · Detective · 30–45h Narrative RPG"
+    },
+    "es": {
+      "title": "Disco Elysium",
+      "tagline": "videojuego de RPG · Detective por ZA/UM (2020) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "RPG · Detective · 30–45h Narrative RPG"
+    },
+    "fr": {
+      "title": "Disco Elysium",
+      "tagline": "jeu (RPG · Detective) signé ZA/UM (2020) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "RPG · Detective · 30–45h Narrative RPG"
+    },
+    "de": {
+      "title": "Disco Elysium",
+      "tagline": "Spiel (Rollenspiel · Detective) von ZA/UM (2020) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Rollenspiel · Detective · 30–45h Narrative RPG"
+    },
+    "pt": {
+      "title": "Disco Elysium",
+      "tagline": "jogo de RPG · Detective por ZA/UM (2020) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "RPG · Detective · 30–45h Narrative RPG"
+    },
+    "hi": {
+      "title": "Disco Elysium",
+      "tagline": "ZA/UM की RPG · Detective गेम (2020) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "RPG · Detective · 30–45h Narrative RPG"
+    },
+    "ja": {
+      "title": "Disco Elysium",
+      "tagline": "ZA/UMによるRPG · Detectiveゲーム（2020年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "RPG · Detective · 30–45h Narrative RPG"
+    }
+  }
+}

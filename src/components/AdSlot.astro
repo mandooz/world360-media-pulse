@@ -1,0 +1,17 @@
+---
+import { ADS_CONFIG, type AdSlotKey } from '@/config/ads';
+
+interface Props {
+  slot: AdSlotKey;
+}
+
+const { slot } = Astro.props;
+const config = ADS_CONFIG.slots[slot];
+---
+
+{config.enabled && config.html && (
+  <aside class="ad-slot" style={`min-height:${config.minHeight};`} aria-label={config.label}>
+    <span class="ad-label">{config.label}</span>
+    <div set:html={config.html} />
+  </aside>
+)}

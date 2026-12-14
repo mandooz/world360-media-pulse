@@ -1,0 +1,244 @@
+---
+import '@/styles/global.css';
+import SeoHead from '@/components/SeoHead.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { ADS_CONFIG } from '@/config/ads';
+import { LANG_META } from '@/config/i18n';
+import { SITE_CONFIG } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import type { LangCode } from '@/types/media';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: LangCode;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  includeHreflang?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  lang = 'en',
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  includeHreflang = true,
+  jsonLd,
+} = Astro.props;
+
+const meta = LANG_META[lang];
+const t = getUi(lang);
+---
+
+<!doctype html>
+<html lang={lang} dir={meta.dir} data-theme="dark">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      lang={lang}
+      canonicalPath={canonicalPath}
+      ogType={ogType}
+      ogImage={ogImage}
+      noindex={noindex}
+      includeHreflang={includeHreflang}
+      jsonLd={jsonLd}
+    />
+    <script is:inline>
+      (function () {
+        var savedTheme = localStorage.getItem('w360_media_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    {ADS_CONFIG.globalScripts.monetagTag.enabled && ADS_CONFIG.globalScripts.monetagTag.scriptSrc && (
+      <script
+        src={ADS_CONFIG.globalScripts.monetagTag.scriptSrc}
+        data-zone={ADS_CONFIG.globalScripts.monetagTag.zoneId}
+        async
+        data-cfasync="false"
+      />
+    )}
+    {ADS_CONFIG.globalScripts.propPushMe.enabled && ADS_CONFIG.globalScripts.propPushMe.scriptSrc && (
+      <script src={ADS_CONFIG.globalScripts.propPushMe.scriptSrc} async />
+    )}
+    {SITE_CONFIG.cloudflareAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${SITE_CONFIG.cloudflareAnalyticsToken}"}`}
+      />
+    )}
+  </head>
+  <body data-active-lang={lang} data-search-empty={t.searchEmpty}>
+    <Header lang={lang} currentPath={canonicalPath} />
+
+    <div class="container">
+      <AdSlot slot="headerLeaderboard" />
+    </div>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <div class="container">
+      <AdSlot slot="footerBanner" />
+    </div>
+
+    <Footer lang={lang} />
+
+    <!-- Global Ctrl+K Instant Cross-Media Search Modal -->
+    <dialog id="global-search-modal" class="search-modal" aria-label={t.searchLabel}>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <input
+          id="global-search-input"
+          type="search"
+          class="search-input"
+          placeholder={t.searchPlaceholder}
+          autofocus
+        />
+        <button type="button" id="close-global-search" class="icon-btn">Esc</button>
+      </div>
+      <div id="global-search-results" class="global-search-results">
+        <div style="color:var(--text-muted); font-size:0.86rem; padding:0.5rem;">
+          {t.searchPlaceholder}
+        </div>
+      </div>
+    </dialog>
+
+    {ADS_CONFIG.globalScripts.adsterraSocialBar.enabled && ADS_CONFIG.globalScripts.adsterraSocialBar.scriptSrc && (
+      <script src={ADS_CONFIG.globalScripts.adsterraSocialBar.scriptSrc} async />
+    )}
+
+    <script>
+      function applyTheme(theme: 'dark' | 'light') {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('w360_media_theme', theme);
+        const sun = document.getElementById('theme-icon-sun');
+        const moon = document.getElementById('theme-icon-moon');
+        if (sun) sun.style.display = theme === 'dark' ? 'inline-flex' : 'none';
+        if (moon) moon.style.display = theme === 'dark' ? 'none' : 'inline-flex';
+      }
+
+      const initTheme = (localStorage.getItem('w360_media_theme') as 'dark' | 'light') || 'dark';
+      applyTheme(initTheme);
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      const langWrap = document.getElementById('lang-wrap');
+      const langBtn = document.getElementById('lang-menu-btn');
+      langBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langWrap?.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', () => langWrap?.classList.remove('open'));
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mainNav = document.getElementById('main-nav');
+      menuBtn?.addEventListener('click', () => {
+        const open = mainNav?.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      interface SearchEntry {
+        slug: string;
+        type: string;
+        year: number;
+        worthScore: number;
+        posterUrl: string;
+        titles: Record<string, string>;
+        taglineEn: string;
+        keywords: string;
+      }
+
+      const activeLang = document.body.dataset.activeLang || 'en';
+      const emptyMsg = document.body.dataset.searchEmpty || 'No matches found.';
+      const searchModal = document.getElementById('global-search-modal') as HTMLDialogElement | null;
+      const openSearchBtn = document.getElementById('open-global-search');
+      const closeSearchBtn = document.getElementById('close-global-search');
+      const gInput = document.getElementById('global-search-input') as HTMLInputElement | null;
+      const gResults = document.getElementById('global-search-results');
+      let searchCache: SearchEntry[] | null = null;
+
+      async function openGlobalSearch() {
+        searchModal?.showModal();
+        gInput?.focus();
+        if (!searchCache) {
+          try {
+            const res = await fetch('/search-index.json');
+            searchCache = (await res.json()) as SearchEntry[];
+            renderGlobalResults('');
+          } catch {
+            if (gResults) gResults.innerHTML = `<div style="padding:0.75rem;color:var(--text-muted);">${emptyMsg}</div>`;
+          }
+        }
+      }
+
+      function renderGlobalResults(q: string) {
+        if (!searchCache || !gResults) return;
+        const term = q.trim().toLowerCase();
+        const matches = searchCache
+          .filter((item) => !term || item.keywords.includes(term))
+          .slice(0, 14);
+
+        gResults.innerHTML = matches.length
+          ? matches
+              .map((m) => {
+                const title = m.titles[activeLang] || m.titles.en || m.slug;
+                return `
+                  <a href="/${activeLang}/media/${m.slug}" class="global-result-item">
+                    <img src="${m.posterUrl}" alt="" width="34" height="48" style="border-radius:7px; object-fit:cover; flex-shrink:0;" data-fallback="/images/poster-fallback.svg" />
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-weight:700; font-size:0.9rem;">${title}</div>
+                      <div style="font-size:0.76rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        ${m.type.toUpperCase()} · ${m.year} · ${m.taglineEn}
+                      </div>
+                    </div>
+                    <span class="worth-badge tier-top">${m.worthScore}/100</span>
+                  </a>`;
+              })
+              .join('')
+          : `<div style="padding:0.75rem; color:var(--text-muted);">${emptyMsg}</div>`;
+      }
+
+      openSearchBtn?.addEventListener('click', openGlobalSearch);
+      closeSearchBtn?.addEventListener('click', () => searchModal?.close());
+      gInput?.addEventListener('input', () => renderGlobalResults(gInput.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openGlobalSearch();
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+
+      document.addEventListener(
+        'error',
+        (event) => {
+          const target = event.target;
+          if (target instanceof HTMLImageElement && target.dataset.fallback && !target.dataset.fallbackApplied) {
+            target.dataset.fallbackApplied = '1';
+            target.src = target.dataset.fallback;
+          }
+        },
+        true
+      );
+    </script>
+  </body>
+</html>

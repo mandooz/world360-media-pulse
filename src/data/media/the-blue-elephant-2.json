@@ -1,0 +1,126 @@
+{
+  "slug": "the-blue-elephant-2",
+  "type": "movie",
+  "title": "The Blue Elephant 2",
+  "originalTitle": "الفيل الأزرق 2",
+  "year": 2019,
+  "runtimeLabel": "2h 10m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMDIzZjE3YTctMzI3Ni00M2Q2LWI2MjQtM2NlNjY1OWQ5YjhiXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=الفيل+الأزرق+2+الإعلان+الرسمي",
+  "genres": [
+    "Mystery",
+    "Psychological Thriller",
+    "Drama"
+  ],
+  "creators": [
+    "Marwan Hamed",
+    "Ahmed Mourad"
+  ],
+  "originCountry": "EG",
+  "worthScore": 89,
+  "communityScore": 85,
+  "worthTier": "strong-pick",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 94,
+    "depth": 82,
+    "action": 55,
+    "heart": 68,
+    "familySafe": 35,
+    "rewatchability": 86
+  },
+  "dnaTraits": [
+    "psychological-thriller",
+    "mind-bending-mystery",
+    "moral-ambiguity"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "EG": 1,
+    "SA": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Shahid VIP",
+      "type": "stream",
+      "url": "https://shahid.mbc.net/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    },
+    {
+      "name": "Watch IT",
+      "type": "stream",
+      "url": "https://www.watchit.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    },
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=The+Blue+Elephant+2",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "The Blue Elephant 2",
+      "tagline": "Egypt’s blockbuster psychological mystery expanding into darker forensic & occult realms.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Mystery & Psychological Thriller · 2h 10m"
+    },
+    "ar": {
+      "title": "الفيل الأزرق ٢",
+      "tagline": "أيقونة التشويق النفسي والغموض في السينما المصرية بإخراج بصري وموسيقى آسرة.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "غموض · Psychological Thriller · 2h 10m"
+    },
+    "es": {
+      "title": "The Blue Elephant 2",
+      "tagline": "Thriller psicológico egipcio de enorme éxito lleno de misterio e intriga.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Misterio · Psychological Thriller · 2h 10m"
+    },
+    "fr": {
+      "title": "The Blue Elephant 2",
+      "tagline": "Grand thriller psychologique égyptien mêlant enquête et tension surnaturelle.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Mystère · Psychological Thriller · 2h 10m"
+    },
+    "de": {
+      "title": "The Blue Elephant 2",
+      "tagline": "Ägyptischer Psycho-Mystery-Hit voller Atmosphäre und düsterer Rätsel.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Mystery · Psychological Thriller · 2h 10m"
+    },
+    "pt": {
+      "title": "The Blue Elephant 2",
+      "tagline": "Sucesso egípcio de suspense psicológico e mistério sobrenatural.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Mistério · Psychological Thriller · 2h 10m"
+    },
+    "hi": {
+      "title": "The Blue Elephant 2",
+      "tagline": "मिस्र का प्रसिद्ध साइकोलॉजिकल मिस्ट्री थ्रिलर — गहरा सस्पेंस और रहस्य।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "रहस्य · Psychological Thriller · 2h 10m"
+    },
+    "ja": {
+      "title": "ザ・ブルー・エレファント 2",
+      "tagline": "エジプト発の大ヒット心理ミステリー。幻覚と深層心理が交錯する濃密スリラー。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "ミステリー · Psychological Thriller · 2h 10m"
+    }
+  }
+}

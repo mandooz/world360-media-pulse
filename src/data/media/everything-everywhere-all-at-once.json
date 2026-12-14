@@ -1,0 +1,116 @@
+{
+  "slug": "everything-everywhere-all-at-once",
+  "type": "movie",
+  "title": "Everything Everywhere All at Once",
+  "year": 2022,
+  "runtimeLabel": "2h 19m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Everything+Everywhere+All+at+Once+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Comedy",
+    "Drama"
+  ],
+  "creators": [
+    "Daniel Kwan",
+    "Daniel Scheinert"
+  ],
+  "originCountry": "US",
+  "worthScore": 91,
+  "communityScore": 86,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 74,
+    "depth": 89,
+    "action": 86,
+    "heart": 95,
+    "familySafe": 60,
+    "rewatchability": 88
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "found-family",
+    "cosmic-awe",
+    "redemption-arc"
+  ],
+  "pacing": "relentless",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "FR",
+    "DE",
+    "ES",
+    "JP"
+  ],
+  "regionalRank": {
+    "US": 5,
+    "FR": 5
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Amazon Prime Video",
+      "type": "stream",
+      "url": "https://www.primevideo.com/"
+    },
+    {
+      "name": "Showtime / Paramount+",
+      "type": "stream",
+      "url": "https://www.paramountplus.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Everything+Everywhere+All+at+Once",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "Absurdist multiverse chaos anchored by an unforgettable mother-daughter reckoning.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Comedy · 2h 19m"
+    },
+    "ar": {
+      "title": "كل شيء في كل مكان دفعة واحدة",
+      "tagline": "جنون الأكوان المتعددة يتصالح مع أصدق مشاعر الأمومة وتقبل الذات.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · كوميديا · 2h 19m"
+    },
+    "es": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "Caos multiversal desbordante sostenido por una relación madre-hija conmovedora.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Comedia · 2h 19m"
+    },
+    "fr": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "Chaos multiversel inventif ancré dans un drame familial bouleversant.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Comédie · 2h 19m"
+    },
+    "de": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "Multiversum-Wirbel mit überraschend tiefem Familiendrama im Kern.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Komödie · 2h 19m"
+    },
+    "pt": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "Caos criativo do multiverso ancorado em uma emocionante reconciliação familiar.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Comédia · 2h 19m"
+    },
+    "hi": {
+      "title": "Everything Everywhere All at Once",
+      "tagline": "मल्टीवर्स के पागलपन के बीच माँ-बेटी के रिश्ते की बेहद भावुक कहानी।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · कॉमेडी · 2h 19m"
+    },
+    "ja": {
+      "title": "エブリシング・エブリウェア・オール・アット・ワンス",
+      "tagline": "カオスなマルチバースの果てに待つ、母と娘の深い愛と再生の物語。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · コメディ · 2h 19m"
+    }
+  }
+}

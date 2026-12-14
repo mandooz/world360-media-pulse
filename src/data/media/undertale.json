@@ -1,0 +1,110 @@
+{
+  "slug": "undertale",
+  "type": "game",
+  "title": "Undertale",
+  "year": 2015,
+  "runtimeLabel": "6–8h Indie RPG",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/header.jpg",
+  "genres": [
+    "Indie",
+    "RPG",
+    "Comedy"
+  ],
+  "creators": [
+    "Toby Fox"
+  ],
+  "originCountry": "US",
+  "worthScore": 93,
+  "communityScore": 92,
+  "worthTier": "must-experience",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 70,
+    "depth": 88,
+    "action": 62,
+    "heart": 97,
+    "familySafe": 88,
+    "rewatchability": 96
+  },
+  "dnaTraits": [
+    "moral-ambiguity",
+    "cozy-healing",
+    "found-family"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "JP",
+    "BR",
+    "ES"
+  ],
+  "trendStatus": "deal",
+  "dealInfo": {
+    "salePrice": "$1.99",
+    "normalPrice": "$9.99",
+    "savingsPct": 80,
+    "storeName": "Steam via CheapShark"
+  },
+  "providers": [
+    {
+      "name": "Steam (80% Off)",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=59lFoDjVJRYLp30FBR2CTbVqDc1pLUVdcrVhcRfvDqw%3D",
+      "badge": "$1.99"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=59lFoDjVJRYLp30FBR2CTbVqDc1pLUVdcrVhcRfvDqw%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Undertale",
+      "tagline": "Toby Fox landmark: Indie, RPG, Comedy with 96% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Indie & RPG · 6–8h Indie RPG"
+    },
+    "ar": {
+      "title": "Undertale",
+      "tagline": "علامة فارقة من Toby Fox في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "مستقل · تقمص أدوار RPG · 6–8h Indie RPG"
+    },
+    "es": {
+      "title": "Undertale",
+      "tagline": "videojuego de Indie · RPG por Toby Fox (2015) · Índice 93/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Indie · RPG · 6–8h Indie RPG"
+    },
+    "fr": {
+      "title": "Undertale",
+      "tagline": "jeu (Indépendant · RPG) signé Toby Fox (2015) · Note 93/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Indépendant · RPG · 6–8h Indie RPG"
+    },
+    "de": {
+      "title": "Undertale",
+      "tagline": "Spiel (Indie · Rollenspiel) von Toby Fox (2015) · Zeit-Wert 93/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Indie · Rollenspiel · 6–8h Indie RPG"
+    },
+    "pt": {
+      "title": "Undertale",
+      "tagline": "jogo de Indie · RPG por Toby Fox (2015) · Nota 93/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Indie · RPG · 6–8h Indie RPG"
+    },
+    "hi": {
+      "title": "Undertale",
+      "tagline": "Toby Fox की इंडी · RPG गेम (2015) — वर्थ स्कोर 93/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "इंडी · RPG · 6–8h Indie RPG"
+    },
+    "ja": {
+      "title": "Undertale",
+      "tagline": "Toby Foxによるインディー · RPGゲーム（2015年）· 満足度 93/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "インディー · RPG · 6–8h Indie RPG"
+    }
+  }
+}

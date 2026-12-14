@@ -1,0 +1,103 @@
+{
+  "slug": "half-life-2",
+  "type": "game",
+  "title": "Half-Life 2",
+  "year": 2020,
+  "runtimeLabel": "13h Sci-Fi FPS",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg",
+  "genres": [
+    "Sci-Fi",
+    "Action",
+    "Dystopia"
+  ],
+  "creators": [
+    "Valve"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 96,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 88,
+    "depth": 82,
+    "action": 92,
+    "heart": 66,
+    "familySafe": 65,
+    "rewatchability": 91
+  },
+  "dnaTraits": [
+    "dystopian-rebellion",
+    "epic-worldbuilding",
+    "underdog-triumph"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Steam Store",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=Vz5eZMF1sKvs02I4cuEgrGnmM1r%2BkWHig0YMa0lJ0vM%3D"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=Vz5eZMF1sKvs02I4cuEgrGnmM1r%2BkWHig0YMa0lJ0vM%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Half-Life 2",
+      "tagline": "Valve landmark: Sci-Fi, Action, Dystopia with 95% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Action · 13h Sci-Fi FPS"
+    },
+    "ar": {
+      "title": "Half-Life 2",
+      "tagline": "علامة فارقة من Valve في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · أكشن · 13h Sci-Fi FPS"
+    },
+    "es": {
+      "title": "Half-Life 2",
+      "tagline": "videojuego de Ciencia Ficción · Acción por Valve (2020) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Acción · 13h Sci-Fi FPS"
+    },
+    "fr": {
+      "title": "Half-Life 2",
+      "tagline": "jeu (Science-Fiction · Action) signé Valve (2020) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Action · 13h Sci-Fi FPS"
+    },
+    "de": {
+      "title": "Half-Life 2",
+      "tagline": "Spiel (Sci-Fi · Action) von Valve (2020) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Action · 13h Sci-Fi FPS"
+    },
+    "pt": {
+      "title": "Half-Life 2",
+      "tagline": "jogo de Ficção Científica · Ação por Valve (2020) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Ação · 13h Sci-Fi FPS"
+    },
+    "hi": {
+      "title": "Half-Life 2",
+      "tagline": "Valve की साइंस-फ़िक्शन · एक्शन गेम (2020) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · एक्शन · 13h Sci-Fi FPS"
+    },
+    "ja": {
+      "title": "Half-Life 2",
+      "tagline": "ValveによるSF · アクションゲーム（2020年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · アクション · 13h Sci-Fi FPS"
+    }
+  }
+}

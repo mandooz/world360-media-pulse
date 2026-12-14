@@ -1,0 +1,239 @@
+---
+import SvgIcon from '@/components/SvgIcon.astro';
+import { DNA_TRAIT_LABELS, MEDIA_TYPES } from '@/config/site';
+import { localePath } from '@/config/i18n';
+import { getUi } from '@/i18n/translations';
+import { getAllMedia, getCrossMediaDnaMatches, getLocalizedCopy } from '@/lib/media';
+import type { DnaTrait, LangCode } from '@/types/media';
+
+interface Props {
+  lang: LangCode;
+  compact?: boolean;
+}
+
+const { lang, compact = false } = Astro.props;
+const t = getUi(lang);
+const all = getAllMedia();
+const defaultSource = all.find((m) => m.slug === 'dune-part-two') || all[0];
+const initialMatches = defaultSource ? getCrossMediaDnaMatches(defaultSource) : [];
+const traitKeys = Object.keys(DNA_TRAIT_LABELS) as DnaTrait[];
+
+const typeLabelsMap = Object.fromEntries(
+  MEDIA_TYPES.map((m) => [m.slug, m.labels[lang]])
+);
+const traitLabelsMap = Object.fromEntries(
+  traitKeys.map((k) => [k, DNA_TRAIT_LABELS[k][lang]])
+);
+---
+
+<section
+  class="panel"
+  data-dna-widget
+  data-lang={lang}
+  data-match-label={t.dnaMatchPercent}
+  data-type-labels={JSON.stringify(typeLabelsMap)}
+  data-trait-labels={JSON.stringify(traitLabelsMap)}
+>
+  <div class="section-head" style="margin-bottom:1rem;">
+    <div>
+      <h2 style="display:flex; align-items:center; gap:0.5rem;">
+        <SvgIcon name="dna" size={20} />
+        <span>{t.dnaPreviewTitle}</span>
+      </h2>
+      <p class="section-sub">{t.dnaPreviewSub}</p>
+    </div>
+    {compact && (
+      <a href={localePath(lang, 'dna')} class="btn btn-outline">
+        {t.dnaOpenStudio}
+      </a>
+    )}
+  </div>
+
+  <div style="display:grid; gap:1rem; margin-bottom:1.25rem;">
+    <div>
+      <label
+        for="dna-source-select"
+        style="display:block; font-size:0.84rem; font-weight:700; color:var(--text-muted); margin-bottom:0.4rem;"
+      >
+        {t.dnaPickTitle}
+      </label>
+      <select id="dna-source-select" class="select-input" style="width:100%; max-width:460px;">
+        {all.map((item) => {
+          const copy = getLocalizedCopy(item, lang);
+          const typeLbl = typeLabelsMap[item.type] || item.type;
+          return (
+            <option value={item.slug} selected={defaultSource && item.slug === defaultSource.slug}>
+              [{typeLbl}] {copy.displayTitle} ({item.year})
+            </option>
+          );
+        })}
+      </select>
+    </div>
+
+    {!compact && (
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-muted); margin-bottom:0.45rem;">
+          {t.dnaPickTraits}
+        </div>
+        <div class="chip-row" data-dna-traits-bar>
+          {traitKeys.map((trait) => (
+            <button type="button" class="chip-btn" data-dna-trait={trait}>
+              {DNA_TRAIT_LABELS[trait][lang]}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="dna-grid" data-dna-results>
+    {initialMatches.map((m) => {
+      const copy = getLocalizedCopy(m.item, lang);
+      const typeLbl = typeLabelsMap[m.item.type] || m.item.type;
+      return (
+        <a href={localePath(lang, `media/${m.item.slug}`)} class="dna-card">
+          <img
+            src={m.item.posterUrl}
+            alt={copy.displayTitle}
+            class="dna-thumb"
+            loading="lazy"
+            data-fallback="/images/poster-fallback.svg"
+          />
+          <div style="min-width:0; flex:1;">
+            <span class="dna-match-pill">{m.matchPercent}% {t.dnaMatchPercent} · {typeLbl}</span>
+            <div style="font-weight:800; font-size:0.95rem; line-height:1.25;">{copy.displayTitle}</div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.2rem;">
+              {m.sharedTraits.slice(0, 2).map((st) => traitLabelsMap[st] || st).join(' · ')}
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  interface DnaIndexEntry {
+    slug: string;
+    type: 'movie' | 'series' | 'anime' | 'game' | 'book';
+    year: number;
+    posterUrl: string;
+    worthScore: number;
+    dnaTraits: string[];
+    tone: string;
+    pacing: string;
+    emotions: Record<string, number>;
+    titles: Record<string, string>;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-dna-widget]').forEach((widget) => {
+    const lang = widget.dataset.lang || 'en';
+    const matchLabel = widget.dataset.matchLabel || 'DNA Match';
+    const typeLabels: Record<string, string> = JSON.parse(widget.dataset.typeLabels || '{}');
+    const traitLabels: Record<string, string> = JSON.parse(widget.dataset.traitLabels || '{}');
+    const select = widget.querySelector<HTMLSelectElement>('#dna-source-select');
+    const resultsBox = widget.querySelector<HTMLElement>('[data-dna-results]');
+    const traitBtns = widget.querySelectorAll<HTMLButtonElement>('[data-dna-trait]');
+
+    let indexCache: DnaIndexEntry[] | null = null;
+    const selectedTraits = new Set<string>();
+
+    async function loadIndex(): Promise<DnaIndexEntry[]> {
+      if (indexCache) return indexCache;
+      const res = await fetch('/dna-index.json');
+      indexCache = (await res.json()) as DnaIndexEntry[];
+      return indexCache;
+    }
+
+    function emoSim(a: Record<string, number>, b: Record<string, number>): number {
+      const keys = ['suspense', 'depth', 'action', 'heart', 'familySafe', 'rewatchability'];
+      let sq = 0;
+      for (const k of keys) {
+        const d = ((a[k] ?? 70) - (b[k] ?? 70)) / 100;
+        sq += d * d;
+      }
+      return Math.max(0, 1 - Math.sqrt(sq / keys.length));
+    }
+
+    function computeMatches(items: DnaIndexEntry[], source: DnaIndexEntry | null, customTraits: string[]) {
+      const types: Array<DnaIndexEntry['type']> = ['movie', 'series', 'anime', 'game', 'book'];
+      const targetTypes = source && customTraits.length === 0 ? types.filter((t) => t !== source.type) : types;
+      const refTraits = customTraits.length > 0 ? customTraits : source?.dnaTraits || [];
+
+      const out: Array<{ item: DnaIndexEntry; pct: number; shared: string[] }> = [];
+      for (const t of targetTypes) {
+        const candidates = items.filter((it) => it.type === t && (!source || customTraits.length > 0 || it.slug !== source.slug));
+        let best: { item: DnaIndexEntry; pct: number; shared: string[] } | null = null;
+        for (const cand of candidates) {
+          const setA = new Set(refTraits);
+          const shared = cand.dnaTraits.filter((x) => setA.has(x));
+          const union = new Set([...refTraits, ...cand.dnaTraits]).size || 1;
+          const jac = shared.length / union;
+          const es = source ? emoSim(source.emotions, cand.emotions) : cand.worthScore / 100;
+          const toneBonus = source && source.tone === cand.tone ? 0.12 : 0;
+          const raw = jac * 0.54 + es * 0.34 + toneBonus;
+          const pct = Math.round(Math.min(99, Math.max(58, 52 + raw * 52)));
+          if (!best || pct > best.pct) best = { item: cand, pct, shared };
+        }
+        if (best) out.push(best);
+      }
+      return out.sort((a, b) => b.pct - a.pct);
+    }
+
+    function render(matches: Array<{ item: DnaIndexEntry; pct: number; shared: string[] }>) {
+      if (!resultsBox) return;
+      resultsBox.innerHTML = matches
+        .map(({ item, pct, shared }) => {
+          const title = item.titles[lang] || item.titles.en || item.slug;
+          const typeLbl = typeLabels[item.type] || item.type;
+          const traitText = (shared.length ? shared : item.dnaTraits)
+            .slice(0, 2)
+            .map((tr) => traitLabels[tr] || tr)
+            .join(' · ');
+          return `
+            <a href="/${lang}/media/${item.slug}" class="dna-card">
+              <img src="${item.posterUrl}" alt="${title}" class="dna-thumb" loading="lazy" data-fallback="/images/poster-fallback.svg" />
+              <div style="min-width:0; flex:1;">
+                <span class="dna-match-pill">${pct}% ${matchLabel} · ${typeLbl}</span>
+                <div style="font-weight:800; font-size:0.95rem; line-height:1.25;">${title}</div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.2rem;">${traitText}</div>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    select?.addEventListener('change', async () => {
+      selectedTraits.clear();
+      traitBtns.forEach((b) => b.classList.remove('active'));
+      const items = await loadIndex();
+      const source = items.find((i) => i.slug === select.value) || items[0] || null;
+      render(computeMatches(items, source, []));
+    });
+
+    traitBtns.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const trait = btn.dataset.dnaTrait || '';
+        if (!trait) return;
+        if (selectedTraits.has(trait)) {
+          selectedTraits.delete(trait);
+          btn.classList.remove('active');
+        } else {
+          if (selectedTraits.size >= 3) {
+            const first = selectedTraits.values().next().value;
+            if (first) {
+              selectedTraits.delete(first);
+              widget.querySelector(`[data-dna-trait="${first}"]`)?.classList.remove('active');
+            }
+          }
+          selectedTraits.add(trait);
+          btn.classList.add('active');
+        }
+        const items = await loadIndex();
+        const source = items.find((i) => i.slug === select?.value) || null;
+        render(computeMatches(items, source, [...selectedTraits]));
+      });
+    });
+  });
+</script>

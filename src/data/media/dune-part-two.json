@@ -1,0 +1,128 @@
+{
+  "slug": "dune-part-two",
+  "type": "movie",
+  "title": "Dune: Part Two",
+  "year": 2024,
+  "runtimeLabel": "2h 46m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Dune+Part+Two+official+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Adventure",
+    "Drama"
+  ],
+  "creators": [
+    "Denis Villeneuve"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 89,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 86,
+    "depth": 91,
+    "action": 88,
+    "heart": 74,
+    "familySafe": 65,
+    "rewatchability": 92
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "dystopian-rebellion",
+    "cosmic-awe",
+    "moral-ambiguity"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "ES",
+    "FR",
+    "DE",
+    "BR",
+    "IN",
+    "JP"
+  ],
+  "regionalRank": {
+    "US": 1,
+    "SA": 2,
+    "EG": 3,
+    "FR": 1,
+    "DE": 2,
+    "JP": 4
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Max / OSN+",
+      "type": "stream",
+      "url": "https://www.max.com/"
+    },
+    {
+      "name": "Apple TV+",
+      "type": "rent",
+      "url": "https://tv.apple.com/"
+    },
+    {
+      "name": "Amazon Prime Video",
+      "type": "buy",
+      "url": "https://www.primevideo.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Dune%20Part%20Two",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Dune: Part Two",
+      "tagline": "Monumental desert sci-fi cinema balancing mythic prophecy with crushing power politics.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Adventure · 2h 46m"
+    },
+    "ar": {
+      "title": "كثيب: الجزء الثاني",
+      "tagline": "ملحمة خيال علمي صحراوية مهيبة تمزج بين النبوءة وصراع السلطة والمصير.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · مغامرة · 2h 46m"
+    },
+    "es": {
+      "title": "Dune: Part Two",
+      "tagline": "Ciencia ficción monumental que equilibra profecía mítica y política implacable.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Aventura · 2h 46m"
+    },
+    "fr": {
+      "title": "Dune: Part Two",
+      "tagline": "Une fresque SF monumentale entre prophétie mythique et tragédie du pouvoir.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Aventure · 2h 46m"
+    },
+    "de": {
+      "title": "Dune: Part Two",
+      "tagline": "Monumentales Sci-Fi-Kino über Macht, Mythos und das Überleben in der Wüste.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Abenteuer · 2h 46m"
+    },
+    "pt": {
+      "title": "Dune: Part Two",
+      "tagline": "Ficção científica monumental que une profecia mítica e jogos de poder.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Aventura · 2h 46m"
+    },
+    "hi": {
+      "title": "Dune: Part Two",
+      "tagline": "पौराणिक भविष्यवाणी और सत्ता के संघर्ष को जोड़ती भव्य साइंस-फ़िक्शन महागाथा।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · एडवेंचर · 2h 46m"
+    },
+    "ja": {
+      "title": "デューン 砂の惑星 PART2",
+      "tagline": "神話的予言と冷徹な権力闘争が交錯する壮大な砂漠SF叙事詩。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · アドベンチャー · 2h 46m"
+    }
+  }
+}

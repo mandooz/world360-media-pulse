@@ -1,0 +1,122 @@
+{
+  "slug": "kira-and-el-gin",
+  "type": "movie",
+  "title": "Kira & El Gin",
+  "originalTitle": "كيرة والجن",
+  "year": 2022,
+  "runtimeLabel": "2h 56m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BMjMwOWZhZWEtNzgxMi00ZmVkLWEzYmItNzQyNjJhODY5MzUxXkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=كيرة+والجن+الإعلان+الرسمي",
+  "genres": [
+    "History",
+    "Action",
+    "Drama"
+  ],
+  "creators": [
+    "Marwan Hamed",
+    "Ahmed Mourad"
+  ],
+  "originCountry": "EG",
+  "worthScore": 88,
+  "communityScore": 84,
+  "worthTier": "strong-pick",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 82,
+    "depth": 81,
+    "action": 86,
+    "heart": 88,
+    "familySafe": 65,
+    "rewatchability": 84
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "dystopian-rebellion",
+    "found-family",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "EG",
+    "SA"
+  ],
+  "regionalRank": {
+    "EG": 2,
+    "SA": 6
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Shahid VIP",
+      "type": "stream",
+      "url": "https://shahid.mbc.net/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    },
+    {
+      "name": "Watch IT",
+      "type": "stream",
+      "url": "https://www.watchit.com/",
+      "regions": [
+        "EG",
+        "SA"
+      ]
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Kira+and+El+Gin",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Kira & El Gin",
+      "tagline": "Sweeping Egyptian historical resistance epic set during the 1919 revolution.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "History & Action · 2h 56m"
+    },
+    "ar": {
+      "title": "كيرة والجن",
+      "tagline": "ملحمة تاريخية مصرية ضخمة تجسد المقاومة الشعبية خلال ثورة ١٩١٩ بأضخم إنتاج.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تاريخ · أكشن · 2h 56m"
+    },
+    "es": {
+      "title": "Kira & El Gin",
+      "tagline": "Epopeya histórica egipcia ambientada en la resistencia de 1919.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Historia · Acción · 2h 56m"
+    },
+    "fr": {
+      "title": "Kira & El Gin",
+      "tagline": "Fresque historique égyptienne sur la résistance populaire de 1919.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Histoire · Action · 2h 56m"
+    },
+    "de": {
+      "title": "Kira & El Gin",
+      "tagline": "Episches ägyptisches Geschichtsdrama über den Widerstand von 1919.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Geschichte · Action · 2h 56m"
+    },
+    "pt": {
+      "title": "Kira & El Gin",
+      "tagline": "Épico histórico egípcio ambientado na resistência da revolução de 1919.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "História · Ação · 2h 56m"
+    },
+    "hi": {
+      "title": "Kira & El Gin",
+      "tagline": "1919 की क्रांति की पृष्ठभूमि पर बनी भव्य मिस्री ऐतिहासिक एक्शन गाथा।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "इतिहास · एक्शन · 2h 56m"
+    },
+    "ja": {
+      "title": "キラ＆エル・ジン",
+      "tagline": "1919年のエジプト革命を背景に描く、誇りと友情の歴史大作。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "歴史 · アクション · 2h 56m"
+    }
+  }
+}

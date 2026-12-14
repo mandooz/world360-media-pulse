@@ -1,0 +1,103 @@
+{
+  "slug": "book-palace-walk",
+  "type": "book",
+  "title": "Palace Walk (Cairo Trilogy)",
+  "year": 1956,
+  "runtimeLabel": "498 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/14816592-L.jpg",
+  "genres": [
+    "Literary Fiction",
+    "History",
+    "Classic"
+  ],
+  "creators": [
+    "Naguib Mahfouz"
+  ],
+  "originCountry": "EG",
+  "worthScore": 95,
+  "communityScore": 93,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 68,
+    "depth": 95,
+    "action": 28,
+    "heart": 93,
+    "familySafe": 78,
+    "rewatchability": 88
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "found-family",
+    "dystopian-rebellion"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "EG",
+    "SA",
+    "FR",
+    "US"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL1599742W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL1599742W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "Nobel laureate Naguib Mahfouz’s luminous portrait of a Cairo household during the 1919 uprising.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Literary Fiction & History · 498 pages"
+    },
+    "ar": {
+      "title": "بين القصرين — نجيب محفوظ",
+      "tagline": "تحفة نجيب محفوظ الخالدة «بين القصرين»: نبض الحياة المصرية وتحولات الأسرة وثورة ١٩١٩.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Literary Fiction · تاريخ · 498 pages"
+    },
+    "es": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "libro de Literary Fiction · Historia por Naguib Mahfouz (1956) · Índice 95/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Literary Fiction · Historia · 498 pages"
+    },
+    "fr": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "livre (Literary Fiction · Histoire) signé Naguib Mahfouz (1956) · Note 95/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Literary Fiction · Histoire · 498 pages"
+    },
+    "de": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "Buch (Literary Fiction · Geschichte) von Naguib Mahfouz (1956) · Zeit-Wert 95/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Literary Fiction · Geschichte · 498 pages"
+    },
+    "pt": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "livro de Literary Fiction · História por Naguib Mahfouz (1956) · Nota 95/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Literary Fiction · História · 498 pages"
+    },
+    "hi": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "Naguib Mahfouz की Literary Fiction · इतिहास किताब (1956) — वर्थ स्कोर 95/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Literary Fiction · इतिहास · 498 pages"
+    },
+    "ja": {
+      "title": "Palace Walk (Cairo Trilogy)",
+      "tagline": "Naguib MahfouzによるLiterary Fiction · 歴史書籍（1956年）· 満足度 95/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Literary Fiction · 歴史 · 498 pages"
+    }
+  }
+}

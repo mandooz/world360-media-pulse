@@ -1,0 +1,105 @@
+{
+  "slug": "baldurs-gate-3",
+  "type": "game",
+  "title": "Baldur's Gate 3",
+  "year": 2020,
+  "runtimeLabel": "75–120h RPG",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+  "genres": [
+    "RPG",
+    "Fantasy",
+    "Strategy"
+  ],
+  "creators": [
+    "Larian Studios"
+  ],
+  "originCountry": "US",
+  "worthScore": 98,
+  "communityScore": 96,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 82,
+    "depth": 94,
+    "action": 84,
+    "heart": 94,
+    "familySafe": 40,
+    "rewatchability": 99
+  },
+  "dnaTraits": [
+    "epic-worldbuilding",
+    "found-family",
+    "moral-ambiguity"
+  ],
+  "pacing": "balanced",
+  "tone": "epic",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "ES",
+    "JP",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Steam Store",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=fhCVJrHAZMavLVhZUO%2F9lmnBju1KGSEwuceGgK7ByXs%3D"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=fhCVJrHAZMavLVhZUO%2F9lmnBju1KGSEwuceGgK7ByXs%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Baldur's Gate 3",
+      "tagline": "Larian Studios landmark: RPG, Fantasy, Strategy with 95% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "RPG & Fantasy · 75–120h RPG"
+    },
+    "ar": {
+      "title": "Baldur's Gate 3",
+      "tagline": "علامة فارقة من Larian Studios في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "تقمص أدوار RPG · فانتازيا · 75–120h RPG"
+    },
+    "es": {
+      "title": "Baldur's Gate 3",
+      "tagline": "videojuego de RPG · Fantasía por Larian Studios (2020) · Índice 98/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "RPG · Fantasía · 75–120h RPG"
+    },
+    "fr": {
+      "title": "Baldur's Gate 3",
+      "tagline": "jeu (RPG · Fantastique) signé Larian Studios (2020) · Note 98/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "RPG · Fantastique · 75–120h RPG"
+    },
+    "de": {
+      "title": "Baldur's Gate 3",
+      "tagline": "Spiel (Rollenspiel · Fantasy) von Larian Studios (2020) · Zeit-Wert 98/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Rollenspiel · Fantasy · 75–120h RPG"
+    },
+    "pt": {
+      "title": "Baldur's Gate 3",
+      "tagline": "jogo de RPG · Fantasia por Larian Studios (2020) · Nota 98/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "RPG · Fantasia · 75–120h RPG"
+    },
+    "hi": {
+      "title": "Baldur's Gate 3",
+      "tagline": "Larian Studios की RPG · फ़ैंटेसी गेम (2020) — वर्थ स्कोर 98/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "RPG · फ़ैंटेसी · 75–120h RPG"
+    },
+    "ja": {
+      "title": "Baldur's Gate 3",
+      "tagline": "Larian StudiosによるRPG · ファンタジーゲーム（2020年）· 満足度 98/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "RPG · ファンタジー · 75–120h RPG"
+    }
+  }
+}

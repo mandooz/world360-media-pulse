@@ -1,0 +1,113 @@
+{
+  "slug": "red-dead-redemption-2",
+  "type": "game",
+  "title": "Red Dead Redemption 2",
+  "year": 2019,
+  "runtimeLabel": "60h Western Epic",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Western"
+  ],
+  "creators": [
+    "Rockstar Games"
+  ],
+  "originCountry": "US",
+  "worthScore": 97,
+  "communityScore": 93,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 84,
+    "depth": 91,
+    "action": 86,
+    "heart": 97,
+    "familySafe": 30,
+    "rewatchability": 91
+  },
+  "dnaTraits": [
+    "redemption-arc",
+    "historical-intrigue",
+    "moral-ambiguity",
+    "found-family"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "BR",
+    "SA",
+    "EG",
+    "ES",
+    "DE"
+  ],
+  "trendStatus": "deal",
+  "dealInfo": {
+    "salePrice": "$35.20",
+    "normalPrice": "$109.98",
+    "savingsPct": 68,
+    "storeName": "Steam via CheapShark"
+  },
+  "providers": [
+    {
+      "name": "Steam (68% Off)",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=cQN5SQRQu7X7qpiZ6H%2Fp4aRdfn6cj3A9vp%2BdJmvABjk%3D",
+      "badge": "$35.20"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=cQN5SQRQu7X7qpiZ6H%2Fp4aRdfn6cj3A9vp%2BdJmvABjk%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "Rockstar Games landmark: Action, Adventure, Western with 92% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Adventure · 60h Western Epic"
+    },
+    "ar": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "علامة فارقة من Rockstar Games في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · مغامرة · 60h Western Epic"
+    },
+    "es": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "videojuego de Acción · Aventura por Rockstar Games (2019) · Índice 97/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Aventura · 60h Western Epic"
+    },
+    "fr": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "jeu (Action · Aventure) signé Rockstar Games (2019) · Note 97/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Aventure · 60h Western Epic"
+    },
+    "de": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "Spiel (Action · Abenteuer) von Rockstar Games (2019) · Zeit-Wert 97/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Abenteuer · 60h Western Epic"
+    },
+    "pt": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "jogo de Ação · Aventura por Rockstar Games (2019) · Nota 97/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Aventura · 60h Western Epic"
+    },
+    "hi": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "Rockstar Games की एक्शन · एडवेंचर गेम (2019) — वर्थ स्कोर 97/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · एडवेंचर · 60h Western Epic"
+    },
+    "ja": {
+      "title": "Red Dead Redemption 2",
+      "tagline": "Rockstar Gamesによるアクション · アドベンチャーゲーム（2019年）· 満足度 97/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · アドベンチャー · 60h Western Epic"
+    }
+  }
+}

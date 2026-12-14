@@ -1,0 +1,104 @@
+{
+  "slug": "portal-2",
+  "type": "game",
+  "title": "Portal 2",
+  "year": 2020,
+  "runtimeLabel": "8–10h Puzzle Sci-Fi",
+  "posterUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
+  "genres": [
+    "Puzzle",
+    "Sci-Fi",
+    "Comedy"
+  ],
+  "creators": [
+    "Valve"
+  ],
+  "originCountry": "US",
+  "worthScore": 96,
+  "communityScore": 95,
+  "worthTier": "must-experience",
+  "timeVerdict": "quick-hit",
+  "emotions": {
+    "suspense": 75,
+    "depth": 90,
+    "action": 55,
+    "heart": 74,
+    "familySafe": 92,
+    "rewatchability": 90
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "dystopian-rebellion",
+    "underdog-triumph"
+  ],
+  "pacing": "balanced",
+  "tone": "satirical",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "JP",
+    "ES"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Steam Store",
+      "type": "buy",
+      "url": "https://www.cheapshark.com/redirect?dealID=rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D"
+    }
+  ],
+  "sourcePlatform": "CheapShark",
+  "sourceUrl": "https://www.cheapshark.com/redirect?dealID=rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Portal 2",
+      "tagline": "Valve landmark: Puzzle, Sci-Fi, Comedy with 95% positive player reception.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Puzzle & Sci-Fi · 8–10h Puzzle Sci-Fi"
+    },
+    "ar": {
+      "title": "Portal 2",
+      "tagline": "علامة فارقة من Valve في عالم الألعاب بتقييم جماهيري استثنائي.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Puzzle · خيال علمي · 8–10h Puzzle Sci-Fi"
+    },
+    "es": {
+      "title": "Portal 2",
+      "tagline": "videojuego de Puzzle · Ciencia Ficción por Valve (2020) · Índice 96/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Puzzle · Ciencia Ficción · 8–10h Puzzle Sci-Fi"
+    },
+    "fr": {
+      "title": "Portal 2",
+      "tagline": "jeu (Puzzle · Science-Fiction) signé Valve (2020) · Note 96/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Puzzle · Science-Fiction · 8–10h Puzzle Sci-Fi"
+    },
+    "de": {
+      "title": "Portal 2",
+      "tagline": "Spiel (Puzzle · Sci-Fi) von Valve (2020) · Zeit-Wert 96/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Puzzle · Sci-Fi · 8–10h Puzzle Sci-Fi"
+    },
+    "pt": {
+      "title": "Portal 2",
+      "tagline": "jogo de Puzzle · Ficção Científica por Valve (2020) · Nota 96/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Puzzle · Ficção Científica · 8–10h Puzzle Sci-Fi"
+    },
+    "hi": {
+      "title": "Portal 2",
+      "tagline": "Valve की Puzzle · साइंस-फ़िक्शन गेम (2020) — वर्थ स्कोर 96/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Puzzle · साइंस-फ़िक्शन · 8–10h Puzzle Sci-Fi"
+    },
+    "ja": {
+      "title": "Portal 2",
+      "tagline": "ValveによるPuzzle · SFゲーム（2020年）· 満足度 96/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Puzzle · SF · 8–10h Puzzle Sci-Fi"
+    }
+  }
+}

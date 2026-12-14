@@ -1,0 +1,112 @@
+{
+  "slug": "dark-netflix",
+  "type": "series",
+  "title": "Dark",
+  "year": 2017,
+  "runtimeLabel": "3 Seasons · 26 eps",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/504/1262352.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Dark+Netflix+official+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Mystery",
+    "Drama"
+  ],
+  "creators": [
+    "Baran bo Odar",
+    "Jantje Friese"
+  ],
+  "originCountry": "DE",
+  "worthScore": 95,
+  "communityScore": 92,
+  "worthTier": "must-experience",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 94,
+    "depth": 98,
+    "action": 38,
+    "heart": 80,
+    "familySafe": 45,
+    "rewatchability": 92
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "cosmic-awe",
+    "psychological-thriller"
+  ],
+  "pacing": "slow-burn",
+  "tone": "dark",
+  "regions": [
+    "DE",
+    "FR",
+    "ES",
+    "IN",
+    "US",
+    "BR"
+  ],
+  "regionalRank": {
+    "DE": 1,
+    "IN": 3,
+    "FR": 3
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/17861/dark",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Dark",
+      "tagline": "Clockwork German time-labyrinth where every puzzle piece clicks shut across generations.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Mystery · 3 Seasons · 26 eps"
+    },
+    "ar": {
+      "title": "دارك (Dark)",
+      "tagline": "متاهة زمنية ألمانية عبقرية كل تفاصيلها المحبوكة تترابط بدقة مذهلة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · غموض · 3 Seasons · 26 eps"
+    },
+    "es": {
+      "title": "Dark",
+      "tagline": "Laberinto temporal alemán de precisión milimétrica y atmósfera hipnótica.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Misterio · 3 Seasons · 26 eps"
+    },
+    "fr": {
+      "title": "Dark",
+      "tagline": "Labyrinthe temporel allemand d’une cohérence vertigineuse.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Mystère · 3 Seasons · 26 eps"
+    },
+    "de": {
+      "title": "Dark",
+      "tagline": "Deutsches Zeitreise-Meisterwerk wie ein präzises, düsteres Uhrwerk.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Mystery · 3 Seasons · 26 eps"
+    },
+    "pt": {
+      "title": "Dark",
+      "tagline": "Labirinto temporal alemão milimetricamente planejado do início ao fim.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Mistério · 3 Seasons · 26 eps"
+    },
+    "hi": {
+      "title": "Dark",
+      "tagline": "जर्मनी का अद्भुत टाइम-लूप रहस्य जहाँ हर पहेली सटीकता से जुड़ती है।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · रहस्य · 3 Seasons · 26 eps"
+    },
+    "ja": {
+      "title": "ダーク",
+      "tagline": "世代を超えて交差する時間の迷宮を精緻な構成で描き切るドイツ発SFミステリー。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · ミステリー · 3 Seasons · 26 eps"
+    }
+  }
+}

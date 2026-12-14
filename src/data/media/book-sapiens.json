@@ -1,0 +1,104 @@
+{
+  "slug": "book-sapiens",
+  "type": "book",
+  "title": "Sapiens: A Brief History of Humankind",
+  "year": 2011,
+  "runtimeLabel": "443 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/8634250-L.jpg",
+  "genres": [
+    "History",
+    "Science",
+    "Non-Fiction"
+  ],
+  "creators": [
+    "Yuval Noah Harari"
+  ],
+  "originCountry": "US",
+  "worthScore": 91,
+  "communityScore": 89,
+  "worthTier": "strong-pick",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 45,
+    "depth": 97,
+    "action": 20,
+    "heart": 62,
+    "familySafe": 90,
+    "rewatchability": 85
+  },
+  "dnaTraits": [
+    "historical-intrigue",
+    "cosmic-awe"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "DE",
+    "FR",
+    "IN",
+    "EG",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL17075811W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL17075811W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "Sweeping narrative of how shared myths, money, and science elevated Homo sapiens.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "History & Science · 443 pages"
+    },
+    "ar": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "نظرة شاملة ومثيرة للتفكير حول تطور الحضارة والأساطير والاقتصاد البشري.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "تاريخ · Science · 443 pages"
+    },
+    "es": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "libro de Historia · Science por Yuval Noah Harari (2011) · Índice 91/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Historia · Science · 443 pages"
+    },
+    "fr": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "livre (Histoire · Science) signé Yuval Noah Harari (2011) · Note 91/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Histoire · Science · 443 pages"
+    },
+    "de": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "Buch (Geschichte · Science) von Yuval Noah Harari (2011) · Zeit-Wert 91/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Geschichte · Science · 443 pages"
+    },
+    "pt": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "livro de História · Science por Yuval Noah Harari (2011) · Nota 91/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "História · Science · 443 pages"
+    },
+    "hi": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "Yuval Noah Harari की इतिहास · Science किताब (2011) — वर्थ स्कोर 91/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "इतिहास · Science · 443 pages"
+    },
+    "ja": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "tagline": "Yuval Noah Harariによる歴史 · Science書籍（2011年）· 満足度 91/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "歴史 · Science · 443 pages"
+    }
+  }
+}

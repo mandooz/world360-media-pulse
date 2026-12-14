@@ -1,0 +1,114 @@
+{
+  "slug": "breaking-bad",
+  "type": "series",
+  "title": "Breaking Bad",
+  "year": 2008,
+  "runtimeLabel": "5 Seasons · 62 eps",
+  "posterUrl": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Breaking+Bad+official+trailer",
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "creators": [
+    "Vince Gilligan"
+  ],
+  "originCountry": "US",
+  "worthScore": 98,
+  "communityScore": 96,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 96,
+    "depth": 92,
+    "action": 72,
+    "heart": 70,
+    "familySafe": 25,
+    "rewatchability": 94
+  },
+  "dnaTraits": [
+    "moral-ambiguity",
+    "psychological-thriller",
+    "redemption-arc"
+  ],
+  "pacing": "balanced",
+  "tone": "dark",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "ES",
+    "FR",
+    "DE",
+    "BR",
+    "IN"
+  ],
+  "regionalRank": {
+    "US": 2,
+    "BR": 1,
+    "EG": 5,
+    "SA": 5
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    }
+  ],
+  "sourcePlatform": "TVMaze",
+  "sourceUrl": "https://www.tvmaze.com/shows/169/breaking-bad",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Breaking Bad",
+      "tagline": "The gold standard of character transformation—every choice tightens the moral vise.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Crime & Drama · 5 Seasons · 62 eps"
+    },
+    "ar": {
+      "title": "اختلال ضال (Breaking Bad)",
+      "tagline": "المعيار الذهبي لتطور الشخصيات الدرامي وتحول البطل خطوة بخطوة في طريق اللاعودة.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "Crime · دراما · 5 Seasons · 62 eps"
+    },
+    "es": {
+      "title": "Breaking Bad",
+      "tagline": "El estándar de oro sobre la transformación moral y sus consecuencias.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Crime · Drama · 5 Seasons · 62 eps"
+    },
+    "fr": {
+      "title": "Breaking Bad",
+      "tagline": "La référence absolue sur la dérive morale et la tension dramatique.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Crime · Drame · 5 Seasons · 62 eps"
+    },
+    "de": {
+      "title": "Breaking Bad",
+      "tagline": "Das Maß aller Dinge für Charakterentwicklung und unerbittliche Spannung.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Crime · Drama · 5 Seasons · 62 eps"
+    },
+    "pt": {
+      "title": "Breaking Bad",
+      "tagline": "A referência máxima de transformação de personagem na televisão.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Crime · Drama · 5 Seasons · 62 eps"
+    },
+    "hi": {
+      "title": "Breaking Bad",
+      "tagline": "चरित्र-रूपांतरण और नैतिक पतन की टीवी इतिहास की सर्वश्रेष्ठ गाथा।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "Crime · ड्रामा · 5 Seasons · 62 eps"
+    },
+    "ja": {
+      "title": "ブレイキング・バッド",
+      "tagline": "平凡な教師が変貌していく過程を極限の緊張感で描く海外ドラマの最高峰。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "Crime · ドラマ · 5 Seasons · 62 eps"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "book-kafka-on-the-shore",
+  "type": "book",
+  "title": "Kafka on the Shore",
+  "year": 2002,
+  "runtimeLabel": "467 pages",
+  "posterUrl": "https://covers.openlibrary.org/b/id/4982600-L.jpg",
+  "genres": [
+    "Magical Realism",
+    "Mystery",
+    "Literary"
+  ],
+  "creators": [
+    "Haruki Murakami"
+  ],
+  "originCountry": "JP",
+  "worthScore": 91,
+  "communityScore": 89,
+  "worthTier": "strong-pick",
+  "timeVerdict": "slow-reward",
+  "emotions": {
+    "suspense": 78,
+    "depth": 92,
+    "action": 24,
+    "heart": 85,
+    "familySafe": 50,
+    "rewatchability": 87
+  },
+  "dnaTraits": [
+    "mind-bending-mystery",
+    "cozy-healing",
+    "redemption-arc"
+  ],
+  "pacing": "slow-burn",
+  "tone": "bittersweet",
+  "regions": [
+    "JP",
+    "FR",
+    "DE",
+    "US",
+    "BR"
+  ],
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Open Library Official",
+      "type": "read",
+      "url": "https://openlibrary.org/works/OL2625431W"
+    }
+  ],
+  "sourcePlatform": "OpenLibrary",
+  "sourceUrl": "https://openlibrary.org/works/OL2625431W",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Kafka on the Shore",
+      "tagline": "Dreamlike Japanese odyssey weaving runaway youth, talking cats, and Oedipal riddles.",
+      "verdict": "Strong, tightly crafted pick well worth queuing this week.",
+      "spoilerFreeHook": "Magical Realism & Mystery · 467 pages"
+    },
+    "ar": {
+      "title": "Kafka on the Shore",
+      "tagline": "رحلة سريالية يابانية ساحرة لهاروكي موراكامي تمزج الواقعية السحرية بالبحث عن الهوية.",
+      "verdict": "اختيار قوي ومتماسك يستحق أن يكون في قائمتك هذا الأسبوع.",
+      "spoilerFreeHook": "Magical Realism · غموض · 467 pages"
+    },
+    "es": {
+      "title": "Kafka on the Shore",
+      "tagline": "libro de Magical Realism · Misterio por Haruki Murakami (2002) · Índice 91/100.",
+      "verdict": "Apuesta muy sólida que merece un lugar prioritario esta semana.",
+      "spoilerFreeHook": "Magical Realism · Misterio · 467 pages"
+    },
+    "fr": {
+      "title": "Kafka on the Shore",
+      "tagline": "livre (Magical Realism · Mystère) signé Haruki Murakami (2002) · Note 91/100.",
+      "verdict": "Un choix solide et maîtrisé qui mérite pleinement votre temps.",
+      "spoilerFreeHook": "Magical Realism · Mystère · 467 pages"
+    },
+    "de": {
+      "title": "Kafka on the Shore",
+      "tagline": "Buch (Magical Realism · Mystery) von Haruki Murakami (2002) · Zeit-Wert 91/100.",
+      "verdict": "Starke, rundum gelungene Empfehlung für diese Woche.",
+      "spoilerFreeHook": "Magical Realism · Mystery · 467 pages"
+    },
+    "pt": {
+      "title": "Kafka on the Shore",
+      "tagline": "livro de Magical Realism · Mistério por Haruki Murakami (2002) · Nota 91/100.",
+      "verdict": "Escolha forte e muito bem executada para maratonar nesta semana.",
+      "spoilerFreeHook": "Magical Realism · Mistério · 467 pages"
+    },
+    "hi": {
+      "title": "Kafka on the Shore",
+      "tagline": "Haruki Murakami की Magical Realism · रहस्य किताब (2002) — वर्थ स्कोर 91/100।",
+      "verdict": "मज़बूत और संतुलित पसंद — इस सप्ताह देखने या खेलने लायक।",
+      "spoilerFreeHook": "Magical Realism · रहस्य · 467 pages"
+    },
+    "ja": {
+      "title": "海辺のカフカ",
+      "tagline": "Haruki MurakamiによるMagical Realism · ミステリー書籍（2002年）· 満足度 91/100。",
+      "verdict": "完成度の高い良作 — 今週のウォッチリストに自信を持って推せる一作。",
+      "spoilerFreeHook": "Magical Realism · ミステリー · 467 pages"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "interstellar",
+  "type": "movie",
+  "title": "Interstellar",
+  "year": 2014,
+  "runtimeLabel": "2h 49m",
+  "posterUrl": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_.jpg",
+  "trailerSearchUrl": "https://www.youtube.com/results?search_query=Interstellar+official+trailer",
+  "genres": [
+    "Sci-Fi",
+    "Adventure",
+    "Drama"
+  ],
+  "creators": [
+    "Christopher Nolan"
+  ],
+  "originCountry": "US",
+  "worthScore": 95,
+  "communityScore": 91,
+  "worthTier": "must-experience",
+  "timeVerdict": "high-return",
+  "emotions": {
+    "suspense": 85,
+    "depth": 92,
+    "action": 70,
+    "heart": 96,
+    "familySafe": 82,
+    "rewatchability": 96
+  },
+  "dnaTraits": [
+    "cosmic-awe",
+    "found-family",
+    "epic-worldbuilding",
+    "mind-bending-mystery"
+  ],
+  "pacing": "balanced",
+  "tone": "bittersweet",
+  "regions": [
+    "US",
+    "EG",
+    "SA",
+    "IN",
+    "BR",
+    "FR",
+    "DE"
+  ],
+  "regionalRank": {
+    "IN": 2,
+    "EG": 4,
+    "SA": 4,
+    "BR": 3
+  },
+  "trendStatus": "acclaimed",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/"
+    },
+    {
+      "name": "Amazon Prime Video",
+      "type": "stream",
+      "url": "https://www.primevideo.com/"
+    }
+  ],
+  "sourcePlatform": "TMDB",
+  "sourceUrl": "https://www.themoviedb.org/search?query=Interstellar",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Interstellar",
+      "tagline": "Relativity physics fused with an aching parent-child bond across deep time.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Sci-Fi & Adventure · 2h 49m"
+    },
+    "ar": {
+      "title": "بين النجوم (Interstellar)",
+      "tagline": "فيزياء الثقوب السوداء والزمن تمتزج بعاطفة إنسانية عابرة للمجرات.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "خيال علمي · مغامرة · 2h 49m"
+    },
+    "es": {
+      "title": "Interstellar",
+      "tagline": "Física relativista unida a un vínculo familiar inolvidable a través del cosmos.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Ciencia Ficción · Aventura · 2h 49m"
+    },
+    "fr": {
+      "title": "Interstellar",
+      "tagline": "Astrophysique vertigineuse et amour filial par-delà les trous noirs.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Science-Fiction · Aventure · 2h 49m"
+    },
+    "de": {
+      "title": "Interstellar",
+      "tagline": "Kosmische Physik trifft auf eine zutiefst bewegende Vater-Tochter-Bindung.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Sci-Fi · Abenteuer · 2h 49m"
+    },
+    "pt": {
+      "title": "Interstellar",
+      "tagline": "Física espacial grandiosa combinada a um vínculo familiar emocionante.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ficção Científica · Aventura · 2h 49m"
+    },
+    "hi": {
+      "title": "Interstellar",
+      "tagline": "ब्लैक होल और समय के पार जाते पिता-पुत्री के भावुक रिश्ते की महागाथा।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "साइंस-फ़िक्शन · एडवेंचर · 2h 49m"
+    },
+    "ja": {
+      "title": "インターステラー",
+      "tagline": "相対性理論の宇宙規模と親子の絆が胸を打つ不朽のSF大作。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "SF · アドベンチャー · 2h 49m"
+    }
+  }
+}

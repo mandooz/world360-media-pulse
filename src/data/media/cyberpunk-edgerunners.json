@@ -1,0 +1,112 @@
+{
+  "slug": "cyberpunk-edgerunners",
+  "type": "anime",
+  "title": "Cyberpunk: Edgerunners",
+  "originalTitle": "サイバーパンク エッジランナーズ",
+  "year": 2022,
+  "runtimeLabel": "10 eps",
+  "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg",
+  "backdropUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/120377-c15oLS8CA31s.jpg",
+  "trailerYoutubeId": "ax5YUmkWf_Y",
+  "genres": [
+    "Action",
+    "Drama",
+    "Psychological",
+    "Sci-Fi"
+  ],
+  "creators": [
+    "Japanese Animation Studio"
+  ],
+  "originCountry": "JP",
+  "worthScore": 92,
+  "communityScore": 85,
+  "worthTier": "must-experience",
+  "timeVerdict": "binge-worthy",
+  "emotions": {
+    "suspense": 88,
+    "depth": 82,
+    "action": 96,
+    "heart": 90,
+    "familySafe": 15,
+    "rewatchability": 91
+  },
+  "dnaTraits": [
+    "cyberpunk-noir",
+    "dystopian-rebellion",
+    "found-family"
+  ],
+  "pacing": "relentless",
+  "tone": "dark",
+  "regions": [
+    "JP",
+    "US",
+    "BR",
+    "ES",
+    "FR"
+  ],
+  "regionalRank": {
+    "BR": 3,
+    "ES": 3
+  },
+  "trendStatus": "peak",
+  "providers": [
+    {
+      "name": "Netflix",
+      "type": "stream",
+      "url": "https://www.netflix.com/title/81054853"
+    }
+  ],
+  "sourcePlatform": "AniList",
+  "sourceUrl": "https://anilist.co/anime/120377",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
+  "translations": {
+    "en": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "Studio Trigger’s neon-soaked tragedy of love and ambition inside Night City’s ruthless chrome machine.",
+      "verdict": "Essential milestone — high emotional & craft return per hour invested.",
+      "spoilerFreeHook": "Action & Drama · 10 eps"
+    },
+    "ar": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "مأساة نيون سريعة الإيقاع في قلب مدينة التكنولوجيا القاسية حيث الأحلام لها ثمن.",
+      "verdict": "عمل استثنائي لا يُفوّت — عائد درامي وفني هائل مقارنة بوقتك.",
+      "spoilerFreeHook": "أكشن · دراما · 10 eps"
+    },
+    "es": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "anime de Acción · Drama por Japanese Animation Studio (2022) · Índice 92/100.",
+      "verdict": "Imprescindible — retorno narrativo y técnico sobresaliente por cada hora.",
+      "spoilerFreeHook": "Acción · Drama · 10 eps"
+    },
+    "fr": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "anime (Action · Drame) signé Japanese Animation Studio (2022) · Note 92/100.",
+      "verdict": "Incontournable — un retour émotionnel et artistique exceptionnel.",
+      "spoilerFreeHook": "Action · Drame · 10 eps"
+    },
+    "de": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "Anime (Action · Drama) von Japanese Animation Studio (2022) · Zeit-Wert 92/100.",
+      "verdict": "Pflichtprogramm — herausragende Erzählkunst pro investierter Stunde.",
+      "spoilerFreeHook": "Action · Drama · 10 eps"
+    },
+    "pt": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "anime de Ação · Drama por Japanese Animation Studio (2022) · Nota 92/100.",
+      "verdict": "Obrigatório — retorno emocional e artístico acima da média.",
+      "spoilerFreeHook": "Ação · Drama · 10 eps"
+    },
+    "hi": {
+      "title": "Cyberpunk: Edgerunners",
+      "tagline": "Japanese Animation Studio की एक्शन · ड्रामा एनीमे (2022) — वर्थ स्कोर 92/100।",
+      "verdict": "बेहद ख़ास — आपके समय का हर मिनट पूरी तरह वसूल करती रचना।",
+      "spoilerFreeHook": "एक्शन · ड्रामा · 10 eps"
+    },
+    "ja": {
+      "title": "サイバーパンク エッジランナーズ",
+      "tagline": "Japanese Animation Studioによるアクション · ドラマアニメ（2022年）· 満足度 92/100。",
+      "verdict": "必見の傑作 — 費やした時間に対して圧倒的な余韻と完成度を誇る。",
+      "spoilerFreeHook": "アクション · ドラマ · 10 eps"
+    }
+  }
+}

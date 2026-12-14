@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DnaMatcherWidget from '@/components/DnaMatcherWidget.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import { SUPPORTED_LANGS, localePath } from '@/config/i18n';
+import { SITE_CONFIG } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import type { LangCode } from '@/types/media';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGS.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: LangCode;
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang);
+const canonicalPath = localePath(lang, 'dna');
+const pageUrl = `${SITE_CONFIG.url}${canonicalPath}`;
+---
+
+<BaseLayout
+  title={t.dnaPreviewTitle}
+  description={t.dnaPreviewSub}
+  lang={lang}
+  canonicalPath={canonicalPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localePath(lang)}>{t.breadcrumbHome}</a> / <span>{t.navDna}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0;">{t.dnaPreviewTitle}</h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">{t.dnaPreviewSub}</p>
+  </section>
+
+  <DnaMatcherWidget lang={lang} compact={false} />
+
+  <ShareBar title={`${t.dnaPreviewTitle} — ${t.siteName}`} url={pageUrl} lang={lang} />
+</BaseLayout>
