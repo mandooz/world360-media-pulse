@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { getLocalizedCopy, getMediaBySlug, getSimilarItems } from '@/lib/encyclopedia';
+
+const { slug } = Astro.params;
+const { lang, origin, isSubdomain, db, envVars } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+
+const source = slug ? await getMediaBySlug(db, slug, envVars.TMDB_API_KEY) : null;
+if (!source) {
+  return Astro.redirect(localHref('/', lang, isSubdomain));
+}
+
+const sourceCopy = getLocalizedCopy(source, lang);
+const similar = await getSimilarItems(db, source, 12);
+const canonicalPath = `/similar-to/${source.slug}`;
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}${canonicalPath}`;
+const pageTitle = `${t.similarHeading} ${sourceCopy.displayTitle}`;
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: pageTitle,
+  numberOfItems: similar.length,
+  itemListElement: similar.map((m, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: getLocalizedCopy(m.item, lang).displayTitle,
+    url: `${canonicalBase}/media/${m.item.slug}`,
+  })),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={`${t.similarSub} — ${sourceCopy.displayTitle}`}
+  canonicalPath={canonicalPath}
+  ogImage={source.posterUrl}
+  jsonLd={itemListSchema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> /{' '}
+    <a href={localHref(`/media/${source.slug}`, lang, isSubdomain)}>{sourceCopy.displayTitle}</a> /{' '}
+    <span>{t.navDna}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="dna" size={24} />
+      <span>{pageTitle}</span>
+    </h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">{t.similarSub}</p>
+  </section>
+
+  <div class="media-grid">
+    {similar.map((m) => (
+      <div>
+        <div style="margin-bottom:0.4rem; font-size:0.78rem; font-weight:800; color:var(--accent);">
+          {m.matchPercent}% {t.dnaMatchPercent}
+        </div>
+        <MediaCard item={m.item} lang={lang} isSubdomain={isSubdomain} />
+      </div>
+    ))}
+  </div>
+
+  <ShareBar title={`${pageTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

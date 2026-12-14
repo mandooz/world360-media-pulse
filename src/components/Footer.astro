@@ -1,33 +1,36 @@
 ---
-import { localePath } from '@/config/i18n';
-import { SITE_CONFIG } from '@/config/site';
+import { EDITIONS, localHref } from '@/config/editions';
 import { getUi } from '@/i18n/translations';
 import type { LangCode } from '@/types/media';
 
 interface Props {
   lang: LangCode;
+  isSubdomain: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, isSubdomain } = Astro.props;
 const t = getUi(lang);
+const edition = EDITIONS[lang];
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <strong>{t.siteName}</strong> — <span>{t.footerTag}</span>
+      <strong>{edition.brandName}</strong> — <span>{t.footerTag}</span>
       <br />
-      <span>© {year} {SITE_CONFIG.name} · <a href={SITE_CONFIG.parentHubUrl} target="_blank" rel="noopener">World360 Hub</a></span>
+      <span>© {year} {edition.brandName} · {edition.host}</span>
     </div>
     <nav class="footer-links" aria-label="Footer Navigation">
-      <a href={localePath(lang, 'dna')}>{t.navDna}</a>
-      <a href={localePath(lang, 'trending')}>{t.navTrending}</a>
-      <a href={localePath(lang, 'about')}>{t.footerAbout}</a>
-      <a href={localePath(lang, 'editorial-policy')}>{t.footerEditorial}</a>
-      <a href={localePath(lang, 'privacy-policy')}>{t.footerPrivacy}</a>
-      <a href={localePath(lang, 'terms')}>{t.footerTerms}</a>
-      <a href={localePath(lang, 'contact')}>{t.footerContact}</a>
+      <a href={localHref('/dna', lang, isSubdomain)}>{t.navDna}</a>
+      <a href={localHref('/trending', lang, isSubdomain)}>{t.navTrending}</a>
+      <a href={localHref('/deals', lang, isSubdomain)}>{t.navDeals}</a>
+      <a href={localHref('/today', lang, isSubdomain)}>{t.navToday}</a>
+      <a href={localHref('/about', lang, isSubdomain)}>{t.footerAbout}</a>
+      <a href={localHref('/editorial-policy', lang, isSubdomain)}>{t.footerEditorial}</a>
+      <a href={localHref('/privacy-policy', lang, isSubdomain)}>{t.footerPrivacy}</a>
+      <a href={localHref('/terms', lang, isSubdomain)}>{t.footerTerms}</a>
+      <a href={localHref('/contact', lang, isSubdomain)}>{t.footerContact}</a>
     </nav>
   </div>
 </footer>

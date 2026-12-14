@@ -1,44 +1,47 @@
 ---
 import SvgIcon from '@/components/SvgIcon.astro';
-import { LANG_META, SUPPORTED_LANGS, localePath, stripLangPrefix } from '@/config/i18n';
+import { EDITIONS, SUPPORTED_LANGS, editionSwitchUrl, localHref } from '@/config/editions';
 import { getUi } from '@/i18n/translations';
 import type { LangCode } from '@/types/media';
 
 interface Props {
   lang: LangCode;
   currentPath: string;
+  origin: string;
+  isSubdomain: boolean;
 }
 
-const { lang, currentPath } = Astro.props;
+const { lang, currentPath, origin, isSubdomain } = Astro.props;
 const t = getUi(lang);
-const cleanRest = stripLangPrefix(currentPath).replace(/^\/+/, '');
-const langMeta = LANG_META[lang];
+const edition = EDITIONS[lang];
 
 const navLinks = [
-  { href: localePath(lang), label: t.navHome, icon: 'pulse' as const },
-  { href: localePath(lang, 'movies'), label: t.navMovies, icon: 'movie' as const },
-  { href: localePath(lang, 'series'), label: t.navSeries, icon: 'series' as const },
-  { href: localePath(lang, 'anime'), label: t.navAnime, icon: 'anime' as const },
-  { href: localePath(lang, 'games'), label: t.navGames, icon: 'game' as const },
-  { href: localePath(lang, 'books'), label: t.navBooks, icon: 'book' as const },
-  { href: localePath(lang, 'dna'), label: t.navDna, icon: 'dna' as const, highlight: true },
-  { href: localePath(lang, 'trending'), label: t.navTrending, icon: 'trend' as const },
+  { path: '/', label: t.navHome, icon: 'pulse' as const },
+  { path: '/movies', label: t.navMovies, icon: 'movie' as const },
+  { path: '/series', label: t.navSeries, icon: 'series' as const },
+  { path: '/anime', label: t.navAnime, icon: 'anime' as const },
+  { path: '/games', label: t.navGames, icon: 'game' as const },
+  { path: '/books', label: t.navBooks, icon: 'book' as const },
+  { path: '/deals', label: t.navDeals, icon: 'tag' as const },
+  { path: '/today', label: t.navToday, icon: 'calendar' as const },
+  { path: '/dna', label: t.navDna, icon: 'dna' as const, highlight: true },
+  { path: '/watchlist', label: t.navWatchlist, icon: 'bookmark' as const },
 ];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href={localePath(lang)} class="brand">
-      <img src="/images/logo.svg" alt={t.siteName} class="brand-logo" width="34" height="34" />
-      <span>{t.siteName}</span>
+    <a href={localHref('/', lang, isSubdomain)} class="brand">
+      <img src="/images/logo.svg" alt={edition.brandName} class="brand-logo" width="34" height="34" />
+      <span>{edition.brandName}</span>
     </a>
 
     <nav class="nav-links" id="main-nav" aria-label="Main Navigation">
       {navLinks.map((item) => {
-        const isActive = currentPath === item.href || (item.href !== localePath(lang) && currentPath.startsWith(item.href));
+        const isActive = item.path === '/' ? currentPath === '/' : currentPath.startsWith(item.path);
         return (
           <a
-            href={item.href}
+            href={localHref(item.path, lang, isSubdomain)}
             class={`nav-item ${isActive ? 'active' : ''} ${item.highlight ? 'nav-highlight' : ''}`}
           >
             <SvgIcon name={item.icon} size={14} />
@@ -64,12 +67,12 @@ const navLinks = [
           aria-label={t.languageLabel}
         >
           <SvgIcon name="globe" size={14} />
-          <span>{langMeta.shortCode}</span>
+          <span>{edition.shortCode}</span>
         </button>
         <div class="lang-menu" id="lang-menu" role="menu">
           {SUPPORTED_LANGS.map((code) => {
-            const meta = LANG_META[code];
-            const targetHref = cleanRest ? `/${code}/${cleanRest}` : `/${code}`;
+            const meta = EDITIONS[code];
+            const targetHref = editionSwitchUrl(code, currentPath, isSubdomain, origin);
             return (
               <a
                 href={targetHref}
@@ -78,7 +81,7 @@ const navLinks = [
                 hreflang={meta.hreflang}
               >
                 <span>{meta.nativeName}</span>
-                <span style="font-size:0.74rem; color:var(--text-muted);">{meta.shortCode}</span>
+                <span style="font-size:0.72rem; color:var(--text-muted);">{meta.shortCode}</span>
               </a>
             );
           })}

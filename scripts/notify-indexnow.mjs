@@ -1,69 +1,58 @@
 /**
- * IndexNow Ping Script
- * Submits homepage, category hubs, and newly updated media URLs across all 8 languages
- * to api.indexnow.org for instant Bing / Yandex / search engine indexing.
+ * IndexNow Multi-Subdomain Ping Script
+ * Submits hub, media, similar-to, and vs URLs independently for all 8 cultural subdomains
+ * to api.indexnow.org for rapid indexing across Bing, Yandex, and IndexNow partners.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const SITE_HOST = process.env.SITE_HOST || 'media.world360hub.com';
-const SITE_URL = `https://${SITE_HOST}`;
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || 'e8a4c9f1b2d740368a5c7e3f9b1d4027';
-const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
-const MEDIA_DIR = path.resolve(process.cwd(), 'src/data/media');
-const LANGS = ['en', 'ar', 'es', 'fr', 'de', 'pt', 'hi', 'ja'];
+const CORPUS_PATH = path.resolve(process.cwd(), 'src/data/corpus.min.json');
+const SUBDOMAINS = [
+  'en.media.world360hub.com',
+  'ar.media.world360hub.com',
+  'es.media.world360hub.com',
+  'fr.media.world360hub.com',
+  'de.media.world360hub.com',
+  'pt.media.world360hub.com',
+  'hi.media.world360hub.com',
+  'ja.media.world360hub.com',
+];
 
 async function main() {
-  const files = (await fs.readdir(MEDIA_DIR)).filter((f) => f.endsWith('.json'));
-  const items = [];
-  for (const f of files) {
-    const data = JSON.parse(await fs.readFile(path.join(MEDIA_DIR, f), 'utf8'));
-    items.push(data);
-  }
+  const items = JSON.parse(await fs.readFile(CORPUS_PATH, 'utf8'));
+  const top = items.slice(0, 40);
+  const isDry = process.argv.includes('--dry-run');
 
-  // Sort most recently updated first and take top 25 items x 8 languages + hubs (well under 10,000 limit)
-  items.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
-  const recent = items.slice(0, 25);
+  for (const host of SUBDOMAINS) {
+    const urlList = [
+      `https://${host}/`,
+      `https://${host}/movies`,
+      `https://${host}/series`,
+      `https://${host}/anime`,
+      `https://${host}/games`,
+      `https://${host}/books`,
+      `https://${host}/deals`,
+      `https://${host}/today`,
+      `https://${host}/dna`,
+      `https://${host}/trending`,
+      ...top.flatMap((it) => [`https://${host}/media/${it.slug}`, `https://${host}/similar-to/${it.slug}`]),
+    ];
 
-  const urlList = [SITE_URL];
-  for (const lang of LANGS) {
-    urlList.push(
-      `${SITE_URL}/${lang}`,
-      `${SITE_URL}/${lang}/movies`,
-      `${SITE_URL}/${lang}/series`,
-      `${SITE_URL}/${lang}/anime`,
-      `${SITE_URL}/${lang}/games`,
-      `${SITE_URL}/${lang}/books`,
-      `${SITE_URL}/${lang}/dna`,
-      `${SITE_URL}/${lang}/trending`
-    );
-    for (const item of recent) {
-      urlList.push(`${SITE_URL}/${lang}/media/${item.slug}`);
-    }
-  }
+    console.log(`Prepared ${urlList.length} IndexNow URLs for ${host}`);
+    if (isDry) continue;
 
-  const payload = {
-    host: SITE_HOST,
-    key: INDEXNOW_KEY,
-    keyLocation: KEY_LOCATION,
-    urlList,
-  };
-
-  console.log(`Prepared ${urlList.length} URLs for IndexNow (${SITE_HOST}).`);
-  if (process.argv.includes('--dry-run')) {
-    console.log('Dry-run mode enabled; skipping network POST.');
-    return;
-  }
-
-  const res = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload),
-  });
-  console.log(`IndexNow response: HTTP ${res.status} ${res.statusText}`);
-  if (!res.ok && res.status !== 202) {
-    const text = await res.text();
-    console.warn('IndexNow body:', text);
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host,
+        key: INDEXNOW_KEY,
+        keyLocation: `https://${host}/${INDEXNOW_KEY}.txt`,
+        urlList,
+      }),
+    });
+    console.log(`${host} -> HTTP ${res.status}`);
   }
 }
 

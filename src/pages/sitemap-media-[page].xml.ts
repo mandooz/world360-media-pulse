@@ -1,0 +1,32 @@
+import type { APIRoute } from 'astro';
+import { EDITIONS, getSubdomainHreflangs } from '@/config/editions';
+import { getSitemapMediaSlugs } from '@/lib/encyclopedia';
+
+export const GET: APIRoute = async (context) => {
+  const page = Math.max(1, Number(context.params.page || 1) || 1);
+  const { lang, db } = context.locals;
+  const base = `https://${EDITIONS[lang].host}`;
+  const rows = await getSitemapMediaSlugs(db, page, 1000);
+
+  const urls = rows
+    .map((r) => {
+      const p = `/media/${r.slug}`;
+      const alternates = getSubdomainHreflangs(p)
+        .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
+        .join('\n');
+      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${r.updatedAt}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.75</priority>\n${alternates}\n  </url>`;
+    })
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>`;
+
+  return new Response(xml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=1800',
+    },
+  });
+};

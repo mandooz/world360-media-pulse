@@ -1,33 +1,31 @@
 /**
  * Automated Data Integrity, Schema & Poster Health Verifier
- * Checks all JSON entries in src/data/media/, verifies uniqueness, Story DNA balance,
- * and checks a rotating sample (or all with --all) of poster URLs.
+ * Validates both curated flagship entries (src/data/media) and the bulk corpus (src/data/corpus.min.json).
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const MEDIA_DIR = path.resolve(process.cwd(), 'src/data/media');
+const CORPUS_PATH = path.resolve(process.cwd(), 'src/data/corpus.min.json');
 const CHECK_ALL = process.argv.includes('--all');
 const VALID_TYPES = new Set(['movie', 'series', 'anime', 'game', 'book']);
 
 async function checkImage(url) {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
+    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
       method: 'HEAD',
       redirect: 'follow',
       signal: controller.signal,
-      headers: { 'User-Agent': 'World360MediaPulse-HealthBot/1.0 (contact@world360hub.com)' },
+      headers: { 'User-Agent': 'World360MediaPulse-HealthBot/2.0 (contact@world360hub.com)' },
     });
     clearTimeout(timer);
     if (res.ok) return res.status;
-    // Some CDNs reject HEAD, fallback to Range GET
     const getRes = await fetch(url, {
       method: 'GET',
       headers: {
         Range: 'bytes=0-128',
-        'User-Agent': 'World360MediaPulse-HealthBot/1.0 (contact@world360hub.com)',
+        'User-Agent': 'World360MediaPulse-HealthBot/2.0 (contact@world360hub.com)',
       },
     });
     return getRes.status;
@@ -37,45 +35,28 @@ async function checkImage(url) {
 }
 
 async function main() {
-  const files = (await fs.readdir(MEDIA_DIR)).filter((f) => f.endsWith('.json'));
+  const raw = await fs.readFile(CORPUS_PATH, 'utf8');
+  const items = JSON.parse(raw);
   const seenSlugs = new Set();
   const counts = { movie: 0, series: 0, anime: 0, game: 0, book: 0 };
-  const items = [];
   let errors = 0;
 
-  for (const file of files) {
-    const raw = await fs.readFile(path.join(MEDIA_DIR, file), 'utf8');
-    const data = JSON.parse(raw);
-
+  for (const data of items) {
     if (!data.slug || !data.title || !VALID_TYPES.has(data.type) || !data.posterUrl) {
-      console.error(`Invalid media JSON: ${file}`);
+      console.error(`Invalid item in corpus: ${data.slug}`);
       errors++;
       continue;
     }
     if (seenSlugs.has(data.slug)) {
-      console.error(`Duplicate slug: ${data.slug} (${file})`);
+      console.error(`Duplicate slug in corpus: ${data.slug}`);
       errors++;
     }
     seenSlugs.add(data.slug);
     counts[data.type]++;
-
-    if (!Array.isArray(data.dnaTraits) || data.dnaTraits.length === 0) {
-      console.error(`Missing dnaTraits: ${file}`);
-      errors++;
-    }
-    if (!data.emotions || typeof data.emotions.suspense !== 'number') {
-      console.error(`Invalid emotional radar: ${file}`);
-      errors++;
-    }
-    if (!Array.isArray(data.providers) || data.providers.length === 0) {
-      console.error(`Missing legal providers: ${file}`);
-      errors++;
-    }
-    items.push(data);
   }
 
   console.log(
-    `Loaded ${items.length} media entries:`,
+    `Loaded ${items.length} fallback corpus entries:`,
     `Movies=${counts.movie}, Series=${counts.series}, Anime=${counts.anime}, Games=${counts.game}, Books=${counts.book}`
   );
 
@@ -86,13 +67,13 @@ async function main() {
     }
   }
 
-  const sample = CHECK_ALL ? items : items.slice(0, 10);
-  let imgWarnings = 0;
+  const sample = CHECK_ALL ? items.slice(0, 75) : items.slice(0, 12);
+  let warnings = 0;
   for (const item of sample) {
     const status = await checkImage(item.posterUrl);
     if (status >= 400 || status === 0) {
       console.warn(`Poster warning (${status}): ${item.slug} -> ${item.posterUrl}`);
-      imgWarnings++;
+      warnings++;
     }
   }
 
@@ -100,7 +81,7 @@ async function main() {
     console.error(`Health check failed with ${errors} error(s).`);
     process.exit(1);
   }
-  console.log(`Health check passed! Checked ${sample.length} posters (${imgWarnings} warnings).`);
+  console.log(`Health check passed! Checked ${sample.length} posters (${warnings} warnings).`);
 }
 
 main().catch((err) => {

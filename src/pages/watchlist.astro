@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { getMediaBySlug } from '@/lib/encyclopedia';
+import type { MediaItem } from '@/types/media';
+
+const { lang, isSubdomain, db, envVars } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+
+const url = new URL(Astro.request.url);
+const sharedParam = url.searchParams.get('list') || '';
+const sharedSlugs = sharedParam
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .slice(0, 24);
+
+const sharedItems: MediaItem[] = [];
+for (const slug of sharedSlugs) {
+  const item = await getMediaBySlug(db, slug, envVars.TMDB_API_KEY);
+  if (item) sharedItems.push(item);
+}
+---
+
+<BaseLayout
+  title={t.watchlistTitle}
+  description={t.watchlistSub}
+  canonicalPath="/watchlist"
+  noindex={sharedSlugs.length > 0}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.navWatchlist}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="bookmark" size={22} />
+      <span>{t.watchlistTitle} — {edition.brandName}</span>
+    </h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">{t.watchlistSub}</p>
+  </section>
+
+  {sharedItems.length > 0 ? (
+    <div class="media-grid">
+      {sharedItems.map((item) => (
+        <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+      ))}
+    </div>
+  ) : (
+    <div id="local-watchlist-root" data-lang={lang} data-subdomain={isSubdomain ? '1' : '0'} data-empty={t.watchlistEmpty}>
+      <div class="panel" id="watchlist-empty-box" style="color:var(--text-muted);">{t.watchlistEmpty}</div>
+      <div class="media-grid" id="watchlist-grid" style="display:none;" />
+    </div>
+  )}
+
+  <script>
+    const root = document.getElementById('local-watchlist-root');
+    const grid = document.getElementById('watchlist-grid');
+    const emptyBox = document.getElementById('watchlist-empty-box');
+
+    if (root && grid && emptyBox) {
+      const lang = root.dataset.lang || 'en';
+      const isSub = root.dataset.subdomain === '1';
+      let saved: Array<{ slug: string; title: string; type: string; year: number; posterUrl: string; worthScore: number }> = [];
+      try {
+        saved = JSON.parse(localStorage.getItem('w360_media_watchlist') || '[]');
+      } catch {
+        saved = [];
+      }
+
+      if (saved.length > 0) {
+        emptyBox.style.display = 'none';
+        grid.style.display = 'grid';
+        grid.innerHTML = saved
+          .map((item) => {
+            const href = isSub || lang === 'en' ? `/media/${item.slug}` : `/media/${item.slug}?lang=${lang}`;
+            return `
+              <article class="media-card">
+                <a href="${href}" class="poster-frame">
+                  <img class="poster-img" src="${item.posterUrl}" alt="${item.title}" data-fallback="/images/poster-fallback.svg" />
+                  <div class="poster-badges">
+                    <span class="type-pill">${item.type}</span>
+                    <span class="worth-badge tier-top">${item.worthScore}/100</span>
+                  </div>
+                </a>
+                <div class="media-body">
+                  <h3 class="media-title"><a href="${href}">${item.title}</a></h3>
+                  <div class="media-meta-line">${item.year}</div>
+                  <div class="card-foot">
+                    <button type="button" class="chip-btn" data-remove-watch="${item.slug}">Remove</button>
+                    <a href="${href}">Inspect</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        grid.querySelectorAll<HTMLButtonElement>('[data-remove-watch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slug = btn.dataset.removeWatch;
+            const next = saved.filter((s) => s.slug !== slug);
+            localStorage.setItem('w360_media_watchlist', JSON.stringify(next));
+            window.location.reload();
+          });
+        });
+      }
+    }
+  </script>
+</BaseLayout>

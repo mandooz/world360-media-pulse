@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { MEDIA_TYPES } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { getLocalizedCopy, queryMedia } from '@/lib/encyclopedia';
+import type { MediaType } from '@/types/media';
+
+interface Props {
+  mediaType: MediaType;
+}
+
+const { mediaType } = Astro.props;
+const { lang, origin, isSubdomain, db } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+const typeCfg = MEDIA_TYPES.find((m) => m.slug === mediaType)!;
+const typeTitle = typeCfg.labels[lang];
+const routePath = `/${typeCfg.routeSegment}`;
+
+const url = new URL(Astro.request.url);
+const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
+const familyOnly = url.searchParams.get('family') === '1';
+const sortParam = url.searchParams.get('sort');
+const sort: 'cultural' | 'worth' | 'year' =
+  sortParam === 'worth' || sortParam === 'year' ? sortParam : 'cultural';
+
+const pageSize = 24;
+const { items, total } = await queryMedia(db, {
+  lang,
+  type: mediaType,
+  familySafeOnly: familyOnly,
+  sort,
+  page,
+  pageSize,
+});
+
+const totalPages = Math.max(1, Math.ceil(total / pageSize));
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}${routePath}`;
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${typeTitle} — ${edition.brandName}`,
+  numberOfItems: total,
+  itemListElement: items.slice(0, 12).map((item, idx) => ({
+    '@type': 'ListItem',
+    position: (page - 1) * pageSize + idx + 1,
+    name: getLocalizedCopy(item, lang).displayTitle,
+    url: `${canonicalBase}/media/${item.slug}`,
+  })),
+};
+
+function pageLink(targetPage: number): string {
+  const params = new URLSearchParams();
+  if (!isSubdomain && lang !== 'en') params.set('lang', lang);
+  if (familyOnly) params.set('family', '1');
+  if (sort !== 'cultural') params.set('sort', sort);
+  if (targetPage > 1) params.set('page', String(targetPage));
+  const qs = params.toString();
+  return qs ? `${routePath}?${qs}` : routePath;
+}
+---
+
+<BaseLayout
+  title={`${typeTitle} — ${t.worthTitle}`}
+  description={`${typeTitle} · ${edition.culturalFocusLabel}`}
+  canonicalPath={routePath}
+  jsonLd={itemListSchema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{typeTitle}</span>
+  </nav>
+
+  <section class="panel">
+    <div class="section-head" style="margin-bottom:0.85rem;">
+      <div>
+        <h1 style="margin:0;">{typeTitle}</h1>
+        <p class="section-sub">{edition.culturalFocusLabel}</p>
+      </div>
+      <span class="worth-badge tier-top">{total}</span>
+    </div>
+
+    <form method="get" action={routePath} class="chip-row" style="align-items:center;">
+      {!isSubdomain && lang !== 'en' && <input type="hidden" name="lang" value={lang} />}
+      <label class="chip-btn" style="display:inline-flex; align-items:center; gap:0.4rem;">
+        <input type="checkbox" name="family" value="1" checked={familyOnly} onchange="this.form.submit()" />
+        <SvgIcon name="users" size={14} />
+        <span>{t.familyFilterLabel}</span>
+      </label>
+
+      <select name="sort" class="select-input" onchange="this.form.submit()" aria-label="Sort">
+        <option value="cultural" selected={sort === 'cultural'}>{t.sortCultural}</option>
+        <option value="worth" selected={sort === 'worth'}>{t.sortWorth}</option>
+        <option value="year" selected={sort === 'year'}>{t.sortYear}</option>
+      </select>
+    </form>
+  </section>
+
+  {items.length > 0 ? (
+    <div class="media-grid">
+      {items.map((item) => (
+        <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+      ))}
+    </div>
+  ) : (
+    <div class="panel">{t.noItemsFound}</div>
+  )}
+
+  {totalPages > 1 && (
+    <nav style="display:flex; justify-content:center; align-items:center; gap:0.75rem; margin:2rem 0;" aria-label="Pagination">
+      {page > 1 && (
+        <a href={pageLink(page - 1)} class="btn btn-outline">{t.prevPage}</a>
+      )}
+      <span style="color:var(--text-muted); font-size:0.88rem; font-weight:700;">
+        {t.pageLabel} {page} / {totalPages}
+      </span>
+      {page < totalPages && (
+        <a href={pageLink(page + 1)} class="btn btn-outline">{t.nextPage}</a>
+      )}
+    </nav>
+  )}
+
+  <ShareBar title={`${typeTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

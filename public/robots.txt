@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /stats
-
-Sitemap: https://media.world360hub.com/sitemap-index.xml

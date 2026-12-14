@@ -1,16 +1,20 @@
-name: Daily World360 Media Pulse Update
+name: World360 Media Pulse CI & Manual Harvest
 
 on:
-  schedule:
-    # Runs automatically every day at 05:00 UTC
-    - cron: '0 5 * * *'
   workflow_dispatch:
+    inputs:
+      refresh_fallback_corpus:
+        description: 'Refresh fallback corpus & D1 seed.sql from public APIs'
+        required: false
+        default: 'false'
+  push:
+    branches: [main]
 
 permissions:
   contents: write
 
 jobs:
-  update-and-publish:
+  verify-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,32 +29,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch trending legal media (TMDB, Jikan/AniList, FreeToGame, CheapShark, Open Library)
+      - name: Optional manual bulk harvest
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.refresh_fallback_corpus == 'true' }}
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: 'gemini-2.5-flash'
-          MAX_NEW_PER_RUN: '12'
-        run: npm run fetch-media
+        run: npm run harvest
 
-      - name: Verify data schema and poster health
+      - name: Verify corpus health and poster links
         run: npm run verify-health
 
-      - name: Verify Astro typecheck and static build
+      - name: Verify Astro TypeScript check and Cloudflare SSR build
         run: npm run build
-
-      - name: Commit and push updated media catalog
-        run: |
-          git config user.name "World360 Media Bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add src/data/media/
-          if git diff --staged --quiet; then
-            echo "No new media changes to commit."
-          else
-            git commit -m "chore: daily cross-media pulse & store deals update"
-            git push
-          fi
-
-      - name: Ping IndexNow for rapid indexing
-        if: success()
-        run: npm run notify-indexnow

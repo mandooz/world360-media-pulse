@@ -1,25 +1,29 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SUPPORTED_LANGS, LANG_META, localePath } from '@/config/i18n';
+import { EDITIONS, SUPPORTED_LANGS, editionSwitchUrl, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+
+const { lang, origin, isSubdomain } = Astro.locals;
+const t = getUi(lang);
 ---
 
 <BaseLayout
-  title="Page Not Found"
-  description="The requested page could not be found on World360 Media Pulse."
-  lang="en"
+  title="404 — Page Not Found"
+  description="The requested page could not be found."
   canonicalPath="/404"
   noindex={true}
   includeHreflang={false}
 >
-  <section class="panel" style="max-width:600px; margin:3rem auto; text-align:center;">
-    <h1 style="margin-top:0;">404 — Pulse Not Found</h1>
-    <p style="color:var(--text-muted);">
-      Choose your preferred language edition below to continue exploring Movies, Series, Anime, Games &amp; Books:
-    </p>
-    <div class="chip-row" style="justify-content:center; margin-top:1.25rem;">
+  <section class="panel" style="max-width:620px; margin:3rem auto; text-align:center;">
+    <h1 style="margin-top:0;">404</h1>
+    <p style="color:var(--text-muted);">{t.noItemsFound}</p>
+    <div style="margin:1.25rem 0;">
+      <a href={localHref('/', lang, isSubdomain)} class="btn btn-primary">{t.breadcrumbHome}</a>
+    </div>
+    <div class="chip-row" style="justify-content:center;">
       {SUPPORTED_LANGS.map((code) => (
-        <a href={localePath(code)} class="btn btn-outline">
-          {LANG_META[code].nativeName}
+        <a href={editionSwitchUrl(code, '/', isSubdomain, origin)} class="chip-btn">
+          {EDITIONS[code].nativeName}
         </a>
       ))}
     </div>

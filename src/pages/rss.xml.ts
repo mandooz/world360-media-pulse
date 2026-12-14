@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
-import { SITE_CONFIG } from '@/config/site';
-import { getAllMedia, getLocalizedCopy } from '@/lib/media';
+import { EDITIONS } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { getLocalizedCopy, queryMedia } from '@/lib/encyclopedia';
 
 function escXml(str: string): string {
   return str
@@ -10,15 +11,20 @@ function escXml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-export const GET: APIRoute = () => {
-  const items = getAllMedia().slice(0, 35);
+export const GET: APIRoute = async (context) => {
+  const { lang, db } = context.locals;
+  const edition = EDITIONS[lang];
+  const t = getUi(lang);
+  const base = `https://${edition.host}`;
+
+  const { items } = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 40 });
   const rssItems = items
     .map((item) => {
-      const copy = getLocalizedCopy(item, 'en');
-      const link = `${SITE_CONFIG.url}/en/media/${item.slug}`;
+      const copy = getLocalizedCopy(item, lang);
+      const link = `${base}/media/${item.slug}`;
       return `
     <item>
-      <title>${escXml(`${copy.displayTitle} (${item.year}) — Worth Score ${item.worthScore}/100`)}</title>
+      <title>${escXml(`${copy.displayTitle} (${item.year}) — ${item.worthScore}/100`)}</title>
       <link>${link}</link>
       <guid>${link}</guid>
       <pubDate>${new Date(item.updatedAt).toUTCString()}</pubDate>
@@ -31,16 +37,19 @@ export const GET: APIRoute = () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escXml(SITE_CONFIG.name)}</title>
-    <link>${SITE_CONFIG.url}/en</link>
-    <description>${escXml('Cross-Media Story DNA, Spoiler-Free Emotional Radar & Legal Global Trends')}</description>
-    <language>en-us</language>
-    <atom:link href="${SITE_CONFIG.url}/rss.xml" rel="self" type="application/rss+xml" />
+    <title>${escXml(edition.brandName)}</title>
+    <link>${base}/</link>
+    <description>${escXml(t.tagline)}</description>
+    <language>${edition.hreflang}</language>
+    <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml" />
     ${rssItems}
   </channel>
 </rss>`;
 
   return new Response(xml, {
-    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=1800',
+    },
   });
 };

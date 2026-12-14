@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { computePairDnaScore, getLocalizedCopy, getMediaBySlug } from '@/lib/encyclopedia';
+
+const { pair } = Astro.params;
+const { lang, origin, isSubdomain, db, envVars } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+
+const parts = (pair || '').split('-vs-');
+if (parts.length !== 2) {
+  return Astro.redirect(localHref('/', lang, isSubdomain));
+}
+
+const [itemA, itemB] = await Promise.all([
+  getMediaBySlug(db, parts[0], envVars.TMDB_API_KEY),
+  getMediaBySlug(db, parts[1], envVars.TMDB_API_KEY),
+]);
+
+if (!itemA || !itemB) {
+  return Astro.redirect(localHref('/', lang, isSubdomain));
+}
+
+const copyA = getLocalizedCopy(itemA, lang);
+const copyB = getLocalizedCopy(itemB, lang);
+const dna = computePairDnaScore(itemA, itemB);
+const winner = itemA.worthScore >= itemB.worthScore ? copyA.displayTitle : copyB.displayTitle;
+
+const canonicalPath = `/vs/${itemA.slug}-vs-${itemB.slug}`;
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}${canonicalPath}`;
+const pageTitle = `${copyA.displayTitle} vs ${copyB.displayTitle}`;
+
+const rows = [
+  { label: t.worthScoreLabel, a: `${itemA.worthScore}/100`, b: `${itemB.worthScore}/100` },
+  { label: t.communityScoreLabel, a: `${itemA.communityScore}/100`, b: `${itemB.communityScore}/100` },
+  { label: t.timeCommitmentLabel, a: itemA.runtimeLabel, b: itemB.runtimeLabel },
+  { label: t.familyAgeLabel, a: `${itemA.ageRating || 'PG-13'} (${itemA.emotions.familySafe}/100)`, b: `${itemB.ageRating || 'PG-13'} (${itemB.emotions.familySafe}/100)` },
+  { label: t.emoSuspense, a: `${itemA.emotions.suspense}/100`, b: `${itemB.emotions.suspense}/100` },
+  { label: t.emoDepth, a: `${itemA.emotions.depth}/100`, b: `${itemB.emotions.depth}/100` },
+  { label: t.emoAction, a: `${itemA.emotions.action}/100`, b: `${itemB.emotions.action}/100` },
+  { label: t.emoHeart, a: `${itemA.emotions.heart}/100`, b: `${itemB.emotions.heart}/100` },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: pageTitle,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${t.vsWinner}: ${winner}. ${dna.matchPercent}% ${t.dnaMatchPercent}.`,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${pageTitle} — ${t.vsHeading}`}
+  description={`${pageTitle}: ${t.worthScoreLabel}, ${t.emoTitle}, ${t.familyTitle}`}
+  canonicalPath={canonicalPath}
+  ogImage={itemA.posterUrl}
+  jsonLd={faqSchema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{pageTitle}</span>
+  </nav>
+
+  <section class="panel">
+    <div class="section-head" style="margin-bottom:0.85rem;">
+      <div>
+        <h1 style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+          <SvgIcon name="scale" size={24} />
+          <span>{pageTitle}</span>
+        </h1>
+        <p class="section-sub">{t.vsWinner}: <strong>{winner}</strong></p>
+      </div>
+      <span class="worth-badge tier-top">{dna.matchPercent}% {t.dnaMatchPercent}</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+      <a href={localHref(`/media/${itemA.slug}`, lang, isSubdomain)} class="dna-card">
+        <img src={itemA.posterUrl} alt={copyA.displayTitle} class="dna-thumb" data-fallback="/images/poster-fallback.svg" />
+        <div>
+          <div style="font-weight:800;">{copyA.displayTitle}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">{itemA.year} · {itemA.worthScore}/100</div>
+        </div>
+      </a>
+
+      <a href={localHref(`/media/${itemB.slug}`, lang, isSubdomain)} class="dna-card">
+        <img src={itemB.posterUrl} alt={copyB.displayTitle} class="dna-thumb" data-fallback="/images/poster-fallback.svg" />
+        <div>
+          <div style="font-weight:800;">{copyB.displayTitle}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">{itemB.year} · {itemB.worthScore}/100</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>{t.vsHeading}</h2>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>{copyA.displayTitle}</th>
+            <th>{copyB.displayTitle}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><strong>{r.label}</strong></td>
+              <td>{r.a}</td>
+              <td>{r.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <ShareBar title={`${pageTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

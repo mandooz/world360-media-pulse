@@ -4,7 +4,6 @@ export const SITE_CONFIG = {
   name: 'World360 Media Pulse',
   shortName: 'Media Pulse',
   url: import.meta.env.SITE || 'https://media.world360hub.com',
-  parentHubUrl: 'https://world360hub.com',
   email: 'contact@world360hub.com',
   githubRepo: 'mandooz/world360-media-pulse',
   indexNowKey: 'e8a4c9f1b2d740368a5c7e3f9b1d4027',

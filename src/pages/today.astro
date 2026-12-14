@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { getTodayPulse } from '@/lib/encyclopedia';
+
+const { lang, origin, isSubdomain, db } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+const items = await getTodayPulse(db, lang);
+
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}/today`;
+---
+
+<BaseLayout
+  title={t.todayTitle}
+  description={t.todaySub}
+  canonicalPath="/today"
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.navToday}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="calendar" size={22} />
+      <span>{t.todayTitle}</span>
+    </h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">{t.todaySub}</p>
+  </section>
+
+  <div class="media-grid">
+    {items.map((item) => (
+      <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+    ))}
+  </div>
+
+  <ShareBar title={`${t.todayTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

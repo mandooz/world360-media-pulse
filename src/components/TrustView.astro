@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+
+interface Props {
+  trustSlug: 'about' | 'editorial-policy' | 'privacy-policy' | 'terms' | 'contact';
+}
+
+const { trustSlug } = Astro.props;
+const { lang, isSubdomain } = Astro.locals;
+const t = getUi(lang);
+
+const map = {
+  about: { title: t.trustAboutTitle, body: t.trustAboutBody },
+  'editorial-policy': { title: t.trustEditorialTitle, body: t.trustEditorialBody },
+  'privacy-policy': { title: t.trustPrivacyTitle, body: t.trustPrivacyBody },
+  terms: { title: t.trustTermsTitle, body: t.trustTermsBody },
+  contact: { title: t.trustContactTitle, body: t.trustContactBody },
+};
+
+const page = map[trustSlug];
+const canonicalPath = `/${trustSlug}`;
+---
+
+<BaseLayout title={page.title} description={page.body} canonicalPath={canonicalPath}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{page.title}</span>
+  </nav>
+
+  <article class="panel" style="max-width:820px;">
+    <h1 style="margin-top:0;">{page.title}</h1>
+    <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.75;">{page.body}</p>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-top:1.5rem;">{t.legalNotice}</p>
+  </article>
+</BaseLayout>

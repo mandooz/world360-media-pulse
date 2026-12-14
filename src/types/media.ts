@@ -61,12 +61,15 @@ export interface MediaItem {
   communityScore: number;
   worthTier: 'must-experience' | 'strong-pick' | 'niche-gem' | 'mood-pick';
   timeVerdict: 'high-return' | 'binge-worthy' | 'slow-reward' | 'quick-hit';
+  ageRating?: string;
+  familyAdvisory?: string;
   emotions: EmotionalProfile;
   dnaTraits: DnaTrait[];
   pacing: 'slow-burn' | 'balanced' | 'relentless';
   tone: 'dark' | 'bittersweet' | 'uplifting' | 'satirical' | 'epic';
   regions: RegionCode[];
   regionalRank?: Partial<Record<RegionCode, number>>;
+  cultureTags?: LangCode[];
   trendStatus: 'rising' | 'peak' | 'acclaimed' | 'deal';
   dealInfo?: {
     salePrice: string;
@@ -76,6 +79,7 @@ export interface MediaItem {
   };
   providers: WatchProvider[];
   sourcePlatform: 'TMDB' | 'Jikan' | 'AniList' | 'FreeToGame' | 'CheapShark' | 'OpenLibrary' | 'TVMaze' | 'Editorial';
+  sourceId?: string;
   sourceUrl: string;
   updatedAt: string;
   translations?: Partial<Record<LangCode, LocalizedCopy>>;

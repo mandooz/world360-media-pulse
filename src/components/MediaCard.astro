@@ -1,33 +1,37 @@
 ---
-import { localePath } from '@/config/i18n';
+import { localHref } from '@/config/editions';
 import { DNA_TRAIT_LABELS, MEDIA_TYPES } from '@/config/site';
 import { getUi } from '@/i18n/translations';
-import { getLocalizedCopy } from '@/lib/media';
+import { getLocalizedCopy, prioritizeProvidersForEdition } from '@/lib/encyclopedia';
 import type { LangCode, MediaItem } from '@/types/media';
 
 interface Props {
   item: MediaItem;
   lang: LangCode;
+  isSubdomain: boolean;
 }
 
-const { item, lang } = Astro.props;
+const { item, lang, isSubdomain } = Astro.props;
 const t = getUi(lang);
 const copy = getLocalizedCopy(item, lang);
 const typeCfg = MEDIA_TYPES.find((m) => m.slug === item.type);
 const typeLabel = typeCfg?.labels[lang] || item.type;
 const isLandscape = item.type === 'game';
-const detailUrl = localePath(lang, `media/${item.slug}`);
-const worthClass = item.worthScore >= 92 ? 'tier-top' : 'tier-good';
+const detailUrl = localHref(`/media/${item.slug}`, lang, isSubdomain);
+const worthClass = item.worthScore >= 90 ? 'tier-top' : 'tier-good';
+const orderedProviders = prioritizeProvidersForEdition(item, lang);
+const isFamilySafe = (item.emotions?.familySafe ?? 0) >= 80;
 ---
 
 <article
   class="media-card"
   data-media-card
+  data-slug={item.slug}
   data-type={item.type}
   data-worth={item.worthScore}
   data-year={item.year}
   data-regions={item.regions.join(',')}
-  data-trend={item.trendStatus}
+  data-family={isFamilySafe ? '1' : '0'}
 >
   <a
     href={detailUrl}
@@ -50,6 +54,9 @@ const worthClass = item.worthScore >= 92 ? 'tier-top' : 'tier-good';
     {item.dealInfo && item.dealInfo.savingsPct > 0 && (
       <span class="deal-ribbon">-{item.dealInfo.savingsPct}% · {item.dealInfo.salePrice}</span>
     )}
+    {isFamilySafe && !item.dealInfo?.savingsPct && (
+      <span class="deal-ribbon" style="background:#047857;">{item.ageRating || 'Family'}</span>
+    )}
   </a>
 
   <div class="media-body">
@@ -68,7 +75,7 @@ const worthClass = item.worthScore >= 92 ? 'tier-top' : 'tier-good';
     </div>
 
     <div class="card-foot">
-      <span style="color:var(--text-muted); font-size:0.75rem;">{item.providers[0]?.name || item.sourcePlatform}</span>
+      <span style="color:var(--text-muted); font-size:0.75rem;">{orderedProviders[0]?.name || item.sourcePlatform}</span>
       <a href={detailUrl}>{t.exploreBtn}</a>
     </div>
   </div>

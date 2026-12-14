@@ -1,18 +1,38 @@
-# World360 Media Pulse
+# World360 Media Pulse (v2 — 8-Subdomain Live Cultural Media Encyclopedia)
 
-100% Legal, Automated Cross-Media Discovery, Story DNA & Regional Trend Platform across **Movies, Series, Anime, Video Games & Books** in **8 Global Languages** (`en`, `ar`, `es`, `fr`, `de`, `pt`, `hi`, `ja`).
+100% Legal, 24/7 Automated Cross-Media Encyclopedia across **Movies, Series, Anime, Video Games & Books** running on **Astro 5 SSR + Cloudflare Pages + Cloudflare D1 + Hourly Cron Worker**.
 
-## Competitive Features
-- **Cross-Media Story DNA Matcher:** Pick any title or narrative traits and match the top Movie + Series + Anime + Game + Book sharing its emotional soul.
-- **Regional Trend Radar:** Real-time coverage for `US`, `EG`, `SA`, `ES`, `FR`, `DE`, `BR`, `IN`, `JP`.
-- **Worth Your Time? + Spoiler-Free Emotional Radar:** Hexagonal 6-axis mood profile (`Suspense`, `Intellectual Depth`, `Action`, `Heart`, `Family-Safe`, `Rewatchability`) with zero plot spoilers.
-- **100% Legal Official Sources:** TMDB API (with seed catalog for global & Arabic cinema), Jikan/AniList API, FreeToGame API, CheapShark API, Open Library API, and TVMaze.
+## 8 Independent Cultural Subdomains
+Each subdomain runs as a distinct cultural media portal from a single codebase (`src/config/editions.ts` + `src/middleware.ts`):
+- `en.media.world360hub.com` (US/UK/Global)
+- `ar.media.world360hub.com` (Egypt, Saudi & Gulf — RTL, Shahid/Watch IT/OSN+ priority)
+- `es.media.world360hub.com` (Spain & LatAm)
+- `fr.media.world360hub.com` (France & Francophonie)
+- `de.media.world360hub.com` (Germany, Austria & Switzerland)
+- `pt.media.world360hub.com` (Brazil & Portugal)
+- `hi.media.world360hub.com` (India — JioCinema, Hotstar, ZEE5 priority)
+- `ja.media.world360hub.com` (Japan — U-NEXT, Crunchyroll priority)
 
-## Multi-Language & Future Subdomain Support
-- Path routes: `/en/`, `/ar/`, `/es/`, `/fr/`, `/de/`, `/pt/`, `/hi/`, `/ja/` with complete `hreflang` tags.
-- Subdomain-ready via `functions/_middleware.ts`: attach `ar.media.world360hub.com`, `ja.media.world360hub.com`, etc. as custom domains on the same Cloudflare Pages project with zero code changes.
+## Key Features & SEO Engine
+- **Cross-Media Story DNA Matcher + Viral PNG Taste Card (`/dna`):** Matches Movie + Series + Anime + Game + Book by narrative motifs and 6-axis Emotional Radar.
+- **Family-Safe Watch Guide:** Age guidance & spoiler-free family safety meter on every title + `?family=1` filter.
+- **Programmatic SEO:** Dynamic sharded `/sitemap.xml` per subdomain, `/similar-to/[slug]`, and `/vs/[slugA]-vs-[slugB]` head-to-head pages with `Schema.org` JSON-LD & cross-subdomain `hreflang`.
+- **Hourly 24/7 Worker (`workers/hourly-harvester`):** Paginates TMDB, AniList/Jikan, CheapShark, FreeToGame, TVMaze, and Open Library into Cloudflare D1 every hour without burning Cloudflare Pages builds, then pings IndexNow.
 
-## Setup & Daily Automation
-1. Add optional `TMDB_API_KEY` (free from themoviedb.org) and `GEMINI_API_KEY` in **GitHub Repo → Settings → Secrets and variables → Actions**.
-2. Connect `mandooz/world360-media-pulse` to **Cloudflare Pages** (`npm run build`, output `dist`) and attach custom domain `media.world360hub.com`.
-3. Daily GitHub Actions updates content (`npm run fetch-media`), validates health (`npm run verify-health`), builds (`npm run build`), and pings IndexNow (`npm run notify-indexnow`).
+## Deployment Commands (Cloudflare D1 + Pages + Hourly Worker)
+```bash
+# 1. Authenticate Wrangler once
+npx wrangler login
+
+# 2. Create D1 database and apply schema + full seed (1,900+ items)
+npx wrangler d1 create world360-media-db
+# Paste returned database_id into wrangler.toml and workers/hourly-harvester/wrangler.toml
+npx wrangler d1 execute world360-media-db --remote --file=db/schema.sql
+npx wrangler d1 execute world360-media-db --remote --file=db/seed.sql
+
+# 3. Deploy the 24/7 Hourly Cron Harvester Worker
+cd workers/hourly-harvester
+npx wrangler secret put TMDB_API_KEY
+npx wrangler deploy
+```
+Then connect `mandooz/world360-media-pulse` in **Cloudflare Pages** (`npm run build`, output `dist`), bind `DB` (`world360-media-db`), and attach the 8 subdomains under **Custom domains**.

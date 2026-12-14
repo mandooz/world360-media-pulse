@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { REGIONS } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { queryMedia } from '@/lib/encyclopedia';
+import type { RegionCode } from '@/types/media';
+
+const { lang, origin, isSubdomain, db } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+
+const url = new URL(Astro.request.url);
+const requested = url.searchParams.get('region')?.toUpperCase() as RegionCode | undefined;
+const activeRegion: RegionCode = REGIONS.some((r) => r.code === requested) ? requested! : edition.defaultRegion;
+
+const { items, total } = await queryMedia(db, {
+  lang,
+  region: activeRegion,
+  sort: 'cultural',
+  page: 1,
+  pageSize: 36,
+});
+
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}/trending`;
+---
+
+<BaseLayout
+  title={t.radarTitle}
+  description={t.radarSub}
+  canonicalPath="/trending"
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.navTrending}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="trend" size={24} />
+      <span>{t.radarTitle} ({activeRegion})</span>
+    </h1>
+    <p style="color:var(--text-muted);">{t.radarSub}</p>
+
+    <div class="chip-row">
+      {REGIONS.map((reg) => (
+        <a
+          href={localHref(`/trending?region=${reg.code}`, lang, isSubdomain)}
+          class={`chip-btn ${reg.code === activeRegion ? 'active' : ''}`}
+        >
+          {reg.code} · {reg.names[lang]}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">
+    {total} titles indexed for {activeRegion}
+  </p>
+
+  <div class="media-grid">
+    {items.map((item) => (
+      <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+    ))}
+  </div>
+
+  <ShareBar title={`${t.radarTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

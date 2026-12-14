@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { searchEncyclopedia } from '@/lib/encyclopedia';
+
+const { lang, isSubdomain, db, envVars } = Astro.locals;
+const t = getUi(lang);
+
+const url = new URL(Astro.request.url);
+const query = (url.searchParams.get('q') || '').trim();
+const results = await searchEncyclopedia(db, query, lang, 36, true, envVars.TMDB_API_KEY);
+---
+
+<BaseLayout
+  title={query ? `${t.searchLabel}: ${query}` : t.searchLabel}
+  description={t.searchLiveHint}
+  canonicalPath="/search"
+  noindex={Boolean(query)}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.searchLabel}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="search" size={22} />
+      <span>{t.searchLiveHint}</span>
+    </h1>
+    <form method="get" action="/search" style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      {!isSubdomain && lang !== 'en' && <input type="hidden" name="lang" value={lang} />}
+      <input
+        type="search"
+        name="q"
+        value={query}
+        class="search-input"
+        style="flex:1; min-width:220px;"
+        placeholder={t.searchPlaceholder}
+      />
+      <button type="submit" class="btn btn-primary">{t.searchLabel}</button>
+    </form>
+  </section>
+
+  {results.length > 0 ? (
+    <div class="media-grid">
+      {results.map((item) => (
+        <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+      ))}
+    </div>
+  ) : (
+    <div class="panel" style="color:var(--text-muted);">{t.searchEmpty}</div>
+  )}
+</BaseLayout>

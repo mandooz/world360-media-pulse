@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DnaMatcherWidget from '@/components/DnaMatcherWidget.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { MEDIA_TYPES } from '@/config/site';
+import { getUi } from '@/i18n/translations';
+import { getDnaSelectorOptions, getLocalizedCopy } from '@/lib/encyclopedia';
+
+const { lang, origin, isSubdomain, db } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+const options = await getDnaSelectorOptions(db, lang);
+
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}/dna`;
+---
+
+<BaseLayout
+  title={t.dnaPreviewTitle}
+  description={t.dnaPreviewSub}
+  canonicalPath="/dna"
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.navDna}</span>
+  </nav>
+
+  <section class="panel">
+    <h1 style="margin-top:0; display:flex; align-items:center; gap:0.5rem;">
+      <SvgIcon name="dna" size={24} />
+      <span>{t.dnaPreviewTitle}</span>
+    </h1>
+    <p style="color:var(--text-muted); margin-bottom:0;">{t.dnaPreviewSub}</p>
+  </section>
+
+  <DnaMatcherWidget lang={lang} isSubdomain={isSubdomain} compact={false} />
+
+  <!-- Viral Story DNA Taste Card Generator -->
+  <section class="panel" id="taste-card-studio" data-brand={edition.brandName} data-host={edition.host} data-lang={lang}>
+    <div class="section-head" style="margin-bottom:0.85rem;">
+      <div>
+        <h2 style="margin:0;">{t.tasteCardTitle}</h2>
+        <p class="section-sub">{t.tasteCardSub}</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-bottom:1rem;">
+      {[0, 1, 2].map((slotIdx) => (
+        <select class="select-input taste-pick" data-slot={slotIdx} aria-label={`Favorite ${slotIdx + 1}`}>
+          {options.slice(0, 50).map((item, idx) => {
+            const copy = getLocalizedCopy(item, lang);
+            const mt = MEDIA_TYPES.find((m) => m.slug === item.type)?.labels[lang] || item.type;
+            return (
+              <option value={item.slug} selected={idx === slotIdx}>
+                [{mt}] {copy.displayTitle}
+              </option>
+            );
+          })}
+        </select>
+      ))}
+    </div>
+
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+      <button type="button" id="gen-taste-btn" class="btn btn-primary">{t.tasteCardBtn}</button>
+      <a id="download-taste-btn" class="btn btn-outline" download="world360-story-dna-card.png" style="display:none;">
+        {t.tasteCardDownload}
+      </a>
+    </div>
+
+    <div style="max-width:420px;">
+      <canvas
+        id="taste-canvas"
+        width="1080"
+        height="1350"
+        style="width:100%; height:auto; border-radius:16px; border:1px solid var(--border); display:none;"
+      />
+    </div>
+  </section>
+
+  <ShareBar title={`${t.dnaPreviewTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+
+  <script>
+    const studio = document.getElementById('taste-card-studio');
+    const genBtn = document.getElementById('gen-taste-btn');
+    const dlBtn = document.getElementById('download-taste-btn') as HTMLAnchorElement | null;
+    const canvas = document.getElementById('taste-canvas') as HTMLCanvasElement | null;
+
+    genBtn?.addEventListener('click', async () => {
+      if (!studio || !canvas) return;
+      const picks = Array.from(studio.querySelectorAll<HTMLSelectElement>('.taste-pick')).map((s) => ({
+        slug: s.value,
+        label: s.options[s.selectedIndex]?.text || s.value,
+      }));
+      const lang = studio.dataset.lang || 'en';
+      const brand = studio.dataset.brand || 'World360 Media Pulse';
+      const host = studio.dataset.host || 'media.world360hub.com';
+
+      const res = await fetch(`/api/dna?lang=${encodeURIComponent(lang)}&source=${encodeURIComponent(picks[0].slug)}`);
+      const matches = (await res.json()) as Array<{ title: string; type: string; matchPercent: number }>;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Render high-craft 1080x1350 cinema card
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, '#0b0f19');
+      grad.addColorStop(0.55, '#171f36');
+      grad.addColorStop(1, '#0b1020');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Subtle glow circles
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+      ctx.beginPath();
+      ctx.arc(880, 220, 260, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+      ctx.beginPath();
+      ctx.arc(190, 1120, 280, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, 996, 1266);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 34px system-ui, sans-serif';
+      ctx.fillText(brand.toUpperCase(), 90, 130);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 58px system-ui, sans-serif';
+      ctx.fillText('STORY DNA TASTE CARD', 90, 215);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 28px system-ui, sans-serif';
+      ctx.fillText('SIGNATURE PICKS', 90, 310);
+
+      picks.forEach((p, idx) => {
+        const y = 370 + idx * 96;
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillRect(90, y - 46, 900, 74);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 30px system-ui, sans-serif';
+        ctx.fillText(`${idx + 1}. ${p.label.slice(0, 44)}`, 118, y);
+      });
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 32px system-ui, sans-serif';
+      ctx.fillText('CROSS-MEDIA MATCHES', 90, 725);
+
+      matches.slice(0, 4).forEach((m, idx) => {
+        const y = 790 + idx * 102;
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+        ctx.fillRect(90, y - 48, 900, 80);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 26px system-ui, sans-serif';
+        ctx.fillText(`${m.matchPercent}% · ${m.type.toUpperCase()}`, 118, y - 14);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 30px system-ui, sans-serif';
+        ctx.fillText(m.title.slice(0, 40), 118, y + 20);
+      });
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 26px system-ui, sans-serif';
+      ctx.fillText(host, 90, 1265);
+
+      canvas.style.display = 'block';
+      if (dlBtn) {
+        dlBtn.href = canvas.toDataURL('image/png');
+        dlBtn.style.display = 'inline-flex';
+      }
+    });
+  </script>
+</BaseLayout>

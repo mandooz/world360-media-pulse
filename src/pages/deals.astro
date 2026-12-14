@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaCard from '@/components/MediaCard.astro';
+import ShareBar from '@/components/ShareBar.astro';
+import SvgIcon from '@/components/SvgIcon.astro';
+import { EDITIONS, localHref } from '@/config/editions';
+import { getUi } from '@/i18n/translations';
+import { queryMedia } from '@/lib/encyclopedia';
+
+const { lang, origin, isSubdomain, db } = Astro.locals;
+const t = getUi(lang);
+const edition = EDITIONS[lang];
+
+const url = new URL(Astro.request.url);
+const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
+const pageSize = 24;
+
+const dealsRes = await queryMedia(db, {
+  lang,
+  type: 'game',
+  dealsOnly: true,
+  sort: 'deals',
+  page,
+  pageSize,
+});
+
+// Supplement with top free-to-play games if deals page has room
+const freeRes = page === 1 && dealsRes.items.length < 12
+  ? await queryMedia(db, { lang, type: 'game', sort: 'cultural', page: 1, pageSize: 12 })
+  : { items: [], total: 0 };
+
+const merged = [...dealsRes.items];
+for (const fg of freeRes.items) {
+  if (!merged.some((m) => m.slug === fg.slug)) merged.push(fg);
+}
+
+const totalPages = Math.max(1, Math.ceil(dealsRes.total / pageSize));
+const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
+const pageUrl = `${canonicalBase}/deals`;
+---
+
+<BaseLayout
+  title={t.dealsTitle}
+  description={t.dealsSub}
+  canonicalPath="/deals"
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={localHref('/', lang, isSubdomain)}>{t.breadcrumbHome}</a> / <span>{t.navDeals}</span>
+  </nav>
+
+  <section class="panel">
+    <div class="section-head" style="margin-bottom:0;">
+      <div>
+        <h1 style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+          <SvgIcon name="tag" size={22} />
+          <span>{t.dealsTitle}</span>
+        </h1>
+        <p class="section-sub">{t.dealsSub}</p>
+      </div>
+      <span class="worth-badge tier-top">{dealsRes.total}</span>
+    </div>
+  </section>
+
+  <div class="media-grid">
+    {merged.map((item) => (
+      <MediaCard item={item} lang={lang} isSubdomain={isSubdomain} />
+    ))}
+  </div>
+
+  {totalPages > 1 && (
+    <nav style="display:flex; justify-content:center; align-items:center; gap:0.75rem; margin:2rem 0;" aria-label="Pagination">
+      {page > 1 && (
+        <a href={localHref(`/deals?page=${page - 1}`, lang, isSubdomain)} class="btn btn-outline">{t.prevPage}</a>
+      )}
+      <span style="color:var(--text-muted); font-size:0.88rem; font-weight:700;">
+        {t.pageLabel} {page} / {totalPages}
+      </span>
+      {page < totalPages && (
+        <a href={localHref(`/deals?page=${page + 1}`, lang, isSubdomain)} class="btn btn-outline">{t.nextPage}</a>
+      )}
+    </nav>
+  )}
+
+  <ShareBar title={`${t.dealsTitle} — ${edition.brandName}`} url={pageUrl} lang={lang} />
+</BaseLayout>

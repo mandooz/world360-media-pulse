@@ -1,0 +1,483 @@
+/**
+ * World360 Media Pulse — 24/7 Hourly Cron Harvester Worker
+ * Runs every hour on Cloudflare Workers ("0 * * * *"), zero Cloudflare Pages rebuilds needed.
+ * Paginates endlessly across TMDB, AniList/Jikan, CheapShark, FreeToGame, TVMaze, and Open Library,
+ * stores into Cloudflare D1, and pings IndexNow across all 8 independent cultural subdomains.
+ */
+
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  run(): Promise<unknown>;
+}
+
+interface D1Database {
+  prepare(sql: string): D1PreparedStatement;
+}
+
+interface Env {
+  DB: D1Database;
+  TMDB_API_KEY?: string;
+  INDEXNOW_KEY?: string;
+  CRON_SECRET?: string;
+}
+
+const UA = 'World360MediaPulse-Harvester/2.0 (https://media.world360hub.com; contact@world360hub.com)';
+const SUBDOMAIN_HOSTS = [
+  'en.media.world360hub.com',
+  'ar.media.world360hub.com',
+  'es.media.world360hub.com',
+  'fr.media.world360hub.com',
+  'de.media.world360hub.com',
+  'pt.media.world360hub.com',
+  'hi.media.world360hub.com',
+  'ja.media.world360hub.com',
+];
+
+const REGION_ROTATION = ['US', 'EG', 'SA', 'ES', 'FR', 'DE', 'BR', 'IN', 'JP'];
+const OL_ROTATION = [
+  { culture: 'ar', country: 'EG', q: 'Arabic literature novel' },
+  { culture: 'hi', country: 'IN', q: 'Indian fiction literature' },
+  { culture: 'ja', country: 'JP', q: 'Japanese mystery novel' },
+  { culture: 'es', country: 'ES', q: 'Spanish literature novel' },
+  { culture: 'fr', country: 'FR', q: 'French classic novel' },
+  { culture: 'de', country: 'DE', q: 'German literature novel' },
+  { culture: 'pt', country: 'BR', q: 'Brazilian literature novel' },
+  { culture: 'en', country: 'US', q: 'science fiction award novel' },
+];
+
+function slugify(input: string): string {
+  return String(input || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64);
+}
+
+async function fetchJson<T>(url: string, init: RequestInit = {}, timeoutMs = 9000): Promise<T | null> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      ...init,
+      signal: ctrl.signal,
+      headers: { 'User-Agent': UA, ...(init.headers || {}) },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function getCursor(db: D1Database, key: string): Promise<number> {
+  const row = await db.prepare('SELECT cursor_page FROM crawl_state WHERE source_key = ?').bind(key).first<{ cursor_page: number }>();
+  return row?.cursor_page || 1;
+}
+
+async function bumpCursor(db: D1Database, key: string, nextPage: number, added: number): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO crawl_state (source_key, cursor_page, last_run_at, items_ingested)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(source_key) DO UPDATE SET
+         cursor_page = excluded.cursor_page,
+         last_run_at = excluded.last_run_at,
+         items_ingested = crawl_state.items_ingested + excluded.items_ingested`
+    )
+    .bind(key, nextPage, new Date().toISOString(), added)
+    .run();
+}
+
+function inferStats(genres: string[], type: string, score: number, isAdult = false) {
+  const gText = genres.join(' ').toLowerCase();
+  const dna = new Set<string>();
+  if (/sci-fi|science fiction|space|cyber/.test(gText)) dna.add('cosmic-awe');
+  if (/cyber|noir|dystop/.test(gText)) dna.add('cyberpunk-noir');
+  if (/dystop|rebel|war|survival/.test(gText)) dna.add('dystopian-rebellion');
+  if (/mystery|detective|puzzle|supernatural/.test(gText)) dna.add('mind-bending-mystery');
+  if (/thriller|crime|horror|psych/.test(gText)) dna.add('psychological-thriller');
+  if (/fantasy|rpg|adventure|magic/.test(gText)) dna.add('epic-worldbuilding');
+  if (/history|biography|war/.test(gText)) dna.add('historical-intrigue');
+  if (/drama|crime/.test(gText)) dna.add('moral-ambiguity');
+  if (/family|comedy|slice|romance/.test(gText)) dna.add('cozy-healing');
+  if (/action|shooter|fighting/.test(gText)) dna.add('underdog-triumph');
+  if (dna.size < 2) dna.add('found-family');
+
+  const base = Math.min(96, Math.max(68, Math.round(score)));
+  const familySafe = isAdult || /horror|gore|ecchi/.test(gText) ? 24 : /crime|thriller|shooter/.test(gText) ? 46 : /family|comedy|slice/.test(gText) ? 92 : 72;
+  return {
+    dnaTraits: [...dna].slice(0, 4),
+    emotions: {
+      suspense: /mystery|thriller|crime/.test(gText) ? Math.min(96, base + 4) : Math.max(45, base - 12),
+      depth: /drama|history|sci-fi|mystery|classic/.test(gText) ? Math.min(96, base + 2) : Math.max(52, base - 14),
+      action: /action|shooter|adventure|fantasy/.test(gText) ? Math.min(97, base + 4) : Math.max(20, base - 32),
+      heart: /drama|romance|family|comedy/.test(gText) ? Math.min(95, base) : Math.max(50, base - 16),
+      familySafe,
+      rewatchability: Math.min(95, base - 2),
+    },
+    ageRating: familySafe >= 85 ? 'PG / Family' : familySafe >= 60 ? 'PG-13' : '16+ / Mature',
+    familyAdvisory:
+      familySafe >= 85
+        ? 'Suitable for family & younger viewers'
+        : familySafe >= 60
+          ? 'Teen & adult audience'
+          : 'Mature themes or intense tension',
+    worthTier: base >= 88 ? 'must-experience' : base >= 78 ? 'strong-pick' : 'niche-gem',
+    timeVerdict: type === 'movie' ? 'high-return' : 'binge-worthy',
+    tone: /comedy|slice|family/.test(gText) ? 'uplifting' : /mystery|thriller|crime/.test(gText) ? 'dark' : 'epic',
+    pacing: /action|thriller/.test(gText) ? 'relentless' : 'balanced',
+  };
+}
+
+async function upsertRow(
+  db: D1Database,
+  row: {
+    slug: string;
+    type: string;
+    title: string;
+    originalTitle?: string;
+    year: number;
+    runtimeLabel: string;
+    posterUrl: string;
+    backdropUrl?: string;
+    trailerYoutubeId?: string;
+    genres: string[];
+    creators: string[];
+    originCountry: string;
+    worthScore: number;
+    communityScore: number;
+    stats: ReturnType<typeof inferStats>;
+    regions: string[];
+    cultureTags: string[];
+    trendStatus: string;
+    dealInfo?: Record<string, unknown> | null;
+    providers: Array<{ name: string; type: string; url: string; badge?: string }>;
+    sourcePlatform: string;
+    sourceId: string;
+    sourceUrl: string;
+    tagline: string;
+  }
+) {
+  const now = new Date().toISOString();
+  const searchText = [row.title, row.originalTitle || '', ...row.creators, ...row.genres, ...row.stats.dnaTraits]
+    .join(' ')
+    .toLowerCase()
+    .slice(0, 600);
+  const translations = {
+    en: { tagline: row.tagline, verdict: `${row.worthScore}/100 Worth Your Time`, spoilerFreeHook: row.runtimeLabel },
+  };
+
+  await db
+    .prepare(
+      `INSERT OR REPLACE INTO media_items (
+        slug, type, title, original_title, year, release_date, runtime_label, poster_url, backdrop_url,
+        trailer_youtube_id, trailer_search_url, genres_json, creators_json, origin_country, worth_score,
+        community_score, worth_tier, time_verdict, age_rating, family_advisory, emotions_json, dna_traits_json,
+        pacing, tone, regions_json, regional_rank_json, culture_tags_json, trend_status, deal_json, providers_json,
+        source_platform, source_id, source_url, translations_json, search_text, updated_at
+      ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '{}', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(
+      row.slug,
+      row.type,
+      row.title,
+      row.originalTitle ?? null,
+      row.year,
+      row.runtimeLabel,
+      row.posterUrl,
+      row.backdropUrl ?? null,
+      row.trailerYoutubeId ?? null,
+      JSON.stringify(row.genres),
+      JSON.stringify(row.creators),
+      row.originCountry,
+      row.worthScore,
+      row.communityScore,
+      row.stats.worthTier,
+      row.stats.timeVerdict,
+      row.stats.ageRating,
+      row.stats.familyAdvisory,
+      JSON.stringify(row.stats.emotions),
+      JSON.stringify(row.stats.dnaTraits),
+      row.stats.pacing,
+      row.stats.tone,
+      JSON.stringify(row.regions),
+      JSON.stringify(row.cultureTags),
+      row.trendStatus,
+      row.dealInfo ? JSON.stringify(row.dealInfo) : null,
+      JSON.stringify(row.providers),
+      row.sourcePlatform,
+      row.sourceId,
+      row.sourceUrl,
+      JSON.stringify(translations),
+      searchText,
+      now
+    )
+    .run();
+}
+
+async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string[] }> {
+  const newSlugs: string[] = [];
+
+  // 1. CheapShark hourly live Steam sales
+  const csPage = (await getCursor(env.DB, 'cheapshark')) % 8;
+  const deals = await fetchJson<Array<{ title: string; steamAppID?: string; salePrice: string; normalPrice: string; savings: string; metacriticScore?: string; steamRatingPercent?: string; dealID: string; releaseDate?: number }>>(
+    `https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&sortBy=DealRating&pageSize=25&pageNumber=${csPage}`
+  );
+  let csAdded = 0;
+  for (const d of deals || []) {
+    if (!d.steamAppID || !d.title) continue;
+    const slug = slugify(`steam-${d.title}`);
+    const savingsPct = Math.round(Number(d.savings || 0));
+    const score = Number(d.metacriticScore || d.steamRatingPercent || 80);
+    const dealUrl = `https://www.cheapshark.com/redirect?dealID=${d.dealID}`;
+    await upsertRow(env.DB, {
+      slug,
+      type: 'game',
+      title: d.title,
+      year: d.releaseDate ? new Date(d.releaseDate * 1000).getUTCFullYear() : 2024,
+      runtimeLabel: 'PC Steam Deal',
+      posterUrl: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${d.steamAppID}/header.jpg`,
+      genres: ['PC Game', 'Deal'],
+      creators: ['Steam Store'],
+      originCountry: 'US',
+      worthScore: Math.min(97, Math.max(72, score)),
+      communityScore: score,
+      stats: inferStats(['Action', 'Adventure'], 'game', score),
+      regions: ['US', 'DE', 'FR', 'ES', 'BR', 'SA', 'EG', 'JP'],
+      cultureTags: ['en', 'de', 'fr', 'es', 'pt', 'ar', 'ja'],
+      trendStatus: 'deal',
+      dealInfo: { salePrice: `$${d.salePrice}`, normalPrice: `$${d.normalPrice}`, savingsPct, storeName: 'Steam' },
+      providers: [{ name: `Steam (${savingsPct}% Off)`, type: 'buy', url: dealUrl, badge: `$${d.salePrice}` }],
+      sourcePlatform: 'CheapShark',
+      sourceId: d.steamAppID,
+      sourceUrl: dealUrl,
+      tagline: `${d.title} on Steam — $${d.salePrice} (${savingsPct}% Off).`,
+    });
+    newSlugs.push(slug);
+    csAdded++;
+  }
+  await bumpCursor(env.DB, 'cheapshark', csPage + 1, csAdded);
+
+  // 2. AniList paginated anime
+  const aniPage = await getCursor(env.DB, 'anilist');
+  const ani = await fetchJson<{ data?: { Page?: { media?: Array<{ id: number; title: { english?: string; romaji?: string; native?: string }; coverImage?: { extraLarge?: string }; bannerImage?: string; genres?: string[]; episodes?: number; averageScore?: number; seasonYear?: number; isAdult?: boolean; studios?: { nodes?: Array<{ name: string }> }; trailer?: { id?: string; site?: string }; externalLinks?: Array<{ site: string; url: string }>; siteUrl: string }> } } }>(
+    'https://graphql.anilist.co',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: `query($p:Int){ Page(page:$p,perPage:20){ media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){ id title{english romaji native} coverImage{extraLarge} bannerImage genres episodes averageScore seasonYear isAdult studios(isMain:true){nodes{name}} trailer{id site} externalLinks{site url} siteUrl } } }`,
+        variables: { p: aniPage },
+      }),
+    }
+  );
+  let aniAdded = 0;
+  for (const a of ani?.data?.Page?.media || []) {
+    const title = a.title.english || a.title.romaji;
+    if (!title || !a.coverImage?.extraLarge) continue;
+    const slug = slugify(`anime-${title}`);
+    const score = a.averageScore || 78;
+    const genres = a.genres?.length ? a.genres : ['Anime'];
+    const providers = (a.externalLinks || [])
+      .filter((l) => ['Crunchyroll', 'Netflix', 'Hulu', 'Amazon Prime Video'].includes(l.site))
+      .slice(0, 3)
+      .map((l) => ({ name: l.site, type: 'stream', url: l.url.replace('http://', 'https://') }));
+    if (!providers.length) providers.push({ name: 'AniList Official', type: 'stream', url: a.siteUrl });
+
+    await upsertRow(env.DB, {
+      slug,
+      type: 'anime',
+      title,
+      originalTitle: a.title.native,
+      year: a.seasonYear || 2024,
+      runtimeLabel: a.episodes ? `${a.episodes} eps` : 'Anime',
+      posterUrl: a.coverImage.extraLarge,
+      backdropUrl: a.bannerImage || undefined,
+      trailerYoutubeId: a.trailer?.site === 'youtube' ? a.trailer.id?.trim() : undefined,
+      genres,
+      creators: (a.studios?.nodes || []).map((n) => n.name).slice(0, 2),
+      originCountry: 'JP',
+      worthScore: Math.min(97, Math.max(72, score + 3)),
+      communityScore: score,
+      stats: inferStats(genres, 'anime', score, a.isAdult),
+      regions: ['JP', 'US', 'SA', 'EG', 'BR', 'FR', 'ES', 'IN', 'DE'],
+      cultureTags: ['ja', 'en', 'ar', 'es', 'fr', 'pt', 'hi', 'de'],
+      trendStatus: 'acclaimed',
+      providers,
+      sourcePlatform: 'AniList',
+      sourceId: String(a.id),
+      sourceUrl: a.siteUrl,
+      tagline: `${genres.slice(0, 3).join(' · ')} anime (${a.seasonYear || 2024}) rated ${score}/100.`,
+    });
+    newSlugs.push(slug);
+    aniAdded++;
+  }
+  await bumpCursor(env.DB, 'anilist', aniPage >= 30 ? 1 : aniPage + 1, aniAdded);
+
+  // 3. TVMaze paginated global TV series
+  const tvmPage = await getCursor(env.DB, 'tvmaze');
+  const shows = await fetchJson<Array<{ id: number; name: string; premiered?: string; runtime?: number; genres?: string[]; rating?: { average?: number }; image?: { original?: string }; network?: { name?: string; country?: { code?: string } }; webChannel?: { name?: string }; officialSite?: string; url: string }>>(
+    `https://api.tvmaze.com/shows?page=${tvmPage}`
+  );
+  let tvmAdded = 0;
+  for (const s of (shows || []).filter((x) => x.image?.original && (x.rating?.average || 0) >= 7.0).slice(0, 25)) {
+    const slug = slugify(`tv-${s.name}`);
+    const score = Math.round((s.rating?.average || 7.4) * 10);
+    const genres = s.genres?.length ? s.genres : ['Drama'];
+    await upsertRow(env.DB, {
+      slug,
+      type: 'series',
+      title: s.name,
+      year: Number((s.premiered || '2018').slice(0, 4)) || 2018,
+      runtimeLabel: s.runtime ? `${s.runtime}m / ep` : 'TV Series',
+      posterUrl: s.image!.original!,
+      genres,
+      creators: [s.network?.name || s.webChannel?.name || 'TV Network'],
+      originCountry: s.network?.country?.code || 'US',
+      worthScore: Math.min(96, Math.max(70, score + 3)),
+      communityScore: score,
+      stats: inferStats(genres, 'series', score),
+      regions: ['US', 'FR', 'DE', 'ES', 'BR'],
+      cultureTags: ['en', 'fr', 'de', 'es', 'pt'],
+      trendStatus: 'acclaimed',
+      providers: [{ name: s.webChannel?.name || s.network?.name || 'TVMaze', type: 'stream', url: s.officialSite || s.url }],
+      sourcePlatform: 'TVMaze',
+      sourceId: String(s.id),
+      sourceUrl: s.url,
+      tagline: `${genres.slice(0, 3).join(' · ')} series rated ${s.rating?.average || 7.5}/10.`,
+    });
+    newSlugs.push(slug);
+    tvmAdded++;
+  }
+  await bumpCursor(env.DB, 'tvmaze', tvmPage >= 40 ? 0 : tvmPage + 1, tvmAdded);
+
+  // 4. Open Library culturally rotating books
+  const olIdx = (await getCursor(env.DB, 'openlibrary')) % OL_ROTATION.length;
+  const olSpec = OL_ROTATION[olIdx];
+  const olRes = await fetchJson<{ docs?: Array<{ key?: string; title?: string; author_name?: string[]; first_publish_year?: number; cover_i?: number }> }>(
+    `https://openlibrary.org/search.json?q=${encodeURIComponent(olSpec.q)}&limit=15`
+  );
+  let olAdded = 0;
+  for (const doc of olRes?.docs || []) {
+    if (!doc.cover_i || !doc.title || !doc.key) continue;
+    const slug = slugify(`book-${doc.title}`);
+    await upsertRow(env.DB, {
+      slug,
+      type: 'book',
+      title: doc.title,
+      year: doc.first_publish_year || 2000,
+      runtimeLabel: 'Book Edition',
+      posterUrl: `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`,
+      genres: ['Literature', 'Classic'],
+      creators: (doc.author_name || ['Author']).slice(0, 2),
+      originCountry: olSpec.country,
+      worthScore: 85,
+      communityScore: 84,
+      stats: inferStats(['Literature', 'Classic'], 'book', 85),
+      regions: ['US', olSpec.country],
+      cultureTags: ['en', olSpec.culture],
+      trendStatus: 'acclaimed',
+      providers: [{ name: 'Open Library Official', type: 'read', url: `https://openlibrary.org${doc.key}` }],
+      sourcePlatform: 'OpenLibrary',
+      sourceId: doc.key,
+      sourceUrl: `https://openlibrary.org${doc.key}`,
+      tagline: `${doc.title} by ${(doc.author_name || ['Author'])[0]}.`,
+    });
+    newSlugs.push(slug);
+    olAdded++;
+  }
+  await bumpCursor(env.DB, 'openlibrary', olIdx + 1, olAdded);
+
+  // 5. Optional TMDB regional rotation (Movies & Series across all 9 countries)
+  if (env.TMDB_API_KEY) {
+    const tmdbTick = await getCursor(env.DB, 'tmdb_tick');
+    const reg = REGION_ROTATION[tmdbTick % REGION_ROTATION.length];
+    const page = Math.floor(tmdbTick / REGION_ROTATION.length) + 1;
+    for (const kind of ['movie', 'tv'] as const) {
+      const tmdb = await fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; adult?: boolean; overview?: string }> }>(
+        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&watch_region=${reg}&sort_by=popularity.desc&page=${page}`
+      );
+      for (const item of (tmdb?.results || []).slice(0, 12)) {
+        if (!item.poster_path) continue;
+        const title = item.title || item.name || `TMDB ${item.id}`;
+        const slug = slugify(`tmdb-${kind}-${title}`);
+        const score = Math.round((item.vote_average || 7.4) * 10);
+        await upsertRow(env.DB, {
+          slug,
+          type: kind === 'movie' ? 'movie' : 'series',
+          title,
+          originalTitle: item.original_title || item.original_name,
+          year: Number((item.release_date || item.first_air_date || '2024').slice(0, 4)) || 2024,
+          runtimeLabel: kind === 'movie' ? 'Feature Film' : 'Series',
+          posterUrl: `https://image.tmdb.org/t/p/w780${item.poster_path}`,
+          backdropUrl: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : undefined,
+          genres: ['Cinema', 'Trending'],
+          creators: ['TMDB Catalog'],
+          originCountry: reg,
+          worthScore: Math.min(96, Math.max(70, score + 3)),
+          communityScore: score,
+          stats: inferStats(['Drama'], kind === 'movie' ? 'movie' : 'series', score, item.adult),
+          regions: ['US', reg],
+          cultureTags: ['en', reg === 'EG' || reg === 'SA' ? 'ar' : reg.toLowerCase()],
+          trendStatus: 'rising',
+          providers: [{ name: 'TMDB Official Watch', type: 'stream', url: `https://www.themoviedb.org/${kind}/${item.id}/watch` }],
+          sourcePlatform: 'TMDB',
+          sourceId: String(item.id),
+          sourceUrl: `https://www.themoviedb.org/${kind}/${item.id}`,
+          tagline: (item.overview || title).slice(0, 140),
+        });
+        newSlugs.push(slug);
+      }
+    }
+    await bumpCursor(env.DB, 'tmdb_tick', tmdbTick + 1, 20);
+  }
+
+  // 6. Ping IndexNow across all 8 independent subdomains for newly updated URLs
+  const indexNowKey = env.INDEXNOW_KEY || 'e8a4c9f1b2d740368a5c7e3f9b1d4027';
+  const sampleSlugs = newSlugs.slice(0, 20);
+  if (sampleSlugs.length > 0) {
+    for (const host of SUBDOMAIN_HOSTS) {
+      const urlList = sampleSlugs.flatMap((s) => [`https://${host}/media/${s}`, `https://${host}/similar-to/${s}`]);
+      await fetch('https://api.indexnow.org/indexnow', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({
+          host,
+          key: indexNowKey,
+          keyLocation: `https://${host}/${indexNowKey}.txt`,
+          urlList,
+        }),
+      }).catch(() => {});
+    }
+  }
+
+  return { added: newSlugs.length, slugs: newSlugs };
+}
+
+export default {
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    if (!env.DB) return;
+    await runHarvestCycle(env);
+  },
+
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname === '/trigger' && request.method === 'POST') {
+      const auth = request.headers.get('authorization') || '';
+      if (!env.CRON_SECRET || auth !== `Bearer ${env.CRON_SECRET}`) {
+        return new Response('Unauthorized', { status: 401 });
+      }
+      if (!env.DB) {
+        return new Response('D1 DB binding missing', { status: 500 });
+      }
+      const res = await runHarvestCycle(env);
+      return new Response(JSON.stringify(res), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response('World360 Media Pulse Hourly Harvester Active', { status: 200 });
+  },
+};
