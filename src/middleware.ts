@@ -39,7 +39,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (edgeCache && cacheKey) {
     try {
       const hit = await edgeCache.match(cacheKey);
-      if (hit) return hit;
+      if (hit) {
+        return new Response(hit.body, {
+          status: hit.status,
+          statusText: hit.statusText,
+          headers: new Headers(hit.headers),
+        });
+      }
     } catch {
       // Non-fatal in environments without Cache API support
     }

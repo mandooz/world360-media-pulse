@@ -4,20 +4,22 @@ import { localHref } from '@/config/editions';
 import { DNA_TRAIT_LABELS, MEDIA_TYPES } from '@/config/site';
 import { getUi } from '@/i18n/translations';
 import { getCrossMediaDnaMatches, getDnaSelectorOptions, getLocalizedCopy } from '@/lib/encyclopedia';
-import type { DnaTrait, LangCode } from '@/types/media';
+import type { DnaTrait, LangCode, MediaItem } from '@/types/media';
 
 interface Props {
   lang: LangCode;
   isSubdomain: boolean;
   compact?: boolean;
+  preloadedOptions?: MediaItem[];
+  preloadedPool?: MediaItem[];
 }
 
-const { lang, isSubdomain, compact = false } = Astro.props;
+const { lang, isSubdomain, compact = false, preloadedOptions, preloadedPool } = Astro.props;
 const t = getUi(lang);
 const db = Astro.locals.db;
-const options = await getDnaSelectorOptions(db, lang);
-const defaultSource = options.find((m) => m.slug === 'dune-part-two') || options[0];
-const initialMatches = defaultSource ? await getCrossMediaDnaMatches(db, defaultSource) : [];
+const options = preloadedOptions ?? (await getDnaSelectorOptions(db, lang));
+const defaultSource = options[0] || options.find((m) => m.slug === 'dune-part-two');
+const initialMatches = defaultSource ? await getCrossMediaDnaMatches(db, defaultSource, lang, preloadedPool) : [];
 const traitKeys = Object.keys(DNA_TRAIT_LABELS) as DnaTrait[];
 
 const typeLabelsMap = Object.fromEntries(MEDIA_TYPES.map((m) => [m.slug, m.labels[lang]]));

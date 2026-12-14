@@ -8,28 +8,21 @@ import { EDITIONS, localHref } from '@/config/editions';
 import { MEDIA_TYPES, REGIONS } from '@/config/site';
 import { getUi } from '@/i18n/translations';
 import {
+  getHomePageBundle,
   getLocalizedCopy,
-  getTopComparisonPairs,
-  queryMedia,
 } from '@/lib/encyclopedia';
-import type { MediaItem } from '@/types/media';
 
 const { lang, origin, isSubdomain, db } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 const defaultRegion = edition.defaultRegion;
 
-// Pick 1 flagship title per medium tailored to the active edition's culture
-const showcase: MediaItem[] = [];
-for (const mt of MEDIA_TYPES) {
-  const res = await queryMedia(db, { lang, type: mt.slug, sort: 'cultural', page: 1, pageSize: 1, skipCount: true });
-  if (res.items[0]) showcase.push(res.items[0]);
-}
-
-const regionalRes = await queryMedia(db, { lang, region: defaultRegion, sort: 'cultural', page: 1, pageSize: 8, skipCount: true });
-const catalogRes = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 24, skipCount: true });
-const dealsRes = await queryMedia(db, { lang, dealsOnly: true, sort: 'deals', page: 1, pageSize: 4, skipCount: true });
-const vsPairs = await getTopComparisonPairs(db, lang, 8);
+const home = await getHomePageBundle(db, lang, defaultRegion);
+const showcase = home.showcase;
+const regionalRes = { items: home.regionalItems };
+const catalogRes = { items: home.catalogItems };
+const dealsRes = { items: home.dealsItems };
+const vsPairs = home.vsPairs;
 
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
 const pageUrl = `${canonicalBase}/`;
@@ -115,7 +108,7 @@ const pageUrl = `${canonicalBase}/`;
   </section>
 
   <!-- Cross-Media Story DNA Widget -->
-  <DnaMatcherWidget lang={lang} isSubdomain={isSubdomain} compact={true} />
+  <DnaMatcherWidget lang={lang} isSubdomain={isSubdomain} compact={true} preloadedOptions={home.dnaOptions} preloadedPool={home.pool} />
 
   <!-- Live PC Game Deals Strip -->
   {dealsRes.items.length > 0 && (

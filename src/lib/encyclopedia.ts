@@ -271,6 +271,18 @@ function culturalRelevanceScore(item: MediaItem, lang: LangCode): number {
   return item.worthScore + bonus;
 }
 
+const FALLBACK_BY_CULTURE = new Map<LangCode, MediaItem[]>();
+
+function getSortedFallback(lang: LangCode): MediaItem[] {
+  const cached = FALLBACK_BY_CULTURE.get(lang);
+  if (cached) return cached;
+  const scored = FALLBACK_CORPUS.map((item) => ({ item, score: culturalRelevanceScore(item, lang) }));
+  scored.sort((a, b) => b.score - a.score || b.item.year - a.item.year);
+  const sorted = scored.map((s) => s.item);
+  FALLBACK_BY_CULTURE.set(lang, sorted);
+  return sorted;
+}
+
 function buildCulturalOrderClause(lang: LangCode): { sql: string; orderParams: string[] } {
   const ed = EDITIONS[lang];
   const countriesSql = ed.nativeCountries.map((c) => `'${c}'`).join(', ');
@@ -370,7 +382,8 @@ export async function queryMedia(
     }
   }
 
-  let list = [...FALLBACK_CORPUS];
+  const useCultural = opts.sort === 'cultural' || !opts.sort;
+  let list = useCultural ? [...getSortedFallback(opts.lang)] : [...FALLBACK_CORPUS];
   if (opts.type) list = list.filter((i) => i.type === opts.type);
   if (opts.dealsOnly) list = list.filter((i) => Boolean(i.dealInfo) || i.trendStatus === 'deal');
   if (opts.region) {
@@ -385,8 +398,6 @@ export async function queryMedia(
     list.sort((a, b) => b.worthScore - a.worthScore || b.year - a.year);
   } else if (opts.sort === 'deals') {
     list.sort((a, b) => (b.dealInfo?.savingsPct || 0) - (a.dealInfo?.savingsPct || 0) || b.worthScore - a.worthScore);
-  } else {
-    list.sort((a, b) => culturalRelevanceScore(b, opts.lang) - culturalRelevanceScore(a, opts.lang));
   }
 
   const total = list.length;
@@ -541,9 +552,10 @@ async function getPoolForMatching(db: D1DatabaseLike | null, lang: LangCode = 'e
 export async function getCrossMediaDnaMatches(
   db: D1DatabaseLike | null,
   source: MediaItem,
-  lang: LangCode = 'en'
+  lang: LangCode = 'en',
+  preloadedPool?: MediaItem[]
 ): Promise<DnaMatchResult[]> {
-  const pool = await getPoolForMatching(db, lang);
+  const pool = preloadedPool && preloadedPool.length > 20 ? preloadedPool : await getPoolForMatching(db, lang);
   const ed = EDITIONS[lang];
   const otherTypes: MediaType[] = (['movie', 'series', 'anime', 'game', 'book'] as MediaType[]).filter(
     (t) => t !== source.type
@@ -706,6 +718,87 @@ export async function getSitemapMediaSlugs(
     updatedAt: i.updatedAt,
     isNative: ed.nativeCountries.includes(i.originCountry) || Boolean(i.cultureTags?.includes(lang) && i.cultureTags.length <= 3),
   }));
+}
+
+export interface HomePageBundle {
+  showcase: MediaItem[];
+  regionalItems: MediaItem[];
+  catalogItems: MediaItem[];
+  dealsItems: MediaItem[];
+  vsPairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }>;
+  dnaOptions: MediaItem[];
+  pool: MediaItem[];
+}
+
+export async function getHomePageBundle(
+  db: D1DatabaseLike | null,
+  lang: LangCode,
+  defaultRegion: RegionCode
+): Promise<HomePageBundle> {
+  const fallbackSorted = getSortedFallback(lang);
+  let pool: MediaItem[] = [];
+  let dealsItems: MediaItem[] = [];
+
+  if (db) {
+    try {
+      const built = buildCulturalOrderClause(lang);
+      const [mainRes, dealsRes] = await Promise.all([
+        db.prepare(`SELECT * FROM media_items ${built.sql} LIMIT 120`).bind(...built.orderParams).all<DbRow>(),
+        db.prepare('SELECT * FROM media_items WHERE deal_json IS NOT NULL ORDER BY worth_score DESC LIMIT 6').all<DbRow>(),
+      ]);
+      if (mainRes.results?.length) {
+        pool = mainRes.results.map(rowToItem);
+        pool.sort((a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang));
+      }
+      if (dealsRes.results?.length) {
+        dealsItems = dealsRes.results.map(rowToItem);
+        dealsItems.sort((a, b) => (b.dealInfo?.savingsPct || 0) - (a.dealInfo?.savingsPct || 0));
+      }
+    } catch {
+      // Smooth fallback below
+    }
+  }
+
+  if (pool.length === 0) {
+    pool = fallbackSorted;
+  }
+  if (dealsItems.length === 0) {
+    dealsItems = fallbackSorted.filter((i) => Boolean(i.dealInfo) || i.trendStatus === 'deal').slice(0, 4);
+  } else {
+    dealsItems = dealsItems.slice(0, 4);
+  }
+
+  const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
+  const showcase: MediaItem[] = [];
+  for (const t of types) {
+    const hit = pool.find((i) => i.type === t) || fallbackSorted.find((i) => i.type === t);
+    if (hit) showcase.push(hit);
+  }
+
+  const regionalItems = pool.filter((i) => i.regions.includes(defaultRegion)).slice(0, 8);
+  const catalogItems = pool.slice(0, 24);
+  const dnaOptions = pool.slice(0, 40);
+
+  const vsPairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }> = [];
+  const sliceForPairs = pool.slice(0, 60);
+  for (const t of types) {
+    const group = sliceForPairs.filter((i) => i.type === t);
+    for (let i = 0; i < Math.min(group.length - 1, 5); i++) {
+      const a = group[i];
+      const b = group[i + 1];
+      if (a && b) vsPairs.push({ a, b, pairSlug: `${a.slug}-vs-${b.slug}` });
+    }
+  }
+
+  return {
+    showcase,
+    regionalItems,
+    catalogItems,
+    dealsItems,
+    vsPairs: vsPairs.slice(0, 8),
+    dnaOptions,
+    pool,
+  };
 }
 
 export async function getTopComparisonPairs(
