@@ -40,7 +40,7 @@ console.log(`Uploading ${batch.length} chunk(s) to world360-media-db:`, batch.jo
 for (const file of batch) {
   const fullPath = path.join(LAKE_DIR, file);
   console.log(`-> Executing ${file}...`);
-  execFileSync(NPX_CMD, ['wrangler', 'd1', 'execute', 'world360-media-db', '--remote', `--file=${fullPath}`], {
+  execFileSync(NPX_CMD, ['wrangler', 'd1', 'execute', 'world360-media-db', '--remote', '--yes', `--file=${fullPath}`], {
     stdio: 'inherit',
     shell: process.platform === 'win32',
   });
