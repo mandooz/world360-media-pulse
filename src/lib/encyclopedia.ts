@@ -1,6 +1,6 @@
 import corpusData from '@/data/corpus.min.json';
 import { EDITIONS } from '@/config/editions';
-import type { D1DatabaseLike } from '@/env';
+import type { D1DatabaseLike, KVNamespaceLike } from '@/env';
 import { fetchLiveItemBySlug, searchLiveApis } from '@/lib/live-api';
 import type { DnaTrait, EmotionalProfile, LangCode, LocalizedCopy, MediaItem, MediaType, RegionCode } from '@/types/media';
 
@@ -283,20 +283,168 @@ function getSortedFallback(lang: LangCode): MediaItem[] {
   return sorted;
 }
 
-function buildCulturalOrderClause(lang: LangCode): { sql: string; orderParams: string[] } {
-  const ed = EDITIONS[lang];
-  const countriesSql = ed.nativeCountries.map((c) => `'${c}'`).join(', ');
-  const primaryRegion = ed.defaultRegion;
-  const sql = `ORDER BY (
-    (CASE WHEN origin_country IN (${countriesSql}) THEN 500 ELSE 0 END) +
-    (CASE WHEN culture_tags_json LIKE ? AND LENGTH(culture_tags_json) <= 24 THEN 250 ELSE 0 END) +
-    (CASE WHEN regions_json LIKE ? AND LENGTH(regions_json) <= 24 THEN 150 ELSE 0 END) +
-    worth_score
-  ) DESC, year DESC`;
-  return {
-    sql,
-    orderParams: [`%"${lang}"%`, `%"${primaryRegion}"%`],
-  };
+const ALL_TYPES: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
+const MEM_CACHE = new Map<string, { value: unknown; expiresAt: number }>();
+let d1CooldownUntil = 0;
+
+function isD1Available(db: D1DatabaseLike | null): db is D1DatabaseLike {
+  return Boolean(db) && Date.now() >= d1CooldownUntil;
+}
+
+function noteD1Failure(err: unknown): void {
+  const msg = err instanceof Error ? err.message : String(err || '');
+  if (/7500|limit|quota/i.test(msg)) {
+    d1CooldownUntil = Date.now() + 5 * 60_000;
+  }
+}
+
+function memGet<T>(key: string): T | null {
+  const hit = MEM_CACHE.get(key);
+  if (!hit) return null;
+  if (Date.now() > hit.expiresAt) {
+    MEM_CACHE.delete(key);
+    return null;
+  }
+  return hit.value as T;
+}
+
+function memSet<T>(key: string, value: T, ttlMs: number): void {
+  if (MEM_CACHE.size > 80) {
+    const firstKey = MEM_CACHE.keys().next().value;
+    if (firstKey) MEM_CACHE.delete(firstKey);
+  }
+  MEM_CACHE.set(key, { value, expiresAt: Date.now() + ttlMs });
+}
+
+async function kvGetSafe<T>(kv: KVNamespaceLike | null | undefined, key: string): Promise<T | null> {
+  if (!kv) return null;
+  try {
+    return await kv.get<T>(key, 'json');
+  } catch {
+    return null;
+  }
+}
+
+async function kvPutSafe(
+  kv: KVNamespaceLike | null | undefined,
+  key: string,
+  value: unknown,
+  expirationTtl: number
+): Promise<void> {
+  if (!kv) return;
+  try {
+    await kv.put(key, JSON.stringify(value), { expirationTtl });
+  } catch {
+    // Non-fatal
+  }
+}
+
+/**
+ * Builds a culturally ranked pool using ONLY indexed D1 queries (zero full table scans):
+ * - Native countries via idx_media_country_worth (<=60 rows)
+ * - Top items per medium via idx_media_type_worth (24 * 5 = <=120 rows)
+ * Cached in memory (10m) and Cloudflare KV (1h) so hot traffic reads 0 D1 rows.
+ */
+async function fetchIndexedCulturalPool(
+  db: D1DatabaseLike | null,
+  lang: LangCode,
+  kv?: KVNamespaceLike | null
+): Promise<MediaItem[]> {
+  const cacheKey = `v3:pool:${lang}`;
+  const memHit = memGet<MediaItem[]>(cacheKey);
+  if (memHit && memHit.length > 0) return memHit;
+
+  const kvHit = await kvGetSafe<MediaItem[]>(kv, cacheKey);
+  if (kvHit && kvHit.length > 0) {
+    memSet(cacheKey, kvHit, 10 * 60_000);
+    return kvHit;
+  }
+
+  if (isD1Available(db)) {
+    try {
+      const ed = EDITIONS[lang];
+      const placeholders = ed.nativeCountries.map(() => '?').join(', ');
+      const [nativeRes, ...typeRes] = await Promise.all([
+        db
+          .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 60`)
+          .bind(...ed.nativeCountries)
+          .all<DbRow>(),
+        ...ALL_TYPES.map((t) =>
+          db
+            .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT 24')
+            .bind(t)
+            .all<DbRow>()
+        ),
+      ]);
+
+      const seen = new Set<string>();
+      const merged: MediaItem[] = [];
+      const allRows = [
+        ...(nativeRes.results || []),
+        ...typeRes.flatMap((r) => r.results || []),
+      ];
+      for (const row of allRows) {
+        if (seen.has(row.slug)) continue;
+        seen.add(row.slug);
+        merged.push(rowToItem(row));
+      }
+
+      if (merged.length > 0) {
+        merged.sort((a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang) || b.year - a.year);
+        memSet(cacheKey, merged, 10 * 60_000);
+        await kvPutSafe(kv, cacheKey, merged, 3600);
+        return merged;
+      }
+    } catch (err) {
+      noteD1Failure(err);
+    }
+  }
+
+  return getSortedFallback(lang);
+}
+
+async function fetchIndexedDeals(
+  db: D1DatabaseLike | null,
+  limit = 24,
+  offset = 0,
+  kv?: KVNamespaceLike | null
+): Promise<MediaItem[]> {
+  const cacheKey = offset === 0 && limit <= 24 ? 'v3:deals:top' : '';
+  if (cacheKey) {
+    const memHit = memGet<MediaItem[]>(cacheKey);
+    if (memHit && memHit.length > 0) return memHit.slice(0, limit);
+    const kvHit = await kvGetSafe<MediaItem[]>(kv, cacheKey);
+    if (kvHit && kvHit.length > 0) {
+      memSet(cacheKey, kvHit, 10 * 60_000);
+      return kvHit.slice(0, limit);
+    }
+  }
+
+  if (isD1Available(db)) {
+    try {
+      const fetchLimit = cacheKey ? 24 : limit;
+      const res = await db
+        .prepare("SELECT * FROM media_items WHERE trend_status = 'deal' ORDER BY worth_score DESC LIMIT ? OFFSET ?")
+        .bind(fetchLimit, offset)
+        .all<DbRow>();
+      if (res.results?.length) {
+        const items = res.results.map(rowToItem);
+        items.sort((a, b) => (b.dealInfo?.savingsPct || 0) - (a.dealInfo?.savingsPct || 0) || b.worthScore - a.worthScore);
+        if (cacheKey) {
+          memSet(cacheKey, items, 10 * 60_000);
+          await kvPutSafe(kv, cacheKey, items, 3600);
+        }
+        return items.slice(0, limit);
+      }
+    } catch (err) {
+      noteD1Failure(err);
+    }
+  }
+
+  const fb = FALLBACK_CORPUS.filter((i) => Boolean(i.dealInfo) || i.trendStatus === 'deal').sort(
+    (a, b) => (b.dealInfo?.savingsPct || 0) - (a.dealInfo?.savingsPct || 0) || b.worthScore - a.worthScore
+  );
+  return fb.slice(offset, offset + limit);
 }
 
 export interface QueryOptions {
@@ -313,75 +461,136 @@ export interface QueryOptions {
 
 export async function queryMedia(
   db: D1DatabaseLike | null,
-  opts: QueryOptions
+  opts: QueryOptions,
+  kv?: KVNamespaceLike | null
 ): Promise<{ items: MediaItem[]; total: number }> {
   const page = Math.max(1, opts.page || 1);
   const pageSize = Math.max(1, Math.min(60, opts.pageSize || 24));
   const offset = (page - 1) * pageSize;
 
-  if (db) {
-    try {
-      const where: string[] = [];
-      const whereParams: unknown[] = [];
-      if (opts.type) {
-        where.push('type = ?');
-        whereParams.push(opts.type);
+  // 1. Deals path — strictly indexed via idx_media_trend_worth
+  if (opts.dealsOnly) {
+    const deals = await fetchIndexedDeals(db, pageSize, offset, kv);
+    const total = offset + deals.length + (deals.length === pageSize ? pageSize : 0);
+    return { items: deals, total: Math.max(deals.length, total) };
+  }
+
+  // 2. Region path — strictly indexed via idx_media_country_worth + cached pool (no LIKE full scan)
+  if (opts.region) {
+    const reg = opts.region;
+    const cacheKey = `v3:region:${opts.lang}:${reg}`;
+    let regionalPool = memGet<MediaItem[]>(cacheKey) || (await kvGetSafe<MediaItem[]>(kv, cacheKey));
+    if (!regionalPool || regionalPool.length === 0) {
+      const seen = new Set<string>();
+      const collected: MediaItem[] = [];
+      if (isD1Available(db)) {
+        try {
+          const directRes = await db
+            .prepare('SELECT * FROM media_items WHERE origin_country = ? ORDER BY worth_score DESC LIMIT 60')
+            .bind(reg)
+            .all<DbRow>();
+          for (const r of directRes.results || []) {
+            seen.add(r.slug);
+            collected.push(rowToItem(r));
+          }
+        } catch (err) {
+          noteD1Failure(err);
+        }
       }
-      if (opts.dealsOnly) {
-        where.push('deal_json IS NOT NULL');
+      const culturalPool = await fetchIndexedCulturalPool(db, opts.lang, kv);
+      for (const item of culturalPool) {
+        if (!seen.has(item.slug) && (item.originCountry === reg || item.regions.includes(reg))) {
+          seen.add(item.slug);
+          collected.push(item);
+        }
       }
-      if (opts.region) {
-        where.push('regions_json LIKE ?');
-        whereParams.push(`%"${opts.region}"%`);
+      if (collected.length > 0) {
+        collected.sort((a, b) => culturalRelevanceScore(b, opts.lang) - culturalRelevanceScore(a, opts.lang));
+        memSet(cacheKey, collected, 10 * 60_000);
+        if (isD1Available(db)) await kvPutSafe(kv, cacheKey, collected, 3600);
+        regionalPool = collected;
       }
-
-      const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
-      const useCultural = opts.sort === 'cultural' || !opts.sort;
-      let orderSql = 'ORDER BY worth_score DESC, year DESC';
-      let orderParams: string[] = [];
-
-      if (opts.sort === 'year') {
-        orderSql = 'ORDER BY year DESC, worth_score DESC';
-      } else if (useCultural) {
-        const built = buildCulturalOrderClause(opts.lang);
-        orderSql = built.sql;
-        orderParams = built.orderParams;
-      }
-
-      const fetchCap = opts.familySafeOnly ? 240 : pageSize;
-      const fetchOff = opts.familySafeOnly ? 0 : offset;
-
-      let totalCount = 0;
-      if (!opts.skipCount && !opts.familySafeOnly) {
-        const countRow = await db
-          .prepare(`SELECT COUNT(*) AS cnt FROM media_items ${whereSql}`)
-          .bind(...whereParams)
-          .first<{ cnt: number }>();
-        totalCount = Number(countRow?.cnt || 0);
-      }
-
-      const rowsRes = await db
-        .prepare(`SELECT * FROM media_items ${whereSql} ${orderSql} LIMIT ? OFFSET ?`)
-        .bind(...whereParams, ...orderParams, fetchCap, fetchOff)
-        .all<DbRow>();
-
-      let items = (rowsRes.results || []).map(rowToItem);
-      if (opts.familySafeOnly) {
-        items = items.filter((i) => (i.emotions?.familySafe ?? 0) >= 75);
-        totalCount = items.length;
-        return { items: items.slice(offset, offset + pageSize), total: totalCount };
-      }
-
-      if (useCultural) {
-        items.sort((a, b) => culturalRelevanceScore(b, opts.lang) - culturalRelevanceScore(a, opts.lang));
-      }
-
-      return { items, total: totalCount || items.length };
-    } catch {
-      // Fall back smoothly to embedded corpus
+    }
+    if (regionalPool && regionalPool.length > 0) {
+      let list = opts.type ? regionalPool.filter((i) => i.type === opts.type) : regionalPool;
+      if (opts.familySafeOnly) list = list.filter((i) => (i.emotions?.familySafe ?? 0) >= 75);
+      return { items: list.slice(offset, offset + pageSize), total: list.length };
     }
   }
 
+  // 3. Medium category path — strictly indexed via idx_media_type_worth + idx_media_country_worth
+  if (opts.type && isD1Available(db)) {
+    try {
+      const counts = await getCatalogCounts(db, kv);
+      const totalForType = counts.byType[opts.type] || 0;
+      const useCultural = opts.sort === 'cultural' || !opts.sort;
+      const fetchCap = opts.familySafeOnly ? 120 : pageSize;
+      const fetchOff = opts.familySafeOnly ? 0 : offset;
+
+      const queries: Array<Promise<{ results?: DbRow[] }>> = [
+        db
+          .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT ? OFFSET ?')
+          .bind(opts.type, fetchCap, fetchOff)
+          .all<DbRow>(),
+      ];
+
+      if (useCultural && page === 1) {
+        const ed = EDITIONS[opts.lang];
+        const placeholders = ed.nativeCountries.map(() => '?').join(', ');
+        queries.unshift(
+          db
+            .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 60`)
+            .bind(...ed.nativeCountries)
+            .all<DbRow>()
+        );
+      }
+
+      const settled = await Promise.all(queries);
+      const seen = new Set<string>();
+      let items: MediaItem[] = [];
+      for (const res of settled) {
+        for (const r of res.results || []) {
+          if (r.type !== opts.type || seen.has(r.slug)) continue;
+          seen.add(r.slug);
+          items.push(rowToItem(r));
+        }
+      }
+
+      if (items.length > 0) {
+        if (opts.familySafeOnly) {
+          items = items.filter((i) => (i.emotions?.familySafe ?? 0) >= 75);
+          return { items: items.slice(offset, offset + pageSize), total: items.length };
+        }
+        if (opts.sort === 'year') {
+          items.sort((a, b) => b.year - a.year || b.worthScore - a.worthScore);
+        } else if (useCultural) {
+          items.sort((a, b) => culturalRelevanceScore(b, opts.lang) - culturalRelevanceScore(a, opts.lang) || b.year - a.year);
+        }
+        return { items: items.slice(0, pageSize), total: totalForType || items.length };
+      }
+    } catch (err) {
+      noteD1Failure(err);
+    }
+  }
+
+  // 4. General catalog path — reuse cached indexed cultural pool (0 D1 reads when warm!)
+  if (!opts.type) {
+    const pool = await fetchIndexedCulturalPool(db, opts.lang, kv);
+    let list = [...pool];
+    if (opts.familySafeOnly) list = list.filter((i) => (i.emotions?.familySafe ?? 0) >= 75);
+    if (opts.sort === 'year') {
+      list.sort((a, b) => b.year - a.year || b.worthScore - a.worthScore);
+    } else if (opts.sort === 'worth') {
+      list.sort((a, b) => b.worthScore - a.worthScore || b.year - a.year);
+    }
+    const counts = opts.skipCount ? null : await getCatalogCounts(db, kv);
+    return {
+      items: list.slice(offset, offset + pageSize),
+      total: opts.familySafeOnly ? list.length : Math.max(list.length, counts?.total || list.length),
+    };
+  }
+
+  // 5. Fallback corpus
   const useCultural = opts.sort === 'cultural' || !opts.sort;
   let list = useCultural ? [...getSortedFallback(opts.lang)] : [...FALLBACK_CORPUS];
   if (opts.type) list = list.filter((i) => i.type === opts.type);
@@ -409,12 +618,12 @@ export async function getMediaBySlug(
   slug: string,
   tmdbApiKey?: string
 ): Promise<MediaItem | null> {
-  if (db) {
+  if (isD1Available(db)) {
     try {
       const row = await db.prepare('SELECT * FROM media_items WHERE slug = ? LIMIT 1').bind(slug).first<DbRow>();
       if (row) return rowToItem(row);
-    } catch {
-      // Ignore and continue to fallback
+    } catch (err) {
+      noteD1Failure(err);
     }
   }
 
@@ -437,29 +646,28 @@ export async function searchEncyclopedia(
   lang: LangCode,
   limit = 24,
   includeLive = true,
-  tmdbApiKey?: string
+  tmdbApiKey?: string,
+  kv?: KVNamespaceLike | null
 ): Promise<MediaItem[]> {
   const clean = query.trim().toLowerCase();
   if (!clean) {
-    const top = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: limit });
-    return top.items;
+    const pool = await fetchIndexedCulturalPool(db, lang, kv);
+    return pool.slice(0, limit);
   }
 
-  let storedMatches: MediaItem[] = [];
-  if (db) {
-    try {
-      const rows = await db
-        .prepare('SELECT * FROM media_items WHERE search_text LIKE ? ORDER BY worth_score DESC LIMIT ?')
-        .bind(`%${clean}%`, limit)
-        .all<DbRow>();
-      storedMatches = (rows.results || []).map(rowToItem);
-    } catch {
-      storedMatches = [];
+  // Search cached pool + embedded fallback first (0 D1 reads)
+  const pool = await fetchIndexedCulturalPool(db, lang, kv);
+  const seen = new Set<string>();
+  const localPool: MediaItem[] = [];
+  for (const item of [...pool, ...FALLBACK_CORPUS]) {
+    if (!seen.has(item.slug)) {
+      seen.add(item.slug);
+      localPool.push(item);
     }
   }
 
-  if (storedMatches.length === 0) {
-    storedMatches = FALLBACK_CORPUS.filter((item) => {
+  let storedMatches = localPool
+    .filter((item) => {
       const copy = getLocalizedCopy(item, lang);
       const hay = [
         item.title,
@@ -473,7 +681,26 @@ export async function searchEncyclopedia(
         .join(' ')
         .toLowerCase();
       return hay.includes(clean);
-    }).slice(0, limit);
+    })
+    .slice(0, limit);
+
+  if (storedMatches.length < 6 && clean.length >= 3 && isD1Available(db)) {
+    try {
+      const rows = await db
+        .prepare('SELECT * FROM media_items WHERE search_text LIKE ? ORDER BY worth_score DESC LIMIT ?')
+        .bind(`%${clean}%`, limit)
+        .all<DbRow>();
+      const existing = new Set(storedMatches.map((m) => m.slug));
+      for (const r of rows.results || []) {
+        if (!existing.has(r.slug)) {
+          existing.add(r.slug);
+          storedMatches.push(rowToItem(r));
+        }
+      }
+      storedMatches = storedMatches.slice(0, limit);
+    } catch (err) {
+      noteD1Failure(err);
+    }
   }
 
   if (!includeLive || storedMatches.length >= 12) {
@@ -481,11 +708,11 @@ export async function searchEncyclopedia(
   }
 
   const liveHits = await searchLiveApis(clean, lang, tmdbApiKey);
-  const seen = new Set(storedMatches.map((m) => m.title.toLowerCase()));
+  const seenTitles = new Set(storedMatches.map((m) => m.title.toLowerCase()));
   const merged = [...storedMatches];
   for (const h of liveHits) {
-    if (!seen.has(h.title.toLowerCase())) {
-      seen.add(h.title.toLowerCase());
+    if (!seenTitles.has(h.title.toLowerCase())) {
+      seenTitles.add(h.title.toLowerCase());
       merged.push(h);
     }
   }
@@ -531,31 +758,22 @@ export function computePairDnaScore(
   return { matchPercent: normalized, sharedTraits };
 }
 
-async function getPoolForMatching(db: D1DatabaseLike | null, lang: LangCode = 'en'): Promise<MediaItem[]> {
-  if (db) {
-    try {
-      const built = buildCulturalOrderClause(lang);
-      const res = await db
-        .prepare(`SELECT * FROM media_items ${built.sql} LIMIT 450`)
-        .bind(...built.orderParams)
-        .all<DbRow>();
-      if (res.results && res.results.length > 20) {
-        return res.results.map(rowToItem);
-      }
-    } catch {
-      // Fallback
-    }
-  }
-  return FALLBACK_CORPUS;
+async function getPoolForMatching(
+  db: D1DatabaseLike | null,
+  lang: LangCode = 'en',
+  kv?: KVNamespaceLike | null
+): Promise<MediaItem[]> {
+  return fetchIndexedCulturalPool(db, lang, kv);
 }
 
 export async function getCrossMediaDnaMatches(
   db: D1DatabaseLike | null,
   source: MediaItem,
   lang: LangCode = 'en',
-  preloadedPool?: MediaItem[]
+  preloadedPool?: MediaItem[],
+  kv?: KVNamespaceLike | null
 ): Promise<DnaMatchResult[]> {
-  const pool = preloadedPool && preloadedPool.length > 20 ? preloadedPool : await getPoolForMatching(db, lang);
+  const pool = preloadedPool && preloadedPool.length > 20 ? preloadedPool : await getPoolForMatching(db, lang, kv);
   const ed = EDITIONS[lang];
   const otherTypes: MediaType[] = (['movie', 'series', 'anime', 'game', 'book'] as MediaType[]).filter(
     (t) => t !== source.type
@@ -581,9 +799,11 @@ export async function getCrossMediaDnaMatches(
 export async function matchBySourceOrTraits(
   db: D1DatabaseLike | null,
   sourceSlug: string | null,
-  traits: DnaTrait[]
+  traits: DnaTrait[],
+  lang: LangCode = 'en',
+  kv?: KVNamespaceLike | null
 ): Promise<DnaMatchResult[]> {
-  const pool = await getPoolForMatching(db);
+  const pool = await getPoolForMatching(db, lang, kv);
   const source = sourceSlug ? pool.find((i) => i.slug === sourceSlug) || null : null;
   const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
   const targetTypes = source && traits.length === 0 ? types.filter((t) => t !== source.type) : types;
@@ -615,9 +835,11 @@ export async function matchBySourceOrTraits(
 export async function getSimilarItems(
   db: D1DatabaseLike | null,
   source: MediaItem,
-  limit = 12
+  limit = 12,
+  lang: LangCode = 'en',
+  kv?: KVNamespaceLike | null
 ): Promise<DnaMatchResult[]> {
-  const pool = await getPoolForMatching(db);
+  const pool = await getPoolForMatching(db, lang, kv);
   const scored: DnaMatchResult[] = [];
   for (const cand of pool) {
     if (cand.slug === source.slug) continue;
@@ -627,16 +849,33 @@ export async function getSimilarItems(
   return scored.sort((a, b) => b.matchPercent - a.matchPercent).slice(0, limit);
 }
 
-export async function getDnaSelectorOptions(db: D1DatabaseLike | null, lang: LangCode): Promise<MediaItem[]> {
-  const res = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 80 });
-  return res.items;
+export async function getDnaSelectorOptions(
+  db: D1DatabaseLike | null,
+  lang: LangCode,
+  kv?: KVNamespaceLike | null
+): Promise<MediaItem[]> {
+  const pool = await fetchIndexedCulturalPool(db, lang, kv);
+  return pool.slice(0, 80);
 }
 
-export async function getTodayPulse(db: D1DatabaseLike | null, lang: LangCode): Promise<MediaItem[]> {
-  if (db) {
+export async function getTodayPulse(
+  db: D1DatabaseLike | null,
+  lang: LangCode,
+  kv?: KVNamespaceLike | null
+): Promise<MediaItem[]> {
+  const cacheKey = `v3:today:${lang}`;
+  const memHit = memGet<MediaItem[]>(cacheKey);
+  if (memHit && memHit.length > 0) return memHit;
+  const kvHit = await kvGetSafe<MediaItem[]>(kv, cacheKey);
+  if (kvHit && kvHit.length > 0) {
+    memSet(cacheKey, kvHit, 10 * 60_000);
+    return kvHit;
+  }
+
+  if (isD1Available(db)) {
     try {
       const rows = await db
-        .prepare('SELECT * FROM media_items ORDER BY year DESC, updated_at DESC, worth_score DESC LIMIT 90')
+        .prepare('SELECT * FROM media_items ORDER BY updated_at DESC LIMIT 90')
         .all<DbRow>();
       if (rows.results?.length) {
         const list = rows.results.map(rowToItem);
@@ -645,9 +884,14 @@ export async function getTodayPulse(db: D1DatabaseLike | null, lang: LangCode): 
           const bNative = EDITIONS[lang].nativeCountries.includes(b.originCountry) ? 4 : 0;
           return (b.year + bNative) - (a.year + aNative) || culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang);
         });
-        return list.slice(0, 36);
+        const top = list.slice(0, 36);
+        memSet(cacheKey, top, 10 * 60_000);
+        await kvPutSafe(kv, cacheKey, top, 3600);
+        return top;
       }
-    } catch {}
+    } catch (err) {
+      noteD1Failure(err);
+    }
   }
   const items = [...FALLBACK_CORPUS].sort((a, b) => {
     const aNative = EDITIONS[lang].nativeCountries.includes(a.originCountry) ? 4 : 0;
@@ -657,12 +901,24 @@ export async function getTodayPulse(db: D1DatabaseLike | null, lang: LangCode): 
   return items.slice(0, 36);
 }
 
-export async function getCatalogCounts(db: D1DatabaseLike | null): Promise<{
+export async function getCatalogCounts(
+  db: D1DatabaseLike | null,
+  kv?: KVNamespaceLike | null
+): Promise<{
   total: number;
   byType: Record<MediaType, number>;
   usingD1: boolean;
 }> {
-  if (db) {
+  const cacheKey = 'v3:counts';
+  const memHit = memGet<{ total: number; byType: Record<MediaType, number>; usingD1: boolean }>(cacheKey);
+  if (memHit) return memHit;
+  const kvHit = await kvGetSafe<{ total: number; byType: Record<MediaType, number>; usingD1: boolean }>(kv, cacheKey);
+  if (kvHit && kvHit.total > 0) {
+    memSet(cacheKey, kvHit, 10 * 60_000);
+    return kvHit;
+  }
+
+  if (isD1Available(db)) {
     try {
       const rows = await db
         .prepare('SELECT type, COUNT(*) AS cnt FROM media_items GROUP BY type')
@@ -674,9 +930,14 @@ export async function getCatalogCounts(db: D1DatabaseLike | null): Promise<{
           byType[r.type] = Number(r.cnt || 0);
           total += Number(r.cnt || 0);
         }
-        return { total, byType, usingD1: true };
+        const res = { total, byType, usingD1: true };
+        memSet(cacheKey, res, 15 * 60_000);
+        await kvPutSafe(kv, cacheKey, res, 7200);
+        return res;
       }
-    } catch {}
+    } catch (err) {
+      noteD1Failure(err);
+    }
   }
 
   const byType: Record<MediaType, number> = { movie: 0, series: 0, anime: 0, game: 0, book: 0 };
@@ -694,12 +955,11 @@ export async function getSitemapMediaSlugs(
 ): Promise<Array<{ slug: string; updatedAt: string; isNative: boolean }>> {
   const offset = (Math.max(1, page) - 1) * pageSize;
   const ed = EDITIONS[lang];
-  if (db) {
+  if (isD1Available(db)) {
     try {
-      const built = buildCulturalOrderClause(lang);
       const rows = await db
-        .prepare(`SELECT slug, updated_at, origin_country, culture_tags_json FROM media_items ${built.sql} LIMIT ? OFFSET ?`)
-        .bind(...built.orderParams, pageSize, offset)
+        .prepare('SELECT slug, updated_at, origin_country, culture_tags_json FROM media_items ORDER BY updated_at DESC LIMIT ? OFFSET ?')
+        .bind(pageSize, offset)
         .all<{ slug: string; updated_at: string; origin_country: string; culture_tags_json?: string | null }>();
       if (rows.results?.length) {
         return rows.results.map((r) => ({
@@ -708,7 +968,9 @@ export async function getSitemapMediaSlugs(
           isNative: ed.nativeCountries.includes(r.origin_country) || (r.culture_tags_json || '').includes(`"${lang}"`),
         }));
       }
-    } catch {}
+    } catch (err) {
+      noteD1Failure(err);
+    }
   }
   const sorted = [...FALLBACK_CORPUS].sort(
     (a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang)
@@ -733,41 +995,16 @@ export interface HomePageBundle {
 export async function getHomePageBundle(
   db: D1DatabaseLike | null,
   lang: LangCode,
-  defaultRegion: RegionCode
+  defaultRegion: RegionCode,
+  kv?: KVNamespaceLike | null
 ): Promise<HomePageBundle> {
   const fallbackSorted = getSortedFallback(lang);
-  let pool: MediaItem[] = [];
-  let dealsItems: MediaItem[] = [];
+  const [pool, dealsRaw] = await Promise.all([
+    fetchIndexedCulturalPool(db, lang, kv),
+    fetchIndexedDeals(db, 6, 0, kv),
+  ]);
 
-  if (db) {
-    try {
-      const built = buildCulturalOrderClause(lang);
-      const [mainRes, dealsRes] = await Promise.all([
-        db.prepare(`SELECT * FROM media_items ${built.sql} LIMIT 120`).bind(...built.orderParams).all<DbRow>(),
-        db.prepare('SELECT * FROM media_items WHERE deal_json IS NOT NULL ORDER BY worth_score DESC LIMIT 6').all<DbRow>(),
-      ]);
-      if (mainRes.results?.length) {
-        pool = mainRes.results.map(rowToItem);
-        pool.sort((a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang));
-      }
-      if (dealsRes.results?.length) {
-        dealsItems = dealsRes.results.map(rowToItem);
-        dealsItems.sort((a, b) => (b.dealInfo?.savingsPct || 0) - (a.dealInfo?.savingsPct || 0));
-      }
-    } catch {
-      // Smooth fallback below
-    }
-  }
-
-  if (pool.length === 0) {
-    pool = fallbackSorted;
-  }
-  if (dealsItems.length === 0) {
-    dealsItems = fallbackSorted.filter((i) => Boolean(i.dealInfo) || i.trendStatus === 'deal').slice(0, 4);
-  } else {
-    dealsItems = dealsItems.slice(0, 4);
-  }
-
+  const dealsItems = dealsRaw.slice(0, 4);
   const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
   const showcase: MediaItem[] = [];
   for (const t of types) {
@@ -804,9 +1041,10 @@ export async function getHomePageBundle(
 export async function getTopComparisonPairs(
   db: D1DatabaseLike | null,
   lang: LangCode,
-  limit = 24
+  limit = 24,
+  kv?: KVNamespaceLike | null
 ): Promise<Array<{ a: MediaItem; b: MediaItem; pairSlug: string }>> {
-  const pool = (await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 40 })).items;
+  const pool = (await fetchIndexedCulturalPool(db, lang, kv)).slice(0, 50);
   const pairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }> = [];
   const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
   for (const t of types) {

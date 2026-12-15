@@ -3,10 +3,10 @@ import { EDITIONS, getSubdomainHreflangs } from '@/config/editions';
 import { getSitemapMediaSlugs, getTopComparisonPairs } from '@/lib/encyclopedia';
 
 export const GET: APIRoute = async (context) => {
-  const { lang, db } = context.locals;
+  const { lang, db, kv } = context.locals;
   const base = `https://${EDITIONS[lang].host}`;
-  const topSlugs = await getSitemapMediaSlugs(db, 1, 150);
-  const vsPairs = await getTopComparisonPairs(db, lang, 40);
+  const topSlugs = await getSitemapMediaSlugs(db, 1, 150, lang);
+  const vsPairs = await getTopComparisonPairs(db, lang, 40, kv);
   const now = new Date().toISOString();
 
   const paths = [
@@ -31,7 +31,7 @@ ${urls}
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=1800',
+      'Cache-Control': 'public, max-age=3600, s-maxage=14400, stale-while-revalidate=86400',
     },
   });
 };

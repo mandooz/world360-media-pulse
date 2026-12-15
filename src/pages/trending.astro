@@ -9,7 +9,7 @@ import { getUi } from '@/i18n/translations';
 import { queryMedia } from '@/lib/encyclopedia';
 import type { RegionCode } from '@/types/media';
 
-const { lang, origin, isSubdomain, db } = Astro.locals;
+const { lang, origin, isSubdomain, db, kv } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 
@@ -23,7 +23,7 @@ const { items, total } = await queryMedia(db, {
   sort: 'cultural',
   page: 1,
   pageSize: 36,
-});
+}, kv);
 
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
 const pageUrl = `${canonicalBase}/trending`;

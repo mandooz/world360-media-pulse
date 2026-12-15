@@ -1,6 +1,12 @@
 name = "world360-media-harvester"
 main = "src/index.ts"
-compatibility_date = "2025-05-01"
+compatibility_date = "2026-04-01"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
 
 [triggers]
 crons = ["0 * * * *"]

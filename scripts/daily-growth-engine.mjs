@@ -9,7 +9,7 @@
  *   node scripts/daily-growth-engine.mjs
  *   node scripts/daily-growth-engine.mjs --dry-run
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -85,20 +85,22 @@ async function main() {
     summary.dripStatus = 'dry_run';
     summary.note += `Would drip-upload ${Math.min(CHUNKS_PER_DAY, pending.length)} chunk(s): ${pending.slice(0, CHUNKS_PER_DAY).join(', ')}.`;
   } else {
-    try {
-      execFileSync(process.execPath, [DRIP_SCRIPT, `--chunks=${CHUNKS_PER_DAY}`], {
-        stdio: 'inherit',
-        env: process.env,
-      });
+    const run = spawnSync(process.execPath, [DRIP_SCRIPT, `--chunks=${CHUNKS_PER_DAY}`], {
+      env: process.env,
+      encoding: 'utf8',
+    });
+    if (run.stdout) process.stdout.write(run.stdout);
+    if (run.stderr) process.stderr.write(run.stderr);
+    if (run.status === 0) {
       summary.dripStatus = 'success';
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (/7500|daily.*limit|quota/i.test(msg)) {
+    } else {
+      const combined = `${run.stderr || ''}\n${run.stdout || ''}`;
+      if (/7500|daily.*limit|quota/i.test(combined)) {
         summary.dripStatus = 'd1_quota_pause';
-        summary.note += 'D1 daily quota reached; will resume cleanly on next run. ';
+        summary.note += 'D1 daily quota reached; will resume cleanly after midnight UTC. ';
       } else {
         summary.dripStatus = 'error';
-        summary.note += msg.slice(0, 220);
+        summary.note += (combined.trim() || `exit ${run.status}`).slice(0, 220);
       }
     }
   }

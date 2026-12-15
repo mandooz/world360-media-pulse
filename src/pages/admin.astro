@@ -3,8 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { MEDIA_TYPES, SITE_CONFIG } from '@/config/site';
 import { getCatalogCounts } from '@/lib/encyclopedia';
 
-const { db } = Astro.locals;
-const stats = await getCatalogCounts(db);
+const { db, kv } = Astro.locals;
+const stats = await getCatalogCounts(db, kv);
 ---
 
 <BaseLayout

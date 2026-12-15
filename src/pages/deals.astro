@@ -7,7 +7,7 @@ import { EDITIONS, localHref } from '@/config/editions';
 import { getUi } from '@/i18n/translations';
 import { queryMedia } from '@/lib/encyclopedia';
 
-const { lang, origin, isSubdomain, db } = Astro.locals;
+const { lang, origin, isSubdomain, db, kv } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 
@@ -22,11 +22,11 @@ const dealsRes = await queryMedia(db, {
   sort: 'deals',
   page,
   pageSize,
-});
+}, kv);
 
 // Supplement with top free-to-play games if deals page has room
 const freeRes = page === 1 && dealsRes.items.length < 12
-  ? await queryMedia(db, { lang, type: 'game', sort: 'cultural', page: 1, pageSize: 12 })
+  ? await queryMedia(db, { lang, type: 'game', sort: 'cultural', page: 1, pageSize: 12 }, kv)
   : { items: [], total: 0 };
 
 const merged = [...dealsRes.items];

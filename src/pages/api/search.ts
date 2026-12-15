@@ -14,7 +14,8 @@ export const GET: APIRoute = async (context) => {
     lang,
     14,
     q.trim().length >= 3,
-    context.locals.envVars.TMDB_API_KEY
+    context.locals.envVars.TMDB_API_KEY,
+    context.locals.kv
   );
 
   const payload = hits.map((item) => {

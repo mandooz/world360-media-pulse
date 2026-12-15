@@ -3,12 +3,12 @@ import { EDITIONS } from '@/config/editions';
 import { getCatalogCounts } from '@/lib/encyclopedia';
 
 export const GET: APIRoute = async (context) => {
-  const { lang, origin, db } = context.locals;
+  const { lang, origin, db, kv } = context.locals;
   const base = origin.includes('localhost') || origin.includes('127.0.0.1')
     ? origin
     : `https://${EDITIONS[lang].host}`;
 
-  const { total } = await getCatalogCounts(db);
+  const { total } = await getCatalogCounts(db, kv);
   const mediaShards = Math.max(1, Math.ceil(total / 1000));
   const now = new Date().toISOString();
 
@@ -26,7 +26,7 @@ ${entries.map((loc) => `  <sitemap><loc>${loc}</loc><lastmod>${now}</lastmod></s
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=1800',
+      'Cache-Control': 'public, max-age=3600, s-maxage=14400, stale-while-revalidate=86400',
     },
   });
 };

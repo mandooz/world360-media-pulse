@@ -17,9 +17,10 @@ interface Props {
 const { lang, isSubdomain, compact = false, preloadedOptions, preloadedPool } = Astro.props;
 const t = getUi(lang);
 const db = Astro.locals.db;
-const options = preloadedOptions ?? (await getDnaSelectorOptions(db, lang));
+const kv = Astro.locals.kv;
+const options = preloadedOptions ?? (await getDnaSelectorOptions(db, lang, kv));
 const defaultSource = options[0] || options.find((m) => m.slug === 'dune-part-two');
-const initialMatches = defaultSource ? await getCrossMediaDnaMatches(db, defaultSource, lang, preloadedPool) : [];
+const initialMatches = defaultSource ? await getCrossMediaDnaMatches(db, defaultSource, lang, preloadedPool, kv) : [];
 const traitKeys = Object.keys(DNA_TRAIT_LABELS) as DnaTrait[];
 
 const typeLabelsMap = Object.fromEntries(MEDIA_TYPES.map((m) => [m.slug, m.labels[lang]]));

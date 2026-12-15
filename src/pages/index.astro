@@ -12,12 +12,12 @@ import {
   getLocalizedCopy,
 } from '@/lib/encyclopedia';
 
-const { lang, origin, isSubdomain, db } = Astro.locals;
+const { lang, origin, isSubdomain, db, kv } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 const defaultRegion = edition.defaultRegion;
 
-const home = await getHomePageBundle(db, lang, defaultRegion);
+const home = await getHomePageBundle(db, lang, defaultRegion, kv);
 const showcase = home.showcase;
 const regionalRes = { items: home.regionalItems };
 const catalogRes = { items: home.catalogItems };

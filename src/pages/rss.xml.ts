@@ -12,12 +12,12 @@ function escXml(str: string): string {
 }
 
 export const GET: APIRoute = async (context) => {
-  const { lang, db } = context.locals;
+  const { lang, db, kv } = context.locals;
   const edition = EDITIONS[lang];
   const t = getUi(lang);
   const base = `https://${edition.host}`;
 
-  const { items } = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 40 });
+  const { items } = await queryMedia(db, { lang, sort: 'cultural', page: 1, pageSize: 40, skipCount: true }, kv);
   const rssItems = items
     .map((item) => {
       const copy = getLocalizedCopy(item, lang);

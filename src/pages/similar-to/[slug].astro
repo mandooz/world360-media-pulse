@@ -8,7 +8,7 @@ import { getUi } from '@/i18n/translations';
 import { getLocalizedCopy, getMediaBySlug, getSimilarItems } from '@/lib/encyclopedia';
 
 const { slug } = Astro.params;
-const { lang, origin, isSubdomain, db, envVars } = Astro.locals;
+const { lang, origin, isSubdomain, db, kv, envVars } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 
@@ -18,7 +18,7 @@ if (!source) {
 }
 
 const sourceCopy = getLocalizedCopy(source, lang);
-const similar = await getSimilarItems(db, source, 12);
+const similar = await getSimilarItems(db, source, 12, lang, kv);
 const canonicalPath = `/similar-to/${source.slug}`;
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;
 const pageUrl = `${canonicalBase}${canonicalPath}`;

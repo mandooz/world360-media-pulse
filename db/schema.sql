@@ -41,6 +41,7 @@ CREATE INDEX IF NOT EXISTS idx_media_type_worth ON media_items (type, worth_scor
 CREATE INDEX IF NOT EXISTS idx_media_trend_worth ON media_items (trend_status, worth_score DESC);
 CREATE INDEX IF NOT EXISTS idx_media_updated ON media_items (updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_media_country_worth ON media_items (origin_country, worth_score DESC);
+CREATE INDEX IF NOT EXISTS idx_media_worth ON media_items (worth_score DESC, year DESC);
 
 CREATE TABLE IF NOT EXISTS crawl_state (
   source_key TEXT PRIMARY KEY,

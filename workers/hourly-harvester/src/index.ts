@@ -471,12 +471,14 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
     await bumpCursor(env.DB, 'tmdb_tick', tmdbTick + 1, 20);
   }
 
-  // 6. Ping IndexNow across all 8 independent subdomains for newly updated URLs
+  // 6. Ping IndexNow politely (max 8 slugs on primary + rotating cultural subdomain per hour to avoid crawl storms)
   const indexNowKey = env.INDEXNOW_KEY || 'e8a4c9f1b2d740368a5c7e3f9b1d4027';
-  const sampleSlugs = newSlugs.slice(0, 20);
+  const sampleSlugs = newSlugs.slice(0, 8);
   if (sampleSlugs.length > 0) {
-    for (const host of SUBDOMAIN_HOSTS) {
-      const urlList = sampleSlugs.flatMap((s) => [`https://${host}/media/${s}`, `https://${host}/similar-to/${s}`]);
+    const hourSlot = new Date().getUTCHours() % SUBDOMAIN_HOSTS.length;
+    const targetHosts = [...new Set(['en.media.world360hub.com', SUBDOMAIN_HOSTS[hourSlot]])];
+    for (const host of targetHosts) {
+      const urlList = sampleSlugs.map((s) => `https://${host}/media/${s}`);
       await fetch('https://api.indexnow.org/indexnow', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -493,26 +495,53 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
   return { added: newSlugs.length, slugs: newSlugs };
 }
 
+async function constantTimeEqual(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(a)),
+    crypto.subtle.digest('SHA-256', enc.encode(b)),
+  ]);
+  const ba = new Uint8Array(ha);
+  const bb = new Uint8Array(hb);
+  let diff = 0;
+  for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i];
+  return diff === 0;
+}
+
 export default {
   async scheduled(_event: unknown, env: Env): Promise<void> {
     if (!env.DB) return;
-    await runHarvestCycle(env);
+    try {
+      const res = await runHarvestCycle(env);
+      console.log(JSON.stringify({ event: 'harvest_ok', added: res.added }));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(JSON.stringify({ event: 'harvest_skipped', reason: msg.slice(0, 240) }));
+    }
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/trigger' && request.method === 'POST') {
       const auth = request.headers.get('authorization') || '';
-      if (!env.CRON_SECRET || auth !== `Bearer ${env.CRON_SECRET}`) {
+      if (!env.CRON_SECRET || !(await constantTimeEqual(auth, `Bearer ${env.CRON_SECRET}`))) {
         return new Response('Unauthorized', { status: 401 });
       }
       if (!env.DB) {
         return new Response('D1 DB binding missing', { status: 500 });
       }
-      const res = await runHarvestCycle(env);
-      return new Response(JSON.stringify(res), {
-        headers: { 'Content-Type': 'application/json' },
-      });
+      try {
+        const res = await runHarvestCycle(env);
+        return new Response(JSON.stringify(res), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        return new Response(JSON.stringify({ error: msg }), {
+          status: /7500|quota|limit/i.test(msg) ? 429 : 500,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
     }
     return new Response('World360 Media Pulse Hourly Harvester Active', { status: 200 });
   },

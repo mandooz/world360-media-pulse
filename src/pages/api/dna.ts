@@ -14,7 +14,7 @@ export const GET: APIRoute = async (context) => {
     .map((s) => s.trim())
     .filter((s): s is DnaTrait => s in DNA_TRAIT_LABELS);
 
-  const matches = await matchBySourceOrTraits(context.locals.db, source, rawTraits);
+  const matches = await matchBySourceOrTraits(context.locals.db, source, rawTraits, lang, context.locals.kv);
   const payload = matches.map((m) => ({
     slug: m.item.slug,
     type: m.item.type,

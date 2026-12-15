@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { mediaType } = Astro.props;
-const { lang, origin, isSubdomain, db } = Astro.locals;
+const { lang, origin, isSubdomain, db, kv } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 const typeCfg = MEDIA_TYPES.find((m) => m.slug === mediaType)!;
@@ -36,7 +36,7 @@ const { items, total } = await queryMedia(db, {
   sort,
   page,
   pageSize,
-});
+}, kv);
 
 const totalPages = Math.max(1, Math.ceil(total / pageSize));
 const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1') ? origin : `https://${edition.host}`;

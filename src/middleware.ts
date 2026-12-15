@@ -14,6 +14,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.origin = url.origin;
   context.locals.isSubdomain = isSubdomain;
   context.locals.db = runtimeEnv?.DB ?? null;
+  context.locals.kv = runtimeEnv?.SESSION ?? null;
   context.locals.envVars = {
     TMDB_API_KEY: typeof runtimeEnv?.TMDB_API_KEY === 'string' ? runtimeEnv.TMDB_API_KEY : undefined,
     GEMINI_API_KEY: typeof runtimeEnv?.GEMINI_API_KEY === 'string' ? runtimeEnv.GEMINI_API_KEY : undefined,
@@ -34,7 +35,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const edgeCache = isCacheableGet
     ? (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default
     : undefined;
-  const cacheKey = isCacheableGet ? new Request(url.toString(), { method: 'GET' }) : null;
+
+  let cacheKey: Request | null = null;
+  if (isCacheableGet) {
+    const cleanUrl = new URL(url.toString());
+    for (const p of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid']) {
+      cleanUrl.searchParams.delete(p);
+    }
+    cacheKey = new Request(cleanUrl.toString(), { method: 'GET' });
+  }
 
   if (edgeCache && cacheKey) {
     try {
@@ -61,7 +70,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   ) {
     const headers = new Headers(response.headers);
     if (!headers.has('Cache-Control')) {
-      headers.set('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
+      headers.set('Cache-Control', 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
     }
     if (!headers.has('Vary')) {
       headers.set('Vary', 'Accept-Encoding');
