@@ -236,10 +236,11 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
     if (pingByLang[lang].length < 8) pingByLang[lang].push(slug);
   };
 
-  // 1. CheapShark hourly live Steam sales
+  // 1. Live PC Steam deals (CheapShark with Steam Featured Specials automatic fallback)
   const csPage = (await getCursor(env.DB, 'cheapshark')) % 8;
   const deals = await fetchJson<Array<{ title: string; steamAppID?: string; salePrice: string; normalPrice: string; savings: string; metacriticScore?: string; steamRatingPercent?: string; dealID: string; releaseDate?: number }>>(
-    `https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&sortBy=DealRating&pageSize=25&pageNumber=${csPage}`
+    `https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&sortBy=DealRating&pageSize=25&pageNumber=${csPage}`,
+    { headers: { Accept: 'application/json' } }
   );
   let csAdded = 0;
   for (const d of deals || []) {
@@ -248,17 +249,18 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
     const savingsPct = Math.round(Number(d.savings || 0));
     const score = Number(d.metacriticScore || d.steamRatingPercent || 80);
     const dealUrl = `https://www.cheapshark.com/redirect?dealID=${d.dealID}`;
+    const relYear = d.releaseDate ? new Date(d.releaseDate * 1000).getUTCFullYear() : 2025;
     await upsertRow(env.DB, {
       slug,
       type: 'game',
       title: d.title,
-      year: d.releaseDate ? new Date(d.releaseDate * 1000).getUTCFullYear() : 2024,
+      year: relYear >= 1995 && relYear <= 2028 ? relYear : 2025,
       runtimeLabel: 'PC Steam Deal',
       posterUrl: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${d.steamAppID}/header.jpg`,
       genres: ['PC Game', 'Deal'],
       creators: ['Steam Store'],
       originCountry: 'US',
-      worthScore: Math.min(97, Math.max(72, score)),
+      worthScore: Math.min(97, Math.max(74, score)),
       communityScore: score,
       stats: inferStats(['Action', 'Adventure'], 'game', score),
       regions: ['US', 'DE', 'FR', 'ES', 'BR', 'SA', 'EG', 'JP'],
@@ -269,22 +271,64 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
       sourcePlatform: 'CheapShark',
       sourceId: d.steamAppID,
       sourceUrl: dealUrl,
-      tagline: `${d.title} on Steam — $${d.salePrice} (${savingsPct}% Off).`,
+      tagline: `${d.title} on Steam — currently $${d.salePrice} (${savingsPct}% Off live PC game deal).`,
     });
     recordAdded(slug, 'en');
     csAdded++;
   }
+  if (csAdded === 0) {
+    const steam = await fetchJson<{ specials?: { items?: Array<{ id: number; name: string; discounted: boolean; discount_percent: number; original_price?: number; final_price?: number; large_capsule_image?: string; header_image?: string }> }; new_releases?: { items?: Array<{ id: number; name: string; discounted: boolean; discount_percent: number; original_price?: number; final_price?: number; large_capsule_image?: string; header_image?: string }> } }>(
+      'https://store.steampowered.com/api/featuredcategories?cc=us&l=en',
+      { headers: { Accept: 'application/json' } }
+    );
+    const combined = [...(steam?.specials?.items || []), ...(steam?.new_releases?.items || [])].slice(0, 20);
+    for (const g of combined) {
+      if (!g.id || !g.name) continue;
+      const slug = slugify(`steam-${g.name}`);
+      const saleUsd = ((g.final_price || 1999) / 100).toFixed(2);
+      const normUsd = ((g.original_price || g.final_price || 2999) / 100).toFixed(2);
+      const pct = g.discount_percent || 0;
+      const steamUrl = `https://store.steampowered.com/app/${g.id}`;
+      await upsertRow(env.DB, {
+        slug,
+        type: 'game',
+        title: g.name,
+        year: 2026,
+        runtimeLabel: pct > 0 ? 'Steam Featured Deal' : '2026 PC Release',
+        posterUrl: g.header_image || g.large_capsule_image || `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.id}/header.jpg`,
+        genres: pct > 0 ? ['PC Game', 'Deal'] : ['PC Game', 'New Release'],
+        creators: ['Steam Store'],
+        originCountry: 'US',
+        worthScore: 84,
+        communityScore: 82,
+        stats: inferStats(['Action', 'Adventure'], 'game', 84),
+        regions: ['US', 'DE', 'FR', 'ES', 'BR', 'SA', 'EG', 'JP'],
+        cultureTags: ['en', 'de', 'fr', 'es', 'pt', 'ar', 'ja'],
+        trendStatus: pct > 0 ? 'deal' : 'rising',
+        dealInfo: pct > 0 ? { salePrice: `$${saleUsd}`, normalPrice: `$${normUsd}`, savingsPct: pct, storeName: 'Steam' } : null,
+        providers: [{ name: pct > 0 ? `Steam (${pct}% Off)` : 'Steam Store', type: 'buy', url: steamUrl, badge: `$${saleUsd}` }],
+        sourcePlatform: 'Steam',
+        sourceId: String(g.id),
+        sourceUrl: steamUrl,
+        tagline: pct > 0
+          ? `${g.name} featured on Steam at $${saleUsd} (${pct}% off regular $${normUsd}).`
+          : `${g.name} — trending 2026 PC release available now on Steam ($${saleUsd}).`,
+      });
+      recordAdded(slug, 'en');
+      csAdded++;
+    }
+  }
   await bumpCursor(env.DB, 'cheapshark', csPage + 1, csAdded);
 
-  // 2. AniList paginated anime
-  const aniPage = await getCursor(env.DB, 'anilist');
+  // 2. AniList fresh 2025-2026 trending seasonal anime
+  const aniPage = ((await getCursor(env.DB, 'anilist')) % 12) + 1;
   const ani = await fetchJson<{ data?: { Page?: { media?: Array<{ id: number; title: { english?: string; romaji?: string; native?: string }; coverImage?: { extraLarge?: string }; bannerImage?: string; genres?: string[]; episodes?: number; averageScore?: number; seasonYear?: number; isAdult?: boolean; studios?: { nodes?: Array<{ name: string }> }; trailer?: { id?: string; site?: string }; externalLinks?: Array<{ site: string; url: string }>; siteUrl: string }> } } }>(
     'https://graphql.anilist.co',
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        query: `query($p:Int){ Page(page:$p,perPage:20){ media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){ id title{english romaji native} coverImage{extraLarge} bannerImage genres episodes averageScore seasonYear isAdult studios(isMain:true){nodes{name}} trailer{id site} externalLinks{site url} siteUrl } } }`,
+        query: `query($p:Int){ Page(page:$p,perPage:20){ media(type:ANIME,seasonYear_greater:2024,sort:[TRENDING_DESC,POPULARITY_DESC],isAdult:false){ id title{english romaji native} coverImage{extraLarge} bannerImage genres episodes averageScore seasonYear isAdult studios(isMain:true){nodes{name}} trailer{id site} externalLinks{site url} siteUrl } } }`,
         variables: { p: aniPage },
       }),
     }
@@ -332,74 +376,88 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
   }
   await bumpCursor(env.DB, 'anilist', aniPage >= 30 ? 1 : aniPage + 1, aniAdded);
 
-  // 3. TVMaze paginated global TV series
-  const tvmPage = await getCursor(env.DB, 'tvmaze');
-  const shows = await fetchJson<Array<{ id: number; name: string; premiered?: string; runtime?: number; genres?: string[]; rating?: { average?: number }; image?: { original?: string }; network?: { name?: string; country?: { code?: string } }; webChannel?: { name?: string }; officialSite?: string; url: string }>>(
-    `https://api.tvmaze.com/shows?page=${tvmPage}`
+  // 3. TVMaze LIVE streaming schedule (fresh airing shows instead of 1980s archive pages)
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const tvmCursor = await getCursor(env.DB, 'tvmaze');
+  const webSched = await fetchJson<Array<{ _embedded?: { show?: { id: number; name: string; premiered?: string; runtime?: number; genres?: string[]; rating?: { average?: number }; image?: { original?: string }; network?: { name?: string; country?: { code?: string } }; webChannel?: { name?: string; country?: { code?: string } }; officialSite?: string; url: string; summary?: string } } }>>(
+    `https://api.tvmaze.com/schedule/web?date=${todayIso}`
   );
   let tvmAdded = 0;
-  for (const s of (shows || []).filter((x) => x.image?.original && (x.rating?.average || 0) >= 7.0).slice(0, 25)) {
+  const seenShows = new Set<number>();
+  for (const ep of webSched || []) {
+    const s = ep._embedded?.show;
+    if (!s || !s.image?.original || seenShows.has(s.id)) continue;
+    seenShows.add(s.id);
+    const premYear = Number((s.premiered || '2025').slice(0, 4)) || 2025;
+    if (premYear < 2022) continue;
     const slug = slugify(`tv-${s.name}`);
-    const score = Math.round((s.rating?.average || 7.4) * 10);
+    const score = Math.round((s.rating?.average || 7.6) * 10);
     const genres = s.genres?.length ? s.genres : ['Drama'];
+    const cleanSummary = (s.summary || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const tagline = cleanSummary.length >= 40
+      ? cleanSummary.slice(0, 175)
+      : `${s.name} (${premYear}) — ${genres.slice(0, 3).join(' · ')} streaming series on ${s.webChannel?.name || s.network?.name || 'TV'}.`;
     await upsertRow(env.DB, {
       slug,
       type: 'series',
       title: s.name,
-      year: Number((s.premiered || '2018').slice(0, 4)) || 2018,
-      runtimeLabel: s.runtime ? `${s.runtime}m / ep` : 'TV Series',
-      posterUrl: s.image!.original!,
+      year: premYear,
+      runtimeLabel: s.runtime ? `${s.runtime}m / ep` : 'Streaming Series',
+      posterUrl: s.image.original,
       genres,
-      creators: [s.network?.name || s.webChannel?.name || 'TV Network'],
-      originCountry: s.network?.country?.code || 'US',
-      worthScore: Math.min(96, Math.max(70, score + 3)),
+      creators: [s.webChannel?.name || s.network?.name || 'Streaming Original'],
+      originCountry: s.webChannel?.country?.code || s.network?.country?.code || 'US',
+      worthScore: Math.min(96, Math.max(75, score + 4)),
       communityScore: score,
       stats: inferStats(genres, 'series', score),
-      regions: ['US', 'FR', 'DE', 'ES', 'BR'],
+      regions: ['US', 'GB', 'DE', 'FR', 'ES', 'SA', 'EG'],
       cultureTags: ['en', 'fr', 'de', 'es', 'pt'],
-      trendStatus: 'acclaimed',
+      trendStatus: 'rising',
       providers: [{ name: s.webChannel?.name || s.network?.name || 'TVMaze', type: 'stream', url: s.officialSite || s.url }],
       sourcePlatform: 'TVMaze',
       sourceId: String(s.id),
       sourceUrl: s.url,
-      tagline: `${genres.slice(0, 3).join(' · ')} series rated ${s.rating?.average || 7.5}/10.`,
+      tagline,
     });
     recordAdded(slug, 'en');
     tvmAdded++;
+    if (tvmAdded >= 18) break;
   }
-  await bumpCursor(env.DB, 'tvmaze', tvmPage >= 40 ? 0 : tvmPage + 1, tvmAdded);
+  await bumpCursor(env.DB, 'tvmaze', tvmCursor + 1, tvmAdded);
 
-  // 4. Open Library culturally rotating books
+  // 4. Open Library fresh 2024-2026 culturally rotating books
   const olIdx = (await getCursor(env.DB, 'openlibrary')) % OL_ROTATION.length;
   const olSpec = OL_ROTATION[olIdx];
   const olRes = await fetchJson<{ docs?: Array<{ key?: string; title?: string; author_name?: string[]; first_publish_year?: number; cover_i?: number }> }>(
-    `https://openlibrary.org/search.json?q=${encodeURIComponent(olSpec.q)}&limit=15`
+    `https://openlibrary.org/search.json?q=${encodeURIComponent(olSpec.q)}&sort=new&limit=18`
   );
   let olAdded = 0;
   for (const doc of olRes?.docs || []) {
     if (!doc.cover_i || !doc.title || !doc.key) continue;
     const cleanTitle = doc.title.trim();
     if (cleanTitle.length > 72 || /best psychological thriller|bestseller novel/i.test(cleanTitle)) continue;
+    const pubYear = doc.first_publish_year || 2025;
+    if (pubYear < 2018 || pubYear > 2027) continue;
     const author = (doc.author_name || []).filter(Boolean).slice(0, 2);
     if (author.length === 0) continue;
     const slug = slugify(`book-${cleanTitle}`);
-    const tagline = `${cleanTitle} by ${author[0]} (${doc.first_publish_year || 2000}) — classic ${olSpec.culture.toUpperCase()} literature indexed via Open Library.`;
+    const tagline = `${cleanTitle} by ${author[0]} (${pubYear}) — contemporary ${olSpec.culture.toUpperCase()} book release indexed via Open Library.`;
     await upsertRow(env.DB, {
       slug,
       type: 'book',
       title: cleanTitle,
-      year: doc.first_publish_year || 2000,
+      year: pubYear,
       runtimeLabel: 'Book Edition',
       posterUrl: `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`,
-      genres: ['Literature', 'Classic'],
+      genres: ['Literature', 'New Release'],
       creators: author,
       originCountry: olSpec.country,
-      worthScore: 85,
-      communityScore: 84,
-      stats: inferStats(['Literature', 'Classic'], 'book', 85),
+      worthScore: 84,
+      communityScore: 82,
+      stats: inferStats(['Literature', 'Drama'], 'book', 84),
       regions: ['US', olSpec.country],
       cultureTags: ['en', olSpec.culture],
-      trendStatus: 'acclaimed',
+      trendStatus: 'rising',
       providers: [{ name: 'Open Library Official', type: 'read', url: `https://openlibrary.org${doc.key}` }],
       sourcePlatform: 'OpenLibrary',
       sourceId: doc.key,
@@ -411,17 +469,27 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
   }
   await bumpCursor(env.DB, 'openlibrary', olIdx + 1, olAdded);
 
-  // 5. Optional TMDB regional rotation (Movies & Series across all 8 native languages & cultures)
+  // 5. TMDB LIVE Trending + Fresh 2024-2026 Regional Releases across all 8 native languages
   if (env.TMDB_API_KEY) {
     const tmdbTick = await getCursor(env.DB, 'tmdb_tick');
     const spec = TMDB_CULTURE_ROTATION[tmdbTick % TMDB_CULTURE_ROTATION.length];
-    const page = (Math.floor(tmdbTick / TMDB_CULTURE_ROTATION.length) % 10) + 1;
+    const page = (Math.floor(tmdbTick / TMDB_CULTURE_ROTATION.length) % 5) + 1;
+    let tmdbAdded = 0;
     for (const kind of ['movie', 'tv'] as const) {
-      const tmdb = await fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; vote_count?: number; genre_ids?: number[]; adult?: boolean; overview?: string }> }>(
-        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&with_original_language=${spec.lang}&language=${spec.locale}&sort_by=popularity.desc&vote_count.gte=25&page=${page}`
-      );
-      for (const item of (tmdb?.results || []).slice(0, 12)) {
-        if (!item.poster_path) continue;
+      const dateParam = kind === 'movie' ? 'primary_release_date.gte=2024-06-01' : 'first_air_date.gte=2024-06-01';
+      const [trendRes, discRes] = await Promise.all([
+        fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; vote_count?: number; genre_ids?: number[]; adult?: boolean; overview?: string }> }>(
+          `https://api.themoviedb.org/3/trending/${kind}/week?api_key=${env.TMDB_API_KEY}&language=${spec.locale}`
+        ),
+        fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; vote_count?: number; genre_ids?: number[]; adult?: boolean; overview?: string }> }>(
+          `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&with_original_language=${spec.lang}&language=${spec.locale}&sort_by=popularity.desc&${dateParam}&vote_count.gte=15&page=${page}`
+        ),
+      ]);
+      const combined = [...(trendRes?.results || []).slice(0, 8), ...(discRes?.results || []).slice(0, 10)];
+      const seenTmdb = new Set<number>();
+      for (const item of combined) {
+        if (!item.poster_path || seenTmdb.has(item.id)) continue;
+        seenTmdb.add(item.id);
         const cleanOverview = (item.overview || '').replace(/\s+/g, ' ').trim();
         if (cleanOverview.length < 45) continue;
         const localizedTitle = item.title || item.name || `TMDB ${item.id}`;
@@ -430,9 +498,9 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
         const slug = latinSeed
           ? `tmdb-${kind === 'movie' ? 'm' : 'tv'}-${latinSeed}-${item.id}`.slice(0, 64)
           : `tmdb-${spec.lang}-${kind === 'movie' ? 'm' : 'tv'}-${item.id}`;
-        const score = Math.min(95, Math.max(66, Math.round((item.vote_average || 7.4) * 10)));
-        const worthScore = Math.min(96, Math.max(70, score + 3));
-        const year = Number((item.release_date || item.first_air_date || '2024').slice(0, 4)) || 2024;
+        const score = Math.min(95, Math.max(70, Math.round((item.vote_average || 7.5) * 10)));
+        const worthScore = Math.min(96, Math.max(74, score + 4));
+        const year = Number((item.release_date || item.first_air_date || '2026').slice(0, 4)) || 2026;
         const tagline = cleanOverview.slice(0, 180);
         const mappedGenres = (item.genre_ids || [])
           .map((gid) => TMDB_GENRE_MAP[gid])
@@ -474,9 +542,10 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
           translations,
         });
         recordAdded(slug, spec.lang);
+        tmdbAdded++;
       }
     }
-    await bumpCursor(env.DB, 'tmdb_tick', tmdbTick + 1, 20);
+    await bumpCursor(env.DB, 'tmdb_tick', tmdbTick + 1, tmdbAdded);
   }
 
   // 6. Ping IndexNow ONLY on the subdomain(s) where each item actually has localized content

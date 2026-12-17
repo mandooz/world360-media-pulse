@@ -1,0 +1,17 @@
+# World360 Media Pulse
+
+> Multilingual 8-edition entertainment encyclopedia for Movies, Series, Anime, Games, and Books with Story DNA matching, Emotional Radar, and live 2025-2026 release tracking.
+
+## Core Pages
+- [English Edition](https://en.media.world360hub.com/): Movies, TV series, anime, games, and books worth-your-time index.
+- [Arabic Edition](https://ar.media.world360hub.com/): نبض الميديا — السينما العربية والعالمية، الأنمي، الألعاب والكتب.
+- [Story DNA Matcher](https://en.media.world360hub.com/dna): Cross-medium story recommendation engine.
+- [Live Steam & Game Deals](https://en.media.world360hub.com/deals): Automated hourly PC game deal radar.
+
+## World360 Network
+- [World360 AI Tools Radar](https://world360hub.com)
+- [LocalAI Bench](https://bench.world360hub.com)
+- [SaaS Exit Radar](https://saas.world360hub.com)
+- [TrueSalaryMap](https://salary.world360hub.com)
+- [VisaPulse](https://visa.world360hub.com)
+- [SiteLeakScan](https://scan.world360hub.com)

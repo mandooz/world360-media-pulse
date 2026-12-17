@@ -264,10 +264,16 @@ export function prioritizeProvidersForEdition(item: MediaItem, lang: LangCode): 
 function culturalRelevanceScore(item: MediaItem, lang: LangCode): number {
   const ed = EDITIONS[lang];
   let bonus = 0;
-  if (ed.nativeCountries.includes(item.originCountry)) bonus += 500;
-  if (item.cultureTags?.includes(lang) && item.cultureTags.length <= 3) bonus += 250;
-  if (item.regions.some((r) => ed.regions.includes(r)) && item.regions.length <= 3) bonus += 150;
-  if (item.translations?.[lang]?.title || item.translations?.[lang]?.tagline) bonus += 60;
+  if (ed.nativeCountries.includes(item.originCountry)) bonus += 420;
+  if (item.cultureTags?.includes(lang) && item.cultureTags.length <= 3) bonus += 210;
+  if (item.regions.some((r) => ed.regions.includes(r)) && item.regions.length <= 3) bonus += 120;
+  if (item.translations?.[lang]?.title || item.translations?.[lang]?.tagline) bonus += 75;
+  // Recency boost so 2025-2026 releases surface ahead of decades-old classics
+  if (item.year >= 2026) bonus += 240;
+  else if (item.year === 2025) bonus += 165;
+  else if (item.year === 2024) bonus += 80;
+  else if (item.year < 2015) bonus -= 40;
+  if (item.trendStatus === 'rising' || item.trendStatus === 'deal') bonus += 60;
   return item.worthScore + bonus;
 }
 
@@ -405,7 +411,7 @@ async function fetchIndexedCulturalPool(
   lang: LangCode,
   kv?: KVNamespaceLike | null
 ): Promise<MediaItem[]> {
-  const cacheKey = `v3:pool:${lang}`;
+  const cacheKey = `v5:pool:${lang}`;
   const memHit = memGet<MediaItem[]>(cacheKey);
   if (memHit && memHit.length > 0) return memHit;
 
@@ -419,14 +425,23 @@ async function fetchIndexedCulturalPool(
     try {
       const ed = EDITIONS[lang];
       const placeholders = ed.nativeCountries.map(() => '?').join(', ');
-      const [nativeRes, ...typeRes] = await Promise.all([
+      const [nativeRes, recentRes, ...typeRes] = await Promise.all([
         db
-          .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 60`)
+          .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 50`)
           .bind(...ed.nativeCountries)
+          .all<DbRow>(),
+        db
+          .prepare('SELECT * FROM media_items WHERE year >= 2025 ORDER BY year DESC, worth_score DESC LIMIT 60')
           .all<DbRow>(),
         ...ALL_TYPES.map((t) =>
           db
-            .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT 24')
+            .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY year DESC, worth_score DESC LIMIT 20')
+            .bind(t)
+            .all<DbRow>()
+        ),
+        ...ALL_TYPES.map((t) =>
+          db
+            .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT 12')
             .bind(t)
             .all<DbRow>()
         ),
@@ -435,6 +450,7 @@ async function fetchIndexedCulturalPool(
       const seen = new Set<string>();
       const merged: MediaItem[] = [];
       const allRows = [
+        ...(recentRes.results || []),
         ...(nativeRes.results || []),
         ...typeRes.flatMap((r) => r.results || []),
       ];
@@ -447,7 +463,7 @@ async function fetchIndexedCulturalPool(
       if (merged.length > 0) {
         merged.sort((a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang) || b.year - a.year);
         memSet(cacheKey, merged, 10 * 60_000);
-        await kvPutSafe(kv, cacheKey, merged, 3600);
+        await kvPutSafe(kv, cacheKey, merged, 1800);
         return merged;
       }
     } catch (err) {
@@ -584,7 +600,11 @@ export async function queryMedia(
 
       const queries: Array<Promise<{ results?: DbRow[] }>> = [
         db
-          .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT ? OFFSET ?')
+          .prepare(
+            opts.sort === 'worth'
+              ? 'SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT ? OFFSET ?'
+              : 'SELECT * FROM media_items WHERE type = ? ORDER BY year DESC, worth_score DESC LIMIT ? OFFSET ?'
+          )
           .bind(opts.type, fetchCap, fetchOff)
           .all<DbRow>(),
       ];
@@ -594,8 +614,14 @@ export async function queryMedia(
         const placeholders = ed.nativeCountries.map(() => '?').join(', ');
         queries.unshift(
           db
-            .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 60`)
+            .prepare(`SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 50`)
             .bind(...ed.nativeCountries)
+            .all<DbRow>()
+        );
+        queries.push(
+          db
+            .prepare('SELECT * FROM media_items WHERE type = ? ORDER BY worth_score DESC LIMIT 16')
+            .bind(opts.type)
             .all<DbRow>()
         );
       }
@@ -1130,12 +1156,15 @@ export async function getHomePageBundle(
   const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
   const showcase: MediaItem[] = [];
   for (const t of types) {
-    const hit = pool.find((i) => i.type === t) || fallbackSorted.find((i) => i.type === t);
+    const hit =
+      pool.find((i) => i.type === t && i.year >= 2025) ||
+      pool.find((i) => i.type === t) ||
+      fallbackSorted.find((i) => i.type === t);
     if (hit) showcase.push(hit);
   }
 
-  const regionalItems = pool.filter((i) => i.regions.includes(defaultRegion)).slice(0, 8);
-  const catalogItems = pool.slice(0, 24);
+  const regionalItems = pool.filter((i) => i.regions.includes(defaultRegion)).slice(0, 12);
+  const catalogItems = pool.slice(0, 36);
   const dnaOptions = pool.slice(0, 40);
 
   const vsPairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }> = [];
