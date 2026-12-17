@@ -199,15 +199,20 @@ export function editionSwitchUrl(
   return `${currentOrigin}${pathNormalized}${sep}lang=${targetLang}`;
 }
 
-export function getSubdomainHreflangs(cleanPath: string): Array<{ hreflang: string; href: string }> {
+export function getSubdomainHreflangs(
+  cleanPath: string,
+  allowedLangs?: readonly LangCode[]
+): Array<{ hreflang: string; href: string }> {
   const pathNormalized = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
-  const list = SUPPORTED_LANGS.map((code) => ({
+  const activeLangs = allowedLangs && allowedLangs.length > 0 ? allowedLangs : SUPPORTED_LANGS;
+  const list = activeLangs.map((code) => ({
     hreflang: EDITIONS[code].hreflang,
     href: `https://${EDITIONS[code].host}${pathNormalized}`,
   }));
+  const defaultCode: LangCode = activeLangs.includes('en') ? 'en' : activeLangs[0];
   list.push({
     hreflang: 'x-default',
-    href: `https://${EDITIONS.en.host}${pathNormalized}`,
+    href: `https://${EDITIONS[defaultCode].host}${pathNormalized}`,
   });
   return list;
 }

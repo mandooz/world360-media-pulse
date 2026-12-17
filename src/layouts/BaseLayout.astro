@@ -7,6 +7,7 @@ import AdSlot from '@/components/AdSlot.astro';
 import { ADS_CONFIG } from '@/config/ads';
 import { SITE_CONFIG } from '@/config/site';
 import { getUi } from '@/i18n/translations';
+import type { LangCode } from '@/types/media';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   includeHreflang?: boolean;
+  hreflangLangs?: LangCode[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -27,6 +29,7 @@ const {
   ogImage,
   noindex = false,
   includeHreflang = true,
+  hreflangLangs,
   jsonLd,
 } = Astro.props;
 
@@ -47,6 +50,7 @@ const t = getUi(lang);
       ogImage={ogImage}
       noindex={noindex}
       includeHreflang={includeHreflang}
+      hreflangLangs={hreflangLangs}
       jsonLd={jsonLd}
     />
     <script is:inline>

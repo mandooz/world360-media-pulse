@@ -4,18 +4,18 @@ import { getSitemapMediaSlugs } from '@/lib/encyclopedia';
 
 export const GET: APIRoute = async (context) => {
   const page = Math.max(1, Number(context.params.page || 1) || 1);
-  const { lang, db } = context.locals;
+  const { lang, db, kv } = context.locals;
   const base = `https://${EDITIONS[lang].host}`;
-  const rows = await getSitemapMediaSlugs(db, page, 1000, lang);
+  const rows = await getSitemapMediaSlugs(db, page, 500, lang, kv);
 
   const urls = rows
     .map((r) => {
       const p = `/media/${r.slug}`;
-      const alternates = getSubdomainHreflangs(p)
+      const alternates = getSubdomainHreflangs(p, r.indexableLangs)
         .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
         .join('\n');
-      const priority = r.isNative ? '0.90' : '0.70';
-      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${r.updatedAt}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`;
+      const priority = r.isNative ? '0.90' : '0.75';
+      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${r.updatedAt}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`;
     })
     .join('\n');
 

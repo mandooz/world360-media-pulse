@@ -1,5 +1,5 @@
 import corpusData from '@/data/corpus.min.json';
-import { EDITIONS } from '@/config/editions';
+import { EDITIONS, SUPPORTED_LANGS } from '@/config/editions';
 import type { D1DatabaseLike, KVNamespaceLike } from '@/env';
 import { fetchLiveItemBySlug, searchLiveApis } from '@/lib/live-api';
 import type { DnaTrait, EmotionalProfile, LangCode, LocalizedCopy, MediaItem, MediaType, RegionCode } from '@/types/media';
@@ -289,6 +289,61 @@ let d1CooldownUntil = 0;
 
 function isD1Available(db: D1DatabaseLike | null): db is D1DatabaseLike {
   return Boolean(db) && Date.now() >= d1CooldownUntil;
+}
+
+export function isD1Degraded(db: D1DatabaseLike | null): boolean {
+  return Boolean(db) && Date.now() < d1CooldownUntil;
+}
+
+function isTrivialTagline(tagline: string, title: string, year: number): boolean {
+  const clean = tagline.trim().toLowerCase();
+  if (!clean) return true;
+  if (clean === `${title.trim().toLowerCase()} (${year})`) return true;
+  if (/^[a-z\s·]+ \(\d{4}\)$/.test(clean) && clean.length < 36) return true;
+  if (/\bby author\.?$/i.test(clean) && clean.length < 40) return true;
+  return false;
+}
+
+/**
+ * Quality gate to prevent Thin / Scaled Content across the 8 language subdomains.
+ * Only allows indexing on a language subdomain when the item has genuine localized copy
+ * for that language (not an untranslated 1-line fallback stub).
+ */
+export function isIndexableForLang(item: MediaItem, lang: LangCode): boolean {
+  if (!item || !item.slug || !item.title || !item.posterUrl) return false;
+  if (item.title.length > 90) return false;
+
+  const tr = item.translations?.[lang];
+  const tagline = (tr?.tagline || '').trim();
+  const hasRealLocalizedTagline =
+    tagline.length >= 36 && !isTrivialTagline(tagline, tr?.title || item.title, item.year);
+
+  if (lang === 'en') {
+    if (hasRealLocalizedTagline) return true;
+    const isNativeEn = EDITIONS.en.nativeCountries.includes(item.originCountry);
+    return isNativeEn && tagline.length >= 28 && !isTrivialTagline(tagline, item.title, item.year);
+  }
+
+  if (hasRealLocalizedTagline) return true;
+
+  const isNativeCulture = EDITIONS[lang].nativeCountries.includes(item.originCountry);
+  return isNativeCulture && tagline.length >= 24 && !isTrivialTagline(tagline, tr?.title || item.title, item.year);
+}
+
+export function getIndexableLangsForItem(item: MediaItem): LangCode[] {
+  return SUPPORTED_LANGS.filter((code) => isIndexableForLang(item, code));
+}
+
+export function isValidComparisonPair(a: MediaItem, b: MediaItem, lang: LangCode): boolean {
+  if (!a || !b || a.slug === b.slug) return false;
+  if (a.type !== b.type) return false;
+  if (a.worthScore < 78 || b.worthScore < 78) return false;
+  if (!isIndexableForLang(a, lang) || !isIndexableForLang(b, lang)) return false;
+  const genresA = new Set(a.genres.map((g) => g.toLowerCase()));
+  const traitsA = new Set(a.dnaTraits);
+  const sharesGenre = b.genres.some((g) => genresA.has(g.toLowerCase()));
+  const sharesTrait = b.dnaTraits.some((t) => traitsA.has(t));
+  return sharesGenre || sharesTrait;
 }
 
 function noteD1Failure(err: unknown): void {
@@ -613,31 +668,43 @@ export async function queryMedia(
   return { items: list.slice(offset, offset + pageSize), total };
 }
 
-export async function getMediaBySlug(
+export async function lookupMediaBySlug(
   db: D1DatabaseLike | null,
   slug: string,
   tmdbApiKey?: string
-): Promise<MediaItem | null> {
+): Promise<{ item: MediaItem | null; degraded: boolean }> {
+  let d1Failed = Boolean(db) && !isD1Available(db);
+
   if (isD1Available(db)) {
     try {
       const row = await db.prepare('SELECT * FROM media_items WHERE slug = ? LIMIT 1').bind(slug).first<DbRow>();
-      if (row) return rowToItem(row);
+      if (row) return { item: rowToItem(row), degraded: false };
     } catch (err) {
       noteD1Failure(err);
+      d1Failed = true;
     }
   }
 
   const localHit = FALLBACK_CORPUS.find((i) => i.slug === slug);
-  if (localHit) return localHit;
+  if (localHit) return { item: localHit, degraded: false };
 
   if (slug.startsWith('live-')) {
     const liveItem = await fetchLiveItemBySlug(slug, tmdbApiKey);
     if (liveItem) {
       await upsertMediaToD1(db, liveItem);
-      return liveItem;
+      return { item: liveItem, degraded: false };
     }
   }
-  return null;
+  return { item: null, degraded: d1Failed };
+}
+
+export async function getMediaBySlug(
+  db: D1DatabaseLike | null,
+  slug: string,
+  tmdbApiKey?: string
+): Promise<MediaItem | null> {
+  const res = await lookupMediaBySlug(db, slug, tmdbApiKey);
+  return res.item;
 }
 
 export async function searchEncyclopedia(
@@ -947,39 +1014,94 @@ export async function getCatalogCounts(
   return { total: FALLBACK_CORPUS.length, byType, usingD1: false };
 }
 
+export interface SitemapMediaEntry {
+  slug: string;
+  updatedAt: string;
+  isNative: boolean;
+  indexableLangs: LangCode[];
+}
+
+const MAX_SITEMAP_ITEMS_PER_LANG = 1500;
+
 export async function getSitemapMediaSlugs(
   db: D1DatabaseLike | null,
   page: number,
-  pageSize = 1000,
-  lang: LangCode = 'en'
-): Promise<Array<{ slug: string; updatedAt: string; isNative: boolean }>> {
-  const offset = (Math.max(1, page) - 1) * pageSize;
-  const ed = EDITIONS[lang];
-  if (isD1Available(db)) {
-    try {
-      const rows = await db
-        .prepare('SELECT slug, updated_at, origin_country, culture_tags_json FROM media_items ORDER BY updated_at DESC LIMIT ? OFFSET ?')
-        .bind(pageSize, offset)
-        .all<{ slug: string; updated_at: string; origin_country: string; culture_tags_json?: string | null }>();
-      if (rows.results?.length) {
-        return rows.results.map((r) => ({
-          slug: r.slug,
-          updatedAt: r.updated_at,
-          isNative: ed.nativeCountries.includes(r.origin_country) || (r.culture_tags_json || '').includes(`"${lang}"`),
-        }));
-      }
-    } catch (err) {
-      noteD1Failure(err);
+  pageSize = 500,
+  lang: LangCode = 'en',
+  kv?: KVNamespaceLike | null
+): Promise<SitemapMediaEntry[]> {
+  const cacheKey = `v4:sitemap:${lang}`;
+  let allQualified = memGet<SitemapMediaEntry[]>(cacheKey) || (await kvGetSafe<SitemapMediaEntry[]>(kv, cacheKey));
+
+  if (!allQualified) {
+    const ed = EDITIONS[lang];
+    const seen = new Set<string>();
+    const collected: SitemapMediaEntry[] = [];
+
+    const consider = (item: MediaItem) => {
+      if (seen.has(item.slug)) return;
+      if (!isIndexableForLang(item, lang)) return;
+      seen.add(item.slug);
+      collected.push({
+        slug: item.slug,
+        updatedAt: item.updatedAt,
+        isNative:
+          ed.nativeCountries.includes(item.originCountry) ||
+          Boolean(item.cultureTags?.includes(lang) && item.cultureTags.length <= 3),
+        indexableLangs: getIndexableLangsForItem(item),
+      });
+    };
+
+    // 1. Always include qualified curated fallback items first (guaranteed localized quality)
+    const sortedFallback = [...FALLBACK_CORPUS].sort(
+      (a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang)
+    );
+    for (const item of sortedFallback) {
+      consider(item);
+      if (collected.length >= MAX_SITEMAP_ITEMS_PER_LANG) break;
     }
+
+    // 2. Add top native/localized D1 items using indexed queries only (no full-table spam)
+    if (isD1Available(db) && collected.length < MAX_SITEMAP_ITEMS_PER_LANG) {
+      try {
+        const placeholders = ed.nativeCountries.map(() => '?').join(', ');
+        const [nativeRes, topRes] = await Promise.all([
+          db
+            .prepare(
+              `SELECT * FROM media_items WHERE origin_country IN (${placeholders}) ORDER BY worth_score DESC LIMIT 400`
+            )
+            .bind(...ed.nativeCountries)
+            .all<DbRow>(),
+          db
+            .prepare('SELECT * FROM media_items ORDER BY worth_score DESC LIMIT 600')
+            .all<DbRow>(),
+        ]);
+        for (const r of [...(nativeRes.results || []), ...(topRes.results || [])]) {
+          consider(rowToItem(r));
+          if (collected.length >= MAX_SITEMAP_ITEMS_PER_LANG) break;
+        }
+      } catch (err) {
+        noteD1Failure(err);
+      }
+    }
+
+    allQualified = collected;
+    memSet(cacheKey, allQualified, 30 * 60_000);
+    await kvPutSafe(kv, cacheKey, allQualified, 7200);
   }
-  const sorted = [...FALLBACK_CORPUS].sort(
-    (a, b) => culturalRelevanceScore(b, lang) - culturalRelevanceScore(a, lang)
-  );
-  return sorted.slice(offset, offset + pageSize).map((i) => ({
-    slug: i.slug,
-    updatedAt: i.updatedAt,
-    isNative: ed.nativeCountries.includes(i.originCountry) || Boolean(i.cultureTags?.includes(lang) && i.cultureTags.length <= 3),
-  }));
+
+  const offset = (Math.max(1, page) - 1) * pageSize;
+  return allQualified.slice(offset, offset + pageSize);
+}
+
+export async function getSitemapMediaShardCount(
+  db: D1DatabaseLike | null,
+  lang: LangCode,
+  pageSize = 500,
+  kv?: KVNamespaceLike | null
+): Promise<number> {
+  const firstBatch = await getSitemapMediaSlugs(db, 1, MAX_SITEMAP_ITEMS_PER_LANG, lang, kv);
+  return Math.max(1, Math.ceil(firstBatch.length / pageSize));
 }
 
 export interface HomePageBundle {
@@ -1017,12 +1139,12 @@ export async function getHomePageBundle(
   const dnaOptions = pool.slice(0, 40);
 
   const vsPairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }> = [];
-  const sliceForPairs = pool.slice(0, 60);
+  const sliceForPairs = pool.filter((i) => isIndexableForLang(i, lang) && i.worthScore >= 80).slice(0, 60);
   for (const t of types) {
     const group = sliceForPairs.filter((i) => i.type === t);
-    for (let i = 0; i < Math.min(group.length - 1, 5); i++) {
+    for (let i = 0; i < Math.min(group.length - 1, 4); i++) {
       const a = group[i];
-      const b = group[i + 1];
+      const b = group.slice(i + 1).find((cand) => isValidComparisonPair(a, cand, lang));
       if (a && b) vsPairs.push({ a, b, pairSlug: `${a.slug}-vs-${b.slug}` });
     }
   }
@@ -1041,19 +1163,26 @@ export async function getHomePageBundle(
 export async function getTopComparisonPairs(
   db: D1DatabaseLike | null,
   lang: LangCode,
-  limit = 24,
+  limit = 20,
   kv?: KVNamespaceLike | null
-): Promise<Array<{ a: MediaItem; b: MediaItem; pairSlug: string }>> {
-  const pool = (await fetchIndexedCulturalPool(db, lang, kv)).slice(0, 50);
-  const pairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string }> = [];
+): Promise<Array<{ a: MediaItem; b: MediaItem; pairSlug: string; indexableLangs: LangCode[] }>> {
+  const pool = (await fetchIndexedCulturalPool(db, lang, kv))
+    .filter((i) => isIndexableForLang(i, lang) && i.worthScore >= 80)
+    .slice(0, 60);
+  const pairs: Array<{ a: MediaItem; b: MediaItem; pairSlug: string; indexableLangs: LangCode[] }> = [];
+  const seenPairs = new Set<string>();
   const types: MediaType[] = ['movie', 'series', 'anime', 'game', 'book'];
   for (const t of types) {
     const group = pool.filter((i) => i.type === t);
     for (let i = 0; i < Math.min(group.length - 1, 5); i++) {
       const a = group[i];
-      const b = group[i + 1];
+      const b = group.slice(i + 1).find((cand) => isValidComparisonPair(a, cand, lang));
       if (a && b) {
-        pairs.push({ a, b, pairSlug: `${a.slug}-vs-${b.slug}` });
+        const pairSlug = `${a.slug}-vs-${b.slug}`;
+        if (seenPairs.has(pairSlug)) continue;
+        seenPairs.add(pairSlug);
+        const indexableLangs = SUPPORTED_LANGS.filter((code) => isValidComparisonPair(a, b, code));
+        pairs.push({ a, b, pairSlug, indexableLangs });
       }
     }
   }

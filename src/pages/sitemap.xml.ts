@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { EDITIONS } from '@/config/editions';
-import { getCatalogCounts } from '@/lib/encyclopedia';
+import { getSitemapMediaShardCount } from '@/lib/encyclopedia';
 
 export const GET: APIRoute = async (context) => {
   const { lang, origin, db, kv } = context.locals;
@@ -8,8 +8,7 @@ export const GET: APIRoute = async (context) => {
     ? origin
     : `https://${EDITIONS[lang].host}`;
 
-  const { total } = await getCatalogCounts(db, kv);
-  const mediaShards = Math.max(1, Math.ceil(total / 1000));
+  const mediaShards = await getSitemapMediaShardCount(db, lang, 500, kv);
   const now = new Date().toISOString();
 
   const entries = [`${base}/sitemap-hubs.xml`];

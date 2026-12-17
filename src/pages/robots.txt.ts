@@ -12,6 +12,10 @@ Allow: /
 Disallow: /admin
 Disallow: /stats
 Disallow: /api/
+Disallow: /search
+Disallow: /watchlist
+Disallow: /*?q=
+Disallow: /*?region=
 
 Sitemap: ${base}/sitemap.xml
 `;

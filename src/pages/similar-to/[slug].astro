@@ -5,17 +5,40 @@ import ShareBar from '@/components/ShareBar.astro';
 import SvgIcon from '@/components/SvgIcon.astro';
 import { EDITIONS, localHref } from '@/config/editions';
 import { getUi } from '@/i18n/translations';
-import { getLocalizedCopy, getMediaBySlug, getSimilarItems } from '@/lib/encyclopedia';
+import {
+  getIndexableLangsForItem,
+  getLocalizedCopy,
+  getSimilarItems,
+  isIndexableForLang,
+  lookupMediaBySlug,
+} from '@/lib/encyclopedia';
 
 const { slug } = Astro.params;
 const { lang, origin, isSubdomain, db, kv, envVars } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 
-const source = slug ? await getMediaBySlug(db, slug, envVars.TMDB_API_KEY) : null;
-if (!source) {
-  return Astro.redirect(localHref('/', lang, isSubdomain));
+const lookup = slug ? await lookupMediaBySlug(db, slug, envVars.TMDB_API_KEY) : { item: null, degraded: false };
+if (!lookup.item) {
+  if (lookup.degraded) {
+    return new Response('Temporarily unavailable — please retry shortly.', {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Retry-After': '300',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+  return new Response('Not Found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
 }
+const source = lookup.item;
+const indexable = isIndexableForLang(source, lang);
+const indexableLangs = getIndexableLangsForItem(source);
 
 const sourceCopy = getLocalizedCopy(source, lang);
 const similar = await getSimilarItems(db, source, 12, lang, kv);
@@ -43,6 +66,8 @@ const itemListSchema = {
   description={`${t.similarSub} — ${sourceCopy.displayTitle}`}
   canonicalPath={canonicalPath}
   ogImage={source.posterUrl}
+  noindex={!indexable}
+  hreflangLangs={indexableLangs}
   jsonLd={itemListSchema}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">

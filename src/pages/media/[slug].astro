@@ -9,8 +9,10 @@ import { DNA_TRAIT_LABELS, MEDIA_TYPES, REGIONS } from '@/config/site';
 import { getUi } from '@/i18n/translations';
 import {
   getCrossMediaDnaMatches,
+  getIndexableLangsForItem,
   getLocalizedCopy,
-  getMediaBySlug,
+  isIndexableForLang,
+  lookupMediaBySlug,
   prioritizeProvidersForEdition,
 } from '@/lib/encyclopedia';
 
@@ -19,10 +21,31 @@ const { lang, origin, isSubdomain, db, kv, envVars } = Astro.locals;
 const t = getUi(lang);
 const edition = EDITIONS[lang];
 
-const item = slug ? await getMediaBySlug(db, slug, envVars.TMDB_API_KEY) : null;
-if (!item) {
-  return Astro.redirect(localHref('/', lang, isSubdomain));
+const lookup = slug ? await lookupMediaBySlug(db, slug, envVars.TMDB_API_KEY) : { item: null, degraded: false };
+if (!lookup.item) {
+  if (lookup.degraded) {
+    return new Response('Temporarily unavailable — please retry shortly.', {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Retry-After': '300',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+  return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>404 — Not Found</title></head><body style="font-family:system-ui;background:#0b0f19;color:#e5e7eb;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>404</h1><p>This title could not be found.</p><a href="/" style="color:#60a5fa">Return Home</a></main></body></html>', {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
 }
+const item = lookup.item;
+const indexable = isIndexableForLang(item, lang);
+const indexableLangs = getIndexableLangsForItem(item);
 
 const copy = getLocalizedCopy(item, lang);
 const typeCfg = MEDIA_TYPES.find((m) => m.slug === item.type);
@@ -59,13 +82,6 @@ const itemSchema = {
   genre: item.genres,
   inLanguage: lang,
   url: pageUrl,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: (item.worthScore / 10).toFixed(1),
-    bestRating: '10',
-    worstRating: '1',
-    ratingCount: 140,
-  },
 };
 
 const faqSchema = {
@@ -121,6 +137,8 @@ const breadcrumbSchema = {
   canonicalPath={canonicalPath}
   ogType="article"
   ogImage={item.posterUrl}
+  noindex={!indexable}
+  hreflangLangs={indexableLangs}
   jsonLd={[itemSchema, faqSchema, breadcrumbSchema]}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">

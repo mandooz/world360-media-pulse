@@ -5,21 +5,21 @@ import { getSitemapMediaSlugs, getTopComparisonPairs } from '@/lib/encyclopedia'
 export const GET: APIRoute = async (context) => {
   const { lang, db, kv } = context.locals;
   const base = `https://${EDITIONS[lang].host}`;
-  const topSlugs = await getSitemapMediaSlugs(db, 1, 150, lang);
-  const vsPairs = await getTopComparisonPairs(db, lang, 40, kv);
+  const topSlugs = await getSitemapMediaSlugs(db, 1, 45, lang, kv);
+  const vsPairs = await getTopComparisonPairs(db, lang, 20, kv);
   const now = new Date().toISOString();
 
-  const paths = [
-    ...topSlugs.map((s) => `/similar-to/${s.slug}`),
-    ...vsPairs.map((v) => `/vs/${v.pairSlug}`),
+  const entries = [
+    ...topSlugs.map((s) => ({ path: `/similar-to/${s.slug}`, langs: s.indexableLangs })),
+    ...vsPairs.map((v) => ({ path: `/vs/${v.pairSlug}`, langs: v.indexableLangs })),
   ];
 
-  const urls = paths
-    .map((p) => {
-      const alternates = getSubdomainHreflangs(p)
+  const urls = entries
+    .map((entry) => {
+      const alternates = getSubdomainHreflangs(entry.path, entry.langs)
         .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
         .join('\n');
-      return `  <url>\n    <loc>${base}${p}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n${alternates}\n  </url>`;
+      return `  <url>\n    <loc>${base}${entry.path}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n${alternates}\n  </url>`;
     })
     .join('\n');
 

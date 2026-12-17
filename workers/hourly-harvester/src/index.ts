@@ -23,16 +23,14 @@ interface Env {
 }
 
 const UA = 'World360MediaPulse-Harvester/2.0 (https://media.world360hub.com; contact@world360hub.com)';
-const SUBDOMAIN_HOSTS = [
-  'en.media.world360hub.com',
-  'ar.media.world360hub.com',
-  'es.media.world360hub.com',
-  'fr.media.world360hub.com',
-  'de.media.world360hub.com',
-  'pt.media.world360hub.com',
-  'hi.media.world360hub.com',
-  'ja.media.world360hub.com',
-];
+
+const TMDB_GENRE_MAP: Record<number, string> = {
+  28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy', 80: 'Crime',
+  99: 'Documentary', 18: 'Drama', 10751: 'Family', 14: 'Fantasy', 36: 'History',
+  27: 'Horror', 10402: 'Music', 9648: 'Mystery', 10749: 'Romance', 878: 'Sci-Fi',
+  10770: 'TV Movie', 53: 'Thriller', 10752: 'War', 37: 'Western',
+  10759: 'Action & Adventure', 10765: 'Sci-Fi & Fantasy', 10768: 'War & Politics',
+};
 
 const TMDB_CULTURE_ROTATION = [
   { lang: 'ar', country: 'EG', region: 'EG', locale: 'ar-EG', verdictPrefix: 'يستاهل وقتك' },
@@ -231,6 +229,12 @@ async function upsertRow(
 
 async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string[] }> {
   const newSlugs: string[] = [];
+  const pingByLang: Record<string, string[]> = {};
+  const recordAdded = (slug: string, lang = 'en') => {
+    newSlugs.push(slug);
+    if (!pingByLang[lang]) pingByLang[lang] = [];
+    if (pingByLang[lang].length < 8) pingByLang[lang].push(slug);
+  };
 
   // 1. CheapShark hourly live Steam sales
   const csPage = (await getCursor(env.DB, 'cheapshark')) % 8;
@@ -267,7 +271,7 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
       sourceUrl: dealUrl,
       tagline: `${d.title} on Steam — $${d.salePrice} (${savingsPct}% Off).`,
     });
-    newSlugs.push(slug);
+    recordAdded(slug, 'en');
     csAdded++;
   }
   await bumpCursor(env.DB, 'cheapshark', csPage + 1, csAdded);
@@ -323,7 +327,7 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
       sourceUrl: a.siteUrl,
       tagline: `${genres.slice(0, 3).join(' · ')} anime (${a.seasonYear || 2024}) rated ${score}/100.`,
     });
-    newSlugs.push(slug);
+    recordAdded(slug, 'en');
     aniAdded++;
   }
   await bumpCursor(env.DB, 'anilist', aniPage >= 30 ? 1 : aniPage + 1, aniAdded);
@@ -360,7 +364,7 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
       sourceUrl: s.url,
       tagline: `${genres.slice(0, 3).join(' · ')} series rated ${s.rating?.average || 7.5}/10.`,
     });
-    newSlugs.push(slug);
+    recordAdded(slug, 'en');
     tvmAdded++;
   }
   await bumpCursor(env.DB, 'tvmaze', tvmPage >= 40 ? 0 : tvmPage + 1, tvmAdded);
@@ -374,16 +378,21 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
   let olAdded = 0;
   for (const doc of olRes?.docs || []) {
     if (!doc.cover_i || !doc.title || !doc.key) continue;
-    const slug = slugify(`book-${doc.title}`);
+    const cleanTitle = doc.title.trim();
+    if (cleanTitle.length > 72 || /best psychological thriller|bestseller novel/i.test(cleanTitle)) continue;
+    const author = (doc.author_name || []).filter(Boolean).slice(0, 2);
+    if (author.length === 0) continue;
+    const slug = slugify(`book-${cleanTitle}`);
+    const tagline = `${cleanTitle} by ${author[0]} (${doc.first_publish_year || 2000}) — classic ${olSpec.culture.toUpperCase()} literature indexed via Open Library.`;
     await upsertRow(env.DB, {
       slug,
       type: 'book',
-      title: doc.title,
+      title: cleanTitle,
       year: doc.first_publish_year || 2000,
       runtimeLabel: 'Book Edition',
       posterUrl: `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`,
       genres: ['Literature', 'Classic'],
-      creators: (doc.author_name || ['Author']).slice(0, 2),
+      creators: author,
       originCountry: olSpec.country,
       worthScore: 85,
       communityScore: 84,
@@ -395,9 +404,9 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
       sourcePlatform: 'OpenLibrary',
       sourceId: doc.key,
       sourceUrl: `https://openlibrary.org${doc.key}`,
-      tagline: `${doc.title} by ${(doc.author_name || ['Author'])[0]}.`,
+      tagline,
     });
-    newSlugs.push(slug);
+    recordAdded(slug, 'en');
     olAdded++;
   }
   await bumpCursor(env.DB, 'openlibrary', olIdx + 1, olAdded);
@@ -408,11 +417,13 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
     const spec = TMDB_CULTURE_ROTATION[tmdbTick % TMDB_CULTURE_ROTATION.length];
     const page = (Math.floor(tmdbTick / TMDB_CULTURE_ROTATION.length) % 10) + 1;
     for (const kind of ['movie', 'tv'] as const) {
-      const tmdb = await fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; adult?: boolean; overview?: string }> }>(
-        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&with_original_language=${spec.lang}&language=${spec.locale}&sort_by=popularity.desc&page=${page}`
+      const tmdb = await fetchJson<{ results?: Array<{ id: number; title?: string; name?: string; original_title?: string; original_name?: string; poster_path?: string; backdrop_path?: string; release_date?: string; first_air_date?: string; vote_average?: number; vote_count?: number; genre_ids?: number[]; adult?: boolean; overview?: string }> }>(
+        `https://api.themoviedb.org/3/discover/${kind}?api_key=${env.TMDB_API_KEY}&with_original_language=${spec.lang}&language=${spec.locale}&sort_by=popularity.desc&vote_count.gte=25&page=${page}`
       );
       for (const item of (tmdb?.results || []).slice(0, 12)) {
         if (!item.poster_path) continue;
+        const cleanOverview = (item.overview || '').replace(/\s+/g, ' ').trim();
+        if (cleanOverview.length < 45) continue;
         const localizedTitle = item.title || item.name || `TMDB ${item.id}`;
         const origTitle = item.original_title || item.original_name || localizedTitle;
         const latinSeed = slugify(origTitle) || slugify(localizedTitle);
@@ -422,23 +433,20 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
         const score = Math.min(95, Math.max(66, Math.round((item.vote_average || 7.4) * 10)));
         const worthScore = Math.min(96, Math.max(70, score + 3));
         const year = Number((item.release_date || item.first_air_date || '2024').slice(0, 4)) || 2024;
-        const tagline = (item.overview || localizedTitle).replace(/\s+/g, ' ').trim().slice(0, 160);
+        const tagline = cleanOverview.slice(0, 180);
+        const mappedGenres = (item.genre_ids || [])
+          .map((gid) => TMDB_GENRE_MAP[gid])
+          .filter(Boolean)
+          .slice(0, 3);
+        const finalGenres = mappedGenres.length > 0 ? mappedGenres : ['Drama'];
         const translations: Record<string, { title?: string; tagline?: string; verdict?: string; spoilerFreeHook?: string }> = {
           [spec.lang]: {
             title: localizedTitle,
             tagline,
             verdict: `${spec.verdictPrefix} ${worthScore}/100`,
-            spoilerFreeHook: `${year}`,
+            spoilerFreeHook: `${finalGenres.join(' · ')} (${year})`,
           },
         };
-        if (spec.lang !== 'en') {
-          translations.en = {
-            title: origTitle,
-            tagline: `${origTitle} (${year})`,
-            verdict: `${worthScore}/100 Worth Your Time`,
-            spoilerFreeHook: `${year}`,
-          };
-        }
 
         await upsertRow(env.DB, {
           slug,
@@ -449,12 +457,12 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
           runtimeLabel: kind === 'movie' ? 'Feature Film' : 'Series',
           posterUrl: `https://image.tmdb.org/t/p/w780${item.poster_path}`,
           backdropUrl: item.backdrop_path ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}` : undefined,
-          genres: ['Cinema', 'Trending'],
-          creators: ['TMDB Catalog'],
+          genres: finalGenres,
+          creators: ['TMDB Verified'],
           originCountry: spec.country,
           worthScore,
           communityScore: score,
-          stats: inferStats(['Drama'], kind === 'movie' ? 'movie' : 'series', score, item.adult),
+          stats: inferStats(finalGenres, kind === 'movie' ? 'movie' : 'series', score, item.adult),
           regions: spec.lang === 'ar' ? ['EG', 'SA'] : [spec.region],
           cultureTags: [spec.lang],
           trendStatus: 'rising',
@@ -465,31 +473,38 @@ async function runHarvestCycle(env: Env): Promise<{ added: number; slugs: string
           tagline,
           translations,
         });
-        newSlugs.push(slug);
+        recordAdded(slug, spec.lang);
       }
     }
     await bumpCursor(env.DB, 'tmdb_tick', tmdbTick + 1, 20);
   }
 
-  // 6. Ping IndexNow politely (max 8 slugs on primary + rotating cultural subdomain per hour to avoid crawl storms)
+  // 6. Ping IndexNow ONLY on the subdomain(s) where each item actually has localized content
   const indexNowKey = env.INDEXNOW_KEY || 'e8a4c9f1b2d740368a5c7e3f9b1d4027';
-  const sampleSlugs = newSlugs.slice(0, 8);
-  if (sampleSlugs.length > 0) {
-    const hourSlot = new Date().getUTCHours() % SUBDOMAIN_HOSTS.length;
-    const targetHosts = [...new Set(['en.media.world360hub.com', SUBDOMAIN_HOSTS[hourSlot]])];
-    for (const host of targetHosts) {
-      const urlList = sampleSlugs.map((s) => `https://${host}/media/${s}`);
-      await fetch('https://api.indexnow.org/indexnow', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify({
-          host,
-          key: indexNowKey,
-          keyLocation: `https://${host}/${indexNowKey}.txt`,
-          urlList,
-        }),
-      }).catch(() => {});
-    }
+  const hostByLang: Record<string, string> = {
+    en: 'en.media.world360hub.com',
+    ar: 'ar.media.world360hub.com',
+    es: 'es.media.world360hub.com',
+    fr: 'fr.media.world360hub.com',
+    de: 'de.media.world360hub.com',
+    pt: 'pt.media.world360hub.com',
+    hi: 'hi.media.world360hub.com',
+    ja: 'ja.media.world360hub.com',
+  };
+  for (const [langCode, slugsForLang] of Object.entries(pingByLang)) {
+    const host = hostByLang[langCode];
+    if (!host || slugsForLang.length === 0) continue;
+    const urlList = slugsForLang.slice(0, 8).map((s) => `https://${host}/media/${s}`);
+    await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host,
+        key: indexNowKey,
+        keyLocation: `https://${host}/${indexNowKey}.txt`,
+        urlList,
+      }),
+    }).catch(() => {});
   }
 
   return { added: newSlugs.length, slugs: newSlugs };

@@ -2,9 +2,14 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ShareBar from '@/components/ShareBar.astro';
 import SvgIcon from '@/components/SvgIcon.astro';
-import { EDITIONS, localHref } from '@/config/editions';
+import { EDITIONS, SUPPORTED_LANGS, localHref } from '@/config/editions';
 import { getUi } from '@/i18n/translations';
-import { computePairDnaScore, getLocalizedCopy, getMediaBySlug } from '@/lib/encyclopedia';
+import {
+  computePairDnaScore,
+  getLocalizedCopy,
+  isValidComparisonPair,
+  lookupMediaBySlug,
+} from '@/lib/encyclopedia';
 
 const { pair } = Astro.params;
 const { lang, origin, isSubdomain, db, envVars } = Astro.locals;
@@ -13,17 +18,39 @@ const edition = EDITIONS[lang];
 
 const parts = (pair || '').split('-vs-');
 if (parts.length !== 2) {
-  return Astro.redirect(localHref('/', lang, isSubdomain));
+  return new Response('Not Found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
 }
 
-const [itemA, itemB] = await Promise.all([
-  getMediaBySlug(db, parts[0], envVars.TMDB_API_KEY),
-  getMediaBySlug(db, parts[1], envVars.TMDB_API_KEY),
+const [resA, resB] = await Promise.all([
+  lookupMediaBySlug(db, parts[0], envVars.TMDB_API_KEY),
+  lookupMediaBySlug(db, parts[1], envVars.TMDB_API_KEY),
 ]);
 
-if (!itemA || !itemB) {
-  return Astro.redirect(localHref('/', lang, isSubdomain));
+if (!resA.item || !resB.item) {
+  if (resA.degraded || resB.degraded) {
+    return new Response('Temporarily unavailable — please retry shortly.', {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Retry-After': '300',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+  return new Response('Not Found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
 }
+
+const itemA = resA.item;
+const itemB = resB.item;
+const indexable = isValidComparisonPair(itemA, itemB, lang);
+const indexableLangs = SUPPORTED_LANGS.filter((code) => isValidComparisonPair(itemA, itemB, code));
 
 const copyA = getLocalizedCopy(itemA, lang);
 const copyB = getLocalizedCopy(itemB, lang);
@@ -67,6 +94,8 @@ const faqSchema = {
   description={`${pageTitle}: ${t.worthScoreLabel}, ${t.emoTitle}, ${t.familyTitle}`}
   canonicalPath={canonicalPath}
   ogImage={itemA.posterUrl}
+  noindex={!indexable}
+  hreflangLangs={indexableLangs}
   jsonLd={faqSchema}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">

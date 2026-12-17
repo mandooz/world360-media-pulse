@@ -12,6 +12,7 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   includeHreflang?: boolean;
+  hreflangLangs?: LangCode[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -25,6 +26,7 @@ const {
   ogImage = '/images/logo.svg',
   noindex = false,
   includeHreflang = true,
+  hreflangLangs,
   jsonLd,
 } = Astro.props;
 
@@ -37,7 +39,7 @@ const canonicalBase = origin.includes('localhost') || origin.includes('127.0.0.1
 const canonicalUrl = new URL(cleanPath, canonicalBase).toString();
 const fullTitle = title === edition.brandName ? title : `${title} | ${edition.brandName}`;
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, canonicalBase).toString();
-const hreflangs = includeHreflang && !noindex ? getSubdomainHreflangs(cleanPath) : [];
+const hreflangs = includeHreflang && !noindex ? getSubdomainHreflangs(cleanPath, hreflangLangs) : [];
 
 const defaultWebsiteSchema = {
   '@context': 'https://schema.org',
